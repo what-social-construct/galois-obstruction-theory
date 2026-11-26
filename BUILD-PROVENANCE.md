@@ -47,9 +47,16 @@ The singular cochain selection uses Hodge source commit `4019d03aecb8ba1aca1fc42
 
 The existing copies of `Sheaf/Cellular`, `Sheaf/Morphism`, `Sheaf/Hodge`, `Sheaf/Equivalence`, and `Helfer/CochainModel` agree outside import paths with Homotopical Encrypt commit `e619391ec7d40c5349ebe31846e24461e0b49649`. The harmonic representative isomorphism is local work on those modules. [Source directory](https://github.com/what-social-construct/homotopical-encrypt/tree/e619391ec7d40c5349ebe31846e24461e0b49649/lean), [harmonic cohomology](GaloisObstructionTheory/Homotopical/Sheaf/HarmonicCohomology.lean).
 
+The cycle pullback selection uses the initial Hodge pin `41389c557322fceccfad1fa0a2d7eb0e72b331b5`. The point-support module changes only its import path. The finite-fiber module adopts the actual local multiplicity and the ungraded linear map on integral supports. Finite support here follows from the pinned Mathlib theorem on finite preimages. The étale multiplicity computation and the comparison with the split Chow orbit class are local proofs. [Source directory](https://github.com/what-social-construct/HodgeConjecture/tree/41389c557322fceccfad1fa0a2d7eb0e72b331b5/HodgeConjecture/Cycles).
+
+| Source path | Source SHA-256 | Local module |
+| --- | --- | --- |
+| `HodgeConjecture/Cycles/PointSupport.lean` | `4e50076bf3800f1528d967bf288b62565714b976cb82ee926d4068049dc51905` | [Point support](GaloisObstructionTheory/Hodge/Cycles/PointSupport.lean) |
+| `HodgeConjecture/Cycles/FiniteFiberPullback.lean` | `02625b2baaf3da098ee20413741a6c51d377a5fb336821787a1a99821795f372` | [Finite-fiber cycle pullback](GaloisObstructionTheory/Hodge/Cycles/FiniteFiberPullback.lean) |
+
 ## Standalone verification
 
-The workspace uses Lean 4.35.0 and Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. The extraction audit verified all nine package revisions in the lock file. The aggregate `lake build` passed with 4,368 jobs and all 282 project modules reachable from `GaloisObstructionTheory`, including the root module. [Toolchain](lean-toolchain), [dependency lock](lake-manifest.json).
+The workspace uses Lean 4.35.0 and Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. The extraction audit verified all nine package revisions in the lock file. The aggregate `lake build` passed with 4,383 jobs and all 292 project modules reachable from `GaloisObstructionTheory`, including the root module. [Toolchain](lean-toolchain), [dependency lock](lake-manifest.json).
 
 The 16 declarations in the five modules added by the subsequent selection were checked through the package import. Each depends only on `propext`, `Classical.choice`, and `Quot.sound`. The same import checks recovery of the existing cellular harmonic subspace from the matrix of its projector.
 
@@ -106,6 +113,47 @@ and descent inputs reported only `propext`, `Classical.choice`, and `Quot.sound`
 [Split evaluation](GaloisObstructionTheory/Jacobian/General/Galois/SplitEvaluation.lean),
 [tensor invariants](GaloisObstructionTheory/Jacobian/General/Galois/TensorInvariants.lean),
 [evaluation square](GaloisObstructionTheory/Jacobian/General/Galois/EvaluationEquivalence.lean).
+
+The double-coset product combines the local equivariant evaluation with
+the sheet and pair orbit identifications. Extension of embeddings to a
+normal target gives transitivity on sheets. Evaluation at representatives
+gives the product over the fixed fields of the stabilizers. The product
+uses the $L$-algebra structure through the left tensor factor and chooses
+$1$ in the identity double coset. The identity field is the marked copy of
+$L$, and its projection is $\iota\circ\mu$. The package-level audit of nine
+declarations reported only `propext`, `Classical.choice`, and `Quot.sound`.
+[Orbit indexing](GaloisObstructionTheory/Jacobian/General/Galois/EmbeddingOrbits.lean),
+[orbit evaluation](GaloisObstructionTheory/Jacobian/General/Galois/OrbitEvaluation.lean),
+[double-coset product](GaloisObstructionTheory/Jacobian/General/Galois/CollisionDoubleCosetProduct.lean).
+
+The Artin basis calculation reuses evaluation at orbit representatives and
+the finite product description of prime spectra. Given equivariant split
+evaluation, it identifies the closed points of the base and computes where
+each split point lies under scalar extension. On the split Chow side the
+fundamental cycle of the finite orbit span gives its orbit indicator, with
+the target in the row and the source in the column. Orbit indicators form
+a rational basis of the invariant matrix subspace. The package-level audit
+of eight declarations reported only `propext`, `Classical.choice`, and
+`Quot.sound`. [Orbit points](GaloisObstructionTheory/Hodge/Correspondence/OrbitPoints.lean),
+[orbit matrices](GaloisObstructionTheory/Hodge/LinearAlgebra/OrbitMatrices.lean),
+[split orbit basis](GaloisObstructionTheory/Hodge/Realization/Chow/Examples/SplitOrbitBasis.lean).
+
+The pullback comparison uses the actual scalar-extension projection onto
+the base affine scheme. Its fibers are étale over residue fields, so the
+local rings have length one. With the equivariant split evaluation as
+input, the split Chow class of the pulled-back fundamental cycle is the
+orbit correspondence. The package-level audit of eight declarations
+reported only `propext`, `Classical.choice`, and `Quot.sound`.
+[Fiber length](GaloisObstructionTheory/Hodge/Cycles/EtaleFiberLength.lean),
+[cycle pullback](GaloisObstructionTheory/Hodge/Cycles/FiniteFiberPullback.lean),
+[split Chow comparison](GaloisObstructionTheory/Hodge/Realization/Chow/Examples/SplitOrbitPullback.lean).
+
+The linear comparison reindexes the basis of integral supports by the
+closed-point orbit equivalence. Equality on basis vectors identifies this
+linear equivalence with pullback followed by the split Chow class and
+matrix coordinates. The package-level audit of the four declarations
+reported only `propext`, `Classical.choice`, and `Quot.sound`.
+[Invariant matrix equivalence](GaloisObstructionTheory/Hodge/Realization/Chow/Examples/SplitOrbitPullback.lean).
 
 The idempotent square uses the preimage of $(1,0)$ in the intrinsic product.
 The annihilator condition forces its evaluations at unequal pairs to vanish,

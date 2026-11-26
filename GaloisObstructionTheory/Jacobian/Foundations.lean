@@ -9,6 +9,7 @@ public import GaloisObstructionTheory.Jacobian.General.GenericFiber.ResidualBase
 public import GaloisObstructionTheory.Jacobian.General.Galois.DecompositionSheets
 public import GaloisObstructionTheory.Jacobian.General.Galois.MarkedGaloisGroup
 public import GaloisObstructionTheory.Jacobian.General.Galois.CanonicalNormalClosure
+public import GaloisObstructionTheory.Jacobian.General.Galois.CollisionDoubleCosetProduct
 public import GaloisObstructionTheory.Jacobian.General.Galois.CollisionFactorComparison
 public import GaloisObstructionTheory.Jacobian.General.Galois.CollisionVanishing
 public import GaloisObstructionTheory.Jacobian.General.Galois.EvaluationEquivalence

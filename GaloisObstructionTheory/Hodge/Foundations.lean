@@ -14,9 +14,12 @@ public import GaloisObstructionTheory.Hodge.Collision.DiagonalRigidity
 public import GaloisObstructionTheory.Hodge.Collision.FiniteSeparableDecomposition
 public import GaloisObstructionTheory.Hodge.Collision.IdempotentComparison
 public import GaloisObstructionTheory.Hodge.Collision.MarkedRecovery
+public import GaloisObstructionTheory.Hodge.Correspondence.OrbitPoints
 public import GaloisObstructionTheory.Hodge.LinearAlgebra.MarkedAugmentedAlgebraDecomposition
 public import GaloisObstructionTheory.Hodge.Realization.Betti.Examples.SplitGaloisMarkedComparison
 public import GaloisObstructionTheory.Hodge.Realization.Betti.Examples.SplitSingularComparison
+public import GaloisObstructionTheory.Hodge.Realization.Chow.Examples.SplitOrbitBasis
+public import GaloisObstructionTheory.Hodge.Realization.Chow.Examples.SplitOrbitPullback
 public import GaloisObstructionTheory.Hodge.Realization.Chow.GaloisProjector
 public import GaloisObstructionTheory.Hodge.SheafCohomology.CechComplex
 public import GaloisObstructionTheory.Hodge.SheafCohomology.CollisionContinuousComparison
@@ -38,6 +41,12 @@ projector. The Galois sheet results and Chow projector interfaces record
 the hypotheses for boundary extension. The finite split example constructs
 the Chow and Betti realizations of the same marked residual ideal and proves
 the comparison of projector actions on rational singular cohomology in degree zero.
+Given equivariant split evaluation, the scalar-extension projection sends
+a split point to its Galois orbit. Orbit sums of split point correspondences
+give the indicator basis of the invariant matrices. The étale fiber length
+formula identifies each orbit sum with the pullback class of its base point
+cycle. Pullback followed by the split Chow matrix map gives a linear
+equivalence from rational base cycles to invariant matrices.
 
 For the affine collision, the constant finite pushforward stalk realizes the
 sheet permutation module and its diagonal projector. The exact finite

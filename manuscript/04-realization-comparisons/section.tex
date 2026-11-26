@@ -278,12 +278,20 @@ Both vertical maps keep exactly the point coordinates in $\Delta'$.
 
 For the Artin motive $h(Y)$, use rational Chow correspondences acting
 covariantly on zero-cycles. Its endomorphism algebra is
-$\mathcal A=\CH_0(Y\times_K Y)_{\mathbb Q}$. After base change to $N$,
-a correspondence acts by a matrix on $\mathbb Q[S]$. Each closed point
-of $Y\times_K Y$ gives the sum of the matrix units of one $G$-orbit in
-$S\times S$, with multiplicity one since $Y$ is finite \'etale.
-These sums form a basis of the equivariant endomorphism algebra
-$\mathcal B=\End_{\mathbb Q[G]}(\mathbb Q[S])$. Flat pullback respects
+$\mathcal A=\CH_0(Y\times_K Y)_{\mathbb Q}$. The closed points give a
+basis of $\mathcal A$ because $Y\times_K Y$ is zero-dimensional.
+After base change to $N$,
+a correspondence acts by a matrix on $\mathbb Q[S]$. The split points above
+each closed point of $Y\times_K Y$ form one $G$-orbit $O$ in $S\times S$.
+The scalar-extension projection is finite \'etale, so each fiber local
+ring is a field and contributes length one to the pullback of the point
+cycle \cite[Tags~\stackstag{02RB} and~\stackstag{02GL}]{stacks}.
+The resulting matrix is $\sum_{(s,t)\in O} E_{t,s}$,
+where $s$ is the source and $t$ the target. The orbit indicators form a
+basis of $\mathcal B=\End_{\mathbb Q[G]}(\mathbb Q[S])$ because equivariant
+matrices have entries constant on the simultaneous $G$-orbits. Hence
+pullback followed by matrix coordinates gives a $\mathbb Q$-linear
+isomorphism $\mathcal A\simeq\mathcal B$. Flat pullback respects
 composition of correspondences, which becomes matrix multiplication on
 the split scheme \cite[Tag~\stackstag{0FFZ}]{stacks}. The resulting
 algebra isomorphism $\omega_N$ gives the square
