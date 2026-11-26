@@ -54,9 +54,21 @@ The cycle pullback selection uses the initial Hodge pin `41389c557322fceccfad1fa
 | `HodgeConjecture/Cycles/PointSupport.lean` | `4e50076bf3800f1528d967bf288b62565714b976cb82ee926d4068049dc51905` | [Point support](GaloisObstructionTheory/Hodge/Cycles/PointSupport.lean) |
 | `HodgeConjecture/Cycles/FiniteFiberPullback.lean` | `02625b2baaf3da098ee20413741a6c51d377a5fb336821787a1a99821795f372` | [Finite-fiber cycle pullback](GaloisObstructionTheory/Hodge/Cycles/FiniteFiberPullback.lean) |
 
+The finite pushforward selection uses the same Hodge pin. The local map
+uses a linear combination of image supports, with the residue degree
+from pinned Mathlib as its weight. The degree tower and the coefficient
+proof are adapted to that map and use Mathlib's finite preimage theorem.
+[Local finite pushforward](GaloisObstructionTheory/Hodge/Cycles/FinitePushforward.lean).
+
+| Source path | Source SHA-256 |
+| --- | --- |
+| `HodgeConjecture/Cycles/FinitePushforward.lean` | `62615d5caf74f17f6c57a206ae70a3f2d564d201a629d32fa358355a8c0cad48` |
+| `HodgeConjecture/Cycles/FinitePushforwardCoefficients.lean` | `82c02193ed7e58f0194cfaefbee7cc49f892f26d3f5757640d2362e22c79feef` |
+| `HodgeConjecture/Cycles/FinitePushforwardComposition.lean` | `0bde0a67e6ada4917fa86f70974da24bc436dfd4d9faace561c08d8bb6f899d6` |
+
 ## Standalone verification
 
-The workspace uses Lean 4.35.0 and Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. The extraction audit verified all nine package revisions in the lock file. The aggregate `lake build` passed with 4,383 jobs and all 292 project modules reachable from `GaloisObstructionTheory`, including the root module. [Toolchain](lean-toolchain), [dependency lock](lake-manifest.json).
+The workspace uses Lean 4.35.0 and Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. The extraction audit verified all nine package revisions in the lock file. The aggregate `lake build` passed with 4,387 jobs and all 296 project modules reachable from `GaloisObstructionTheory`, including the root module. [Toolchain](lean-toolchain), [dependency lock](lake-manifest.json).
 
 The 16 declarations in the five modules added by the subsequent selection were checked through the package import. Each depends only on `propext`, `Classical.choice`, and `Quot.sound`. The same import checks recovery of the existing cellular harmonic subspace from the matrix of its projector.
 
@@ -154,6 +166,17 @@ linear equivalence with pullback followed by the split Chow class and
 matrix coordinates. The package-level audit of the four declarations
 reported only `propext`, `Classical.choice`, and `Quot.sound`.
 [Invariant matrix equivalence](GaloisObstructionTheory/Hodge/Realization/Chow/Examples/SplitOrbitPullback.lean).
+
+The finite pushforward square uses the fixed-field residue charts and
+the degree tower to compute the base pushforward weights. A split
+fiber contributes its cardinality, since the upper residue degrees
+and the vertical fiber multiplicities are one. The point-cycle
+calculation extends linearly to all rational cycles. The package-level
+audit of seven declarations, including the earlier Artin equivalence,
+reported only `propext`, `Classical.choice`, and `Quot.sound`.
+[Residue degrees](GaloisObstructionTheory/Hodge/Correspondence/OrbitPoints.lean),
+[orbit fiber cardinality](GaloisObstructionTheory/Hodge/Correspondence/OrbitFiberCard.lean),
+[cycle square](GaloisObstructionTheory/Hodge/Correspondence/SplitCyclePushforward.lean).
 
 The idempotent square uses the preimage of $(1,0)$ in the intrinsic product.
 The annihilator condition forces its evaluations at unequal pairs to vanish,

@@ -15,6 +15,7 @@ public import GaloisObstructionTheory.Hodge.Collision.FiniteSeparableDecompositi
 public import GaloisObstructionTheory.Hodge.Collision.IdempotentComparison
 public import GaloisObstructionTheory.Hodge.Collision.MarkedRecovery
 public import GaloisObstructionTheory.Hodge.Correspondence.OrbitPoints
+public import GaloisObstructionTheory.Hodge.Correspondence.SplitCyclePushforward
 public import GaloisObstructionTheory.Hodge.LinearAlgebra.MarkedAugmentedAlgebraDecomposition
 public import GaloisObstructionTheory.Hodge.Realization.Betti.Examples.SplitGaloisMarkedComparison
 public import GaloisObstructionTheory.Hodge.Realization.Betti.Examples.SplitSingularComparison
@@ -47,6 +48,8 @@ give the indicator basis of the invariant matrices. The étale fiber length
 formula identifies each orbit sum with the pullback class of its base point
 cycle. Pullback followed by the split Chow matrix map gives a linear
 equivalence from rational base cycles to invariant matrices.
+In compatible equivariant split presentations, finite pushforward
+commutes with scalar-extension pullback on rational cycles.
 
 For the affine collision, the constant finite pushforward stalk realizes the
 sheet permutation module and its diagonal projector. The exact finite

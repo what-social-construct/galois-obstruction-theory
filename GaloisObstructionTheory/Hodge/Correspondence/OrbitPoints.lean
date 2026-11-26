@@ -2,6 +2,8 @@ module
 
 public import GaloisObstructionTheory.Jacobian.General.Galois.EvaluationEquivalence
 public import GaloisObstructionTheory.Jacobian.General.Galois.OrbitEvaluation
+public import Mathlib.AlgebraicGeometry.ResidueField
+public import Mathlib.GroupTheory.Index
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
 public section
@@ -162,6 +164,105 @@ theorem galoisPrimeSpectrumOrbitEquiv_comap_includeRight
     rw [split_tmul, one_mul]
   rw [← PrimeSpectrum.comap_comp_apply, h]
   exact galoisPrimeSpectrumOrbitEquiv_comap K N S _ s (evaluate s) (fun _ ↦ rfl)
+
+end
+
+noncomputable section
+
+open AlgebraicGeometry CategoryTheory
+
+universe u
+
+private theorem residueDegree_specMap_field (k F : Type u) [Field k] [Field F]
+    [Algebra k F] (z : Spec (.of F)) :
+    (Spec.map (CommRingCat.ofHom (algebraMap k F))).residueDegree z = Module.finrank k F := by
+  let m := CommRingCat.ofHom (algebraMap k F)
+  let f := Spec.map m
+  let ik := Scheme.Spec.residueFieldIsoOfField (f z)
+  let iF := Scheme.Spec.residueFieldIsoOfField z
+  have h : ik.inv ≫ f.residueFieldMap z = m ≫ iF.inv := by
+    change (Scheme.Spec.residueFieldIsoOfField (f z)).inv ≫ f.residueFieldMap z =
+      m ≫ (Scheme.ΓSpecIso (.of F)).inv ≫ (Spec (.of F)).Γevaluation z
+    rw [Scheme.Hom.residueFieldIsoOfField_inv_residueFieldMap]
+    rw [Scheme.ΓSpecIso_inv_naturality_assoc]
+  have h' : ik.hom ≫ m = f.residueFieldMap z ≫ iF.hom := by
+    calc
+      ik.hom ≫ m = ik.hom ≫ (m ≫ iF.inv) ≫ iF.hom := by simp
+      _ = _ := by rw [← h, Category.assoc ik.inv, Iso.hom_inv_id_assoc]
+  let := (f.residueFieldMap z).hom.toAlgebra
+  change Module.finrank ((Spec (.of k)).residueField (f z)) ((Spec (.of F)).residueField z) = _
+  apply Algebra.finrank_eq_of_equiv_equiv ik.commRingCatIsoToRingEquiv iF.commRingCatIsoToRingEquiv
+  rw [RingHom.algebraMap_toAlgebra]
+  exact congrArg CommRingCat.Hom.hom h'
+
+private theorem residueDegree_comp_openImmersion {X Y Z : Scheme.{u}}
+    (i : X ⟶ Y) [IsOpenImmersion i] (f : Y ⟶ Z) (x : X) :
+    (i ≫ f).residueDegree x = f.residueDegree (i x) := by
+  let : Algebra (Z.residueField (f (i x))) (Y.residueField (i x)) :=
+    (f.residueFieldMap (i x)).hom.toAlgebra
+  let : Algebra (Z.residueField (f (i x))) (X.residueField x) :=
+    ((i ≫ f).residueFieldMap x).hom.toAlgebra
+  change Module.finrank (Z.residueField (f (i x))) (X.residueField x) =
+    Module.finrank (Z.residueField (f (i x))) (Y.residueField (i x))
+  symm
+  apply Algebra.finrank_eq_of_equiv_equiv
+    (RingEquiv.refl _) (asIso (i.residueFieldMap x)).commRingCatIsoToRingEquiv
+  simp only [RingHom.algebraMap_toAlgebra, RingEquiv.toRingHom_refl', RingHom.comp_id]
+  exact congrArg CommRingCat.Hom.hom (Scheme.residueFieldMap_comp i f x)
+
+variable (K N S : Type u) [Field K] [Field N] [Algebra K N] [Finite S]
+  [FiniteDimensional K N] [IsGalois K N] [MulAction (N ≃ₐ[K] N) S]
+variable {A : Type u} [CommRing A] [Algebra K A]
+
+local notation "G" => (N ≃ₐ[K] N)
+local notation "Q" => MulAction.orbitRel.Quotient G S
+local notation "F" => orbitField K N S
+
+/-- The actual residue degree of a closed point is the size of its orbit of split labels. -/
+theorem galoisPrimeSpectrum_residueDegree_eq_card_orbit
+    (e : A ≃ₐ[K] galoisEquivariantFunctions K N S) (s : S) (p : PrimeSpectrum A)
+    (hp : galoisPrimeSpectrumOrbitEquiv K N S e p = Quotient.mk (MulAction.orbitRel G S) s) :
+    (Spec.map (CommRingCat.ofHom (algebraMap K A))).residueDegree p =
+      Nat.card (MulAction.orbit G s) := by
+  let q := galoisPrimeSpectrumOrbitEquiv K N S e p
+  let chartEquiv := e.trans (orbitFieldEquiv K N S)
+  let coord : A →ₐ[K] F q := (Pi.evalAlgHom K (fun r : Q ↦ F r) q).comp chartEquiv.toAlgHom
+  let i := Spec.map (CommRingCat.ofHom coord.toRingHom)
+  let z : PrimeSpectrum (F q) := ⊥
+  have : IsOpenImmersion i := by
+    have h : i = Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun r : Q ↦ F r) q)) ≫
+        (Scheme.Spec.mapIso chartEquiv.toRingEquiv.toCommRingCatIso.op).hom := by
+      change _ = Spec.map _ ≫ Spec.map (CommRingCat.ofHom chartEquiv.toRingEquiv.toRingHom)
+      rw [← Spec.map_comp]
+      rfl
+    rw [h]
+    infer_instance
+  have hi : i z = p := by
+    calc
+      i z = (galoisPrimeSpectrumOrbitEquiv K N S e).symm q := by
+        rw [galoisPrimeSpectrumOrbitEquiv, Equiv.symm_trans_apply,
+          galoisEquivariantPrimeSpectrumOrbitEquiv_symm_apply]
+        rfl
+      _ = p := Equiv.symm_apply_apply _ _
+  let f := Spec.map (CommRingCat.ofHom (algebraMap K A))
+  have hf : i ≫ f = Spec.map (CommRingCat.ofHom (algebraMap K (F q))) := by
+    change Spec.map (CommRingCat.ofHom coord.toRingHom) ≫
+      Spec.map (CommRingCat.ofHom (algebraMap K A)) = _
+    rw [← Spec.map_comp, Spec.map_inj]
+    exact CommRingCat.hom_ext (RingHom.ext coord.commutes)
+  change f.residueDegree p = _
+  rw [← hi, ← residueDegree_comp_openImmersion i f z, hf, residueDegree_specMap_field]
+  let H := MulAction.stabilizer G q.out
+  have hfin : Module.finrank K (F q) * Nat.card H = Nat.card G := by
+    rw [← IntermediateField.finrank_fixedField_eq_card H]
+    exact (Module.finrank_mul_finrank K (F q) N).trans (IsGalois.card_aut_eq_finrank K N).symm
+  have hindex : Module.finrank K (F q) = H.index :=
+    Nat.eq_of_mul_eq_mul_right Nat.card_pos (hfin.trans H.index_mul_card.symm)
+  have horbit : MulAction.orbit G q.out = MulAction.orbit G s :=
+    MulAction.orbit_eq_iff.mpr <| MulAction.orbitRel_apply.mp <|
+      Quotient.exact ((Quotient.out_eq' q).trans hp)
+  rw [hindex, show H.index = (MulAction.orbit G q.out).ncard from MulAction.index_stabilizer G q.out,
+    horbit, Nat.card_coe_set_eq]
 
 end
 

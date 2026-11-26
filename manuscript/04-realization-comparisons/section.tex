@@ -291,7 +291,27 @@ where $s$ is the source and $t$ the target. The orbit indicators form a
 basis of $\mathcal B=\End_{\mathbb Q[G]}(\mathbb Q[S])$ because equivariant
 matrices have entries constant on the simultaneous $G$-orbits. Hence
 pullback followed by matrix coordinates gives a $\mathbb Q$-linear
-isomorphism $\mathcal A\simeq\mathcal B$. Flat pullback respects
+isomorphism $\mathcal A\simeq\mathcal B$.
+
+For a morphism $f:U\to V$ of finite \'etale $K$-schemes split over $N$,
+write $f_N:U_N\to V_N$ for its scalar extension and $\pi_U,\pi_V$ for
+the projections. On rational zero-cycles,
+\begin{equation}
+\begin{CD}
+  Z_0(U)_{\mathbb Q} @>{f_*}>> Z_0(V)_{\mathbb Q} \\
+  @V{\pi_U^*}VV @VV{\pi_V^*}V \\
+  Z_0(U_N)_{\mathbb Q} @>{(f_N)_*}>> Z_0(V_N)_{\mathbb Q}.
+\end{CD}
+\label{eq:artin-pushforward-square}
+\end{equation}
+At a closed point $u$ with $v=f(u)$, the upper pushforward has weight
+$[\kappa(u):\kappa(v)]$. Each point $v'$ over $v$ receives this same
+coefficient along the lower route. The points over the pair $(u,v')$
+are the factors of $\kappa(u)\otimes_{\kappa(v)}N$, a product of copies of
+$N$ of total dimension $[\kappa(u):\kappa(v)]$. Each contributes one to
+the lower pushforward \cite[Tag~\stackstag{02RG}]{stacks}.
+
+Flat pullback respects
 composition of correspondences, which becomes matrix multiplication on
 the split scheme \cite[Tag~\stackstag{0FFZ}]{stacks}. The resulting
 algebra isomorphism $\omega_N$ gives the square

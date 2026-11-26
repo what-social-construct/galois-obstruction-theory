@@ -1,9 +1,8 @@
 module
 
-public import GaloisObstructionTheory.Hodge.Correspondence.OrbitPoints
+public import GaloisObstructionTheory.Hodge.Correspondence.SplitScalarExtension
 public import GaloisObstructionTheory.Hodge.Cycles.FiniteFiberPullback
 public import GaloisObstructionTheory.Hodge.Realization.Chow.Examples.SplitOrbitBasis
-public import Mathlib.RingTheory.Etale.Field
 
 public section
 
@@ -40,25 +39,15 @@ local notation "X" => scheme N (I × I)
 /-- The projection from the split scheme to the original affine scheme,
 using the supplied identification after scalar extension. -/
 def splitOrbitProjection (split : N ⊗[K] A ≃ₐ[N] ((I × I) → N)) : X ⟶ Y :=
-  (Scheme.Spec.mapIso split.toRingEquiv.toCommRingCatIso.op).hom ≫
-    Spec.map (CommRingCat.ofHom (RingHomClass.toRingHom
-      (Algebra.TensorProduct.includeRight : A →ₐ[K] N ⊗[K] A)))
+  splitScalarExtensionProjection K N A (I × I) split
 
 instance splitOrbitProjection_finite [FiniteDimensional K N]
-    (split : N ⊗[K] A ≃ₐ[N] ((I × I) → N)) : IsFinite (splitOrbitProjection K N A I split) := by
-  let : IsFinite (Spec.map (CommRingCat.ofHom (algebraMap K N))) :=
-    (IsFinite.SpecMap_iff _).mpr (RingHom.finite_algebraMap.mpr inferInstance)
-  rw [splitOrbitProjection, ← pullbackSpecIso_inv_snd K N A]
-  infer_instance
+    (split : N ⊗[K] A ≃ₐ[N] ((I × I) → N)) : IsFinite (splitOrbitProjection K N A I split) :=
+  inferInstanceAs (IsFinite (splitScalarExtensionProjection K N A (I × I) split))
 
 instance splitOrbitProjection_etale [FiniteDimensional K N] [Algebra.IsSeparable K N]
-    (split : N ⊗[K] A ≃ₐ[N] ((I × I) → N)) : Etale (splitOrbitProjection K N A I split) := by
-  let : Algebra.Etale K N := ⟨Algebra.FormallyEtale.of_isSeparable K N,
-    Algebra.FinitePresentation.of_finiteType.mp inferInstance⟩
-  let : Etale (Spec.map (CommRingCat.ofHom (algebraMap K N))) :=
-    HasRingHomProperty.Spec_iff.mpr (RingHom.etale_algebraMap.mpr inferInstance)
-  rw [splitOrbitProjection, ← pullbackSpecIso_inv_snd K N A]
-  infer_instance
+    (split : N ⊗[K] A ≃ₐ[N] ((I × I) → N)) : Etale (splitOrbitProjection K N A I split) :=
+  inferInstanceAs (Etale (splitScalarExtensionProjection K N A (I × I) split))
 
 /-- Pull cycles back to the split scheme, take their Chow class, and read
 its matrix in split correspondence coordinates. -/
@@ -94,15 +83,9 @@ theorem splitOrbitProjection_point (s : I × I) :
       (galoisEquivariantEvaluationEquiv evaluate equivariant split split_tmul)
       ((splitOrbitProjection K N A I split).base (labelEquivScheme N (I × I) s)) =
       pairOrbit G I s.1 s.2 := by
-  change galoisPrimeSpectrumOrbitEquiv K N (I × I)
-    (galoisEquivariantEvaluationEquiv evaluate equivariant split split_tmul)
-    (PrimeSpectrum.comap (Algebra.TensorProduct.includeRight : A →ₐ[K] N ⊗[K] A).toRingHom
-      (PrimeSpectrum.comap split.toRingEquiv.toRingHom
-        (PrimeSpectrum.comap (Pi.evalRingHom (fun _ : I × I ↦ N) s) (default : PrimeSpectrum N)))) = _
-  rw [show (default : PrimeSpectrum N) = ⊥ from Subsingleton.elim _ _]
   rcases s with ⟨i, j⟩
-  simpa only [PrimeSpectrum.comap_comp_apply, pairOrbit] using
-    galoisPrimeSpectrumOrbitEquiv_comap_includeRight K N (I × I) evaluate equivariant split split_tmul (i, j)
+  simpa only [splitOrbitProjection, pairOrbit] using
+    splitScalarExtensionProjection_point K N A (I × I) evaluate equivariant split split_tmul (i, j)
 
 /-- The basis of integral supports corresponds to the basis of orbit
 indicators via the closed-point classification. -/
