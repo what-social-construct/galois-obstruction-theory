@@ -1,0 +1,49 @@
+# Galois Obstruction Theory
+
+A research program in the geometry, decomposition, and rigidity of finite separable field extensions. A map $F:X\to Y$ has collision scheme $X\times_Y X$, whose pairs have equal images. For a finite separable $L/K$, the collision algebra $L\otimes_K L$ splits canonically as $L\times R^\circ$ through the multiplication map. The residual factor $R^\circ$ is the geometric complement of the diagonal. Obstructions arise when a specified decomposition, extension, or descent fails in a chosen setting.
+
+[Research program](RESEARCH-PROGRAM.md) · [Proof spine](PROOF-SPINE.md) · [Source ledger](SOURCE-LEDGER.md) · [Semantic parity](SEMANTIC-PARITY.md) · [Contributing](CONTRIBUTING.md)
+
+The logic sequel uses the collision pullback to test descent through quotients and expresses the diagonal lemma as an agreement locus. [Sequel notes](research/sequel/README.md).
+
+## Foundational manuscript
+
+The [LaTeX draft](manuscript/main.tex) compiles §§1–5, including Table 1, the projector-extension theorem, the height-one inertia comparison, the realization squares, and the diagonal rigidity criterion.
+
+| Manuscript section | Lean sources | Research milestones |
+| --- | --- | --- |
+| [§1. The intrinsic decomposition](manuscript/01-intrinsic-decomposition/section.tex) | [Collision geometry](GaloisObstructionTheory/Hodge/Collision), [Galois sheets](GaloisObstructionTheory/Jacobian/General/Galois) | 2 |
+| [§2. Extension of the diagonal projector](manuscript/02-projector-extension/section.tex) | [Projector extension](GaloisObstructionTheory/Hodge/Boundary/ProjectorExtension.lean), [base change](GaloisObstructionTheory/Hodge/Boundary/DifferentBaseChange.lean) | 4 |
+| [§3. Ramification and inertia](manuscript/03-ramification-and-inertia/section.tex) | [Normalization](GaloisObstructionTheory/Hodge/Boundary/Normalization), [projector ramification](GaloisObstructionTheory/Hodge/Boundary/ProjectorRamification.lean) | 3, 5 |
+| [§4. Realization comparisons](manuscript/04-realization-comparisons/section.tex) | [Sheaves and stalks](GaloisObstructionTheory/Hodge/SheafCohomology), [Chow and Betti](GaloisObstructionTheory/Hodge/Realization), [cellular cochains](GaloisObstructionTheory/Homotopical/Sheaf) | 6–8 |
+| [§5. Diagonal rigidity and marked reconstruction](manuscript/05-rigidity-and-scope/section.tex) | [Diagonal rigidity](GaloisObstructionTheory/Hodge/Collision/DiagonalRigidity.lean), [marked reconstruction](GaloisObstructionTheory/Hodge/Collision/MarkedRecovery.lean), [affine automorphism criterion](GaloisObstructionTheory/Jacobian/General/Keller/BirationalAutomorphism.lean), [affine boundary](GaloisObstructionTheory/Jacobian/General/Keller/ConjugateInvariantObstruction.lean) | 9 |
+
+The manuscript build uses `latexmk` and Biber.
+
+```sh
+latexmk -cd -pdf -outdir=../.lake/manuscript manuscript/main.tex
+```
+
+## Lean library
+
+```sh
+lake exe cache get
+lake build
+```
+
+The project pins Lean 4.35.0 and Mathlib. Import `GaloisObstructionTheory` for the full library, or use one of the following entry points. The copied declarations retain their original namespaces.
+
+| Import | Contents |
+| --- | --- |
+| `GaloisObstructionTheory.Jacobian.Foundations` | Polynomial collision ideals, the diagonal kernel, residual and generic fiber decompositions, and marked Galois sheets and inertia. |
+| `GaloisObstructionTheory.Jacobian.Boundary` | The fixed algebra and actual target boundary. Collision vanishing implies source regularity and boundary emptiness under the original hypotheses. |
+| `GaloisObstructionTheory.Hodge.Foundations` | Abstract collision algebras, contact and the Noether different, sheet and projector extension criteria, finite split Chow and Betti comparisons, and Čech complexes for presheaves. |
+| `GaloisObstructionTheory.Homotopical.Core` | Cellular cochains and their morphisms, real Hodge operators, and invariance of cohomology under quasi-isomorphism in the cochain model. |
+
+The Jacobian construction supplies the first implementation examples. The image-algebra tensor equivalence carries the polynomial diagonal to multiplication. When the off-diagonal projector exists, it vanishes exactly when the diagonal kernel vanishes. [Polynomial diagonal](GaloisObstructionTheory/Jacobian/General/Collision/CollisionDiagonal.lean), [residual decomposition](GaloisObstructionTheory/Jacobian/General/ResidualCollision/Algebra.lean).
+
+In the Hodge finite split example the marked residual ideal has explicit Chow and Betti realizations, and the cycle map compares them. [Finite split comparison](GaloisObstructionTheory/Hodge/Realization/Betti/Examples/SplitGaloisMarkedComparison.lean).
+
+The projector-extension theorem identifies the splitting obstruction with diagonal contact, both on the model and after localization at a diagonal prime. For a finite flat Galois prime tower, the relative inertia index includes the inseparable residue degree and detects the local obstruction. The full double-coset description of the generic factors remains a formalization target. [Projector extension](GaloisObstructionTheory/Hodge/Boundary/ProjectorExtension.lean), [localization](GaloisObstructionTheory/Hodge/Boundary/ProjectorExtensionLocalization.lean), [relative inertia](GaloisObstructionTheory/Hodge/Boundary/RelativeInertiaResidueDegree.lean).
+
+See [build provenance and attribution](BUILD-PROVENANCE.md).

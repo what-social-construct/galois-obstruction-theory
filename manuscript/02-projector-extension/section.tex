@@ -1,0 +1,209 @@
+\section{Extension of the diagonal projector}
+\label{sec:projector-extension}
+
+Let $B$ be a domain with fraction field $K$. An augmented model of
+\eqref{eq:intrinsic-decomposition} consists of a surjective homomorphism
+of commutative $B$-algebras $\widetilde\mu\colon\mathcal R\to A$ and chosen
+identifications $\mathcal R\otimes_B K\simeq C$ and $A\otimes_B K\simeq L$
+under which $\widetilde\mu\otimes_B K$ agrees with $\mu$. Assume that
+$\mathcal R$ and $A$ are torsion-free over $B$. Thus $\mathcal R$ embeds in
+$C$, and the generic augmentation is the first projection of
+$C\simeq L\times R^\circ$. Write
+\[
+  J=\ker\widetilde\mu,\qquad
+  D=\widetilde\mu\bigl(\Ann_{\mathcal R}(J)\bigr)\subseteq A.
+\]
+The splitting obstruction is the $B$-module
+\[
+  \mathfrak O_{\mathrm{split}}=\mathcal R[e_\Delta]/\mathcal R,
+  \qquad \mathcal R[e_\Delta]\subseteq C.
+\]
+It carries a natural $\mathcal R$-action by multiplication.
+
+\subsection{Comparison with diagonal contact}
+
+\begin{theorem}[Projector extension and diagonal contact]
+\label{thm:projector-contact-comparison}
+There are canonical $B$-module isomorphisms
+\begin{equation}
+  \mathfrak O_{\mathrm{split}}
+    \simeq \mathcal R/(J+\Ann_{\mathcal R}(J))
+    \simeq A/D,
+  \label{eq:projector-contact-comparison}
+\end{equation}
+with $[e_\Delta]$ corresponding to $1$ in $A/D$. The second isomorphism
+also preserves the ring structure and is induced by $\widetilde\mu$.
+The obstruction vanishes exactly when $e_\Delta$ extends
+to $\mathcal R$. In that case the two complementary idempotents give a
+product $\mathcal R\simeq A\times(1-e_\Delta)\mathcal R$.
+\end{theorem}
+
+\begin{proof}
+Since $e_\Delta^2=e_\Delta$, one has
+$\mathcal R[e_\Delta]=\mathcal R+\mathcal R e_\Delta$.
+The map $\mathcal R e_\Delta\to A$ given by
+$r e_\Delta\mapsto\widetilde\mu(r)$ is an isomorphism of
+$\mathcal R$-modules, where the action on $A$ is through
+$\widetilde\mu$. Indeed, $r e_\Delta$ has generic coordinates
+$(\widetilde\mu(r),0)$ under the inclusion $A\hookrightarrow L$.
+Surjectivity follows from that of $\widetilde\mu$. Moreover,
+\[
+  \mathcal R\cap\mathcal R e_\Delta=\Ann_{\mathcal R}(J).
+\]
+An element of the intersection kills $J$ because their generic coordinates
+lie in complementary factors. Conversely, an element $r\in\mathcal R$
+annihilating $J$ kills $J\otimes_B K=0\times R^\circ$. It lies in the
+generic diagonal factor and satisfies $r=r e_\Delta$ in $C$.
+
+The map $r\mapsto [r e_\Delta]$ surjects onto $\mathfrak O_{\mathrm{split}}$.
+By the intersection equality its kernel is
+$\widetilde\mu^{-1}(D)=J+\Ann_{\mathcal R}(J)$. This is also the kernel of
+$r\mapsto\widetilde\mu(r)\bmod D$, giving \eqref{eq:projector-contact-comparison}.
+The generator $[e_\Delta]$ vanishes exactly when $e_\Delta\in\mathcal R$.
+In that case the isomorphism $\mathcal R e_\Delta\to A$ is the restriction
+of $\widetilde\mu$, giving the claimed product. The model projector is
+unique by injectivity of $\mathcal R\hookrightarrow C$.
+\end{proof}
+
+The isomorphisms in \eqref{eq:projector-contact-comparison} also respect
+the $\mathcal R$-actions, with $\mathcal R$ acting on $A/D$ via
+$\widetilde\mu$. The middle ring defines the
+scheme-theoretic intersection of the closed subschemes of $\Spec\mathcal R$
+cut out by $J$ and $\Ann_{\mathcal R}(J)$. The obstruction is $B$-torsion,
+since a nonzero denominator in $B$ clears $e_\Delta$ into $\mathcal R$.
+If $A$ is finite over $B$, the obstruction
+is a finite $B$-module. For a prime $P\subseteq A$, let
+$\mathfrak q=\widetilde\mu^{-1}(P)$ be its diagonal prime. Localization
+gives
+\begin{equation}
+  (\mathfrak O_{\mathrm{split}})_{\mathfrak q}
+    \simeq A_P/D A_P,\qquad
+  (\mathfrak O_{\mathrm{split}})_{\mathfrak q}\ne 0
+    \ \,\Longleftrightarrow\,\ D\subseteq P.
+  \label{eq:local-projector-obstruction}
+\end{equation}
+This module measures whether the image of $e_\Delta$ in
+$C\otimes_{\mathcal R}\mathcal R_{\mathfrak q}$ belongs to
+$\mathcal R_{\mathfrak q}$. The support on $\Spec\mathcal R$ is the
+image of $V(D)\subseteq\Spec A$ under the diagonal closed immersion.
+
+\subsection{The Noether different}
+
+Suppose $A$ is flat over $B$ with generic fiber $L$, take
+$\mathcal R=A\otimes_B A$, and let $\widetilde\mu$ be multiplication.
+The augmented model hypotheses hold, and $D$ is the Noether different
+$\mathfrak D_{A/B}$ \cite[Tag~\stackstag{0BVK}]{stacks}. The obstruction is
+$A/\mathfrak D_{A/B}$ as a module via multiplication. If $A$ is of finite
+type over $B$, the support on $\Spec A$ is the non-unramified locus of
+$\Spec A\to\Spec B$ \cite[Tag~\stackstag{0BVU}]{stacks}. The contact ring in
+\eqref{eq:projector-contact-comparison} records the closed subscheme
+defined by $\mathfrak D_{A/B}$.
+
+\subsection{A characteristic-two example}
+\label{sec:char-two-projector}
+
+Let $k$ be a field of characteristic two, $B=k[t]$, and
+$A=B[x]/(x^2+tx+t)$, writing $x$ also for its class in $A$. The polynomial
+is Eisenstein at $t$. The monic presentation makes $A$ free of rank two
+over $B$, so $A$ embeds in the generic field $L=A\otimes_B k(t)$ and is a
+domain. The generic extension is separable because the derivative is
+$t\ne 0$ in $k(t)$. With $z=x/t$, its equation becomes the Artin--Schreier
+equation $z^2+z=1/t$ \cite[Tag~\stackstag{09I7}]{stacks}.
+
+Writing $y$ for the generator from the second copy of $A$ gives
+\[
+  \mathcal R=A[y]/\bigl((y-x)(y-x-t)\bigr),\qquad
+  \widetilde\mu(y)=x.
+\]
+Here $J=(y-x)$ and $\Ann_{\mathcal R}(J)=(y-x-t)$. For the latter
+equality, if a polynomial times $y-x$ belongs to the principal ideal
+$((y-x)(y-x-t))$ in $A[y]$, cancellation of $y-x$ shows that the
+polynomial belongs to $(y-x-t)$ \cite[Tag~\stackstag{0BWI}]{stacks}. Evaluation at $y=x$ gives
+$\mathfrak D_{A/B}=(t)$. The generic idempotent is
+$e_\Delta=(y-x-t)/(-t)$, with values $1$ at $y=x$ and $0$ at $y=x+t$.
+It belongs to $\mathcal R[1/t]$, and the comparison yields
+\[
+  \mathfrak O_{\mathrm{split}}\simeq A/(t)\simeq k[x]/(x^2)
+\]
+as a module with $\mathcal R$ acting through $A$. The contact ring defines
+a subscheme of length two supported at the unique point over $t=0$. Its
+nonzero nilpotent class $x$ records the doubled structure of the obstruction.
+
+\subsection{Base change and degeneration}
+\label{sec:contact-base-change}
+
+For a map $B\to S$, let $A_S=S\otimes_B A$ and
+$\mathcal R_S=A_S\otimes_S A_S$. Write $J_S$ for the kernel of multiplication
+on $\mathcal R_S$ and $D_S=\mathfrak D_{A_S/S}$. These definitions apply even
+when the new fiber is nonreduced.
+
+\begin{theorem}[Base change of diagonal contact]
+\label{thm:contact-base-change}
+For any $B\to S$, the extended diagonal ideal is $J_S$, and there is a
+canonical surjection
+\[
+  S\otimes_B (A/\mathfrak D_{A/B})\twoheadrightarrow A_S/D_S.
+\]
+If $S$ is flat over $B$ and $J$ is finitely generated, this map is an
+isomorphism. Under those hypotheses $\Ann_{\mathcal R}(J)$ also commutes
+with base change. Finite type of $A$ over $B$ suffices for finite generation
+of $J$.
+\end{theorem}
+
+\begin{proof}
+The exact sequence $J\to\mathcal R\xrightarrow{\mu} A\to0$ remains
+right exact after tensoring with $S$. Under the canonical identification
+$S\otimes_B\mathcal R\simeq\mathcal R_S$, the image of $S\otimes_B J$ is
+$J\mathcal R_S=J_S$. The extended annihilator kills $J_S$, so its image under
+multiplication gives $\mathfrak D_{A/B}A_S\subseteq D_S$. This inclusion
+induces the stated surjection.
+
+When $J=(j_1,\ldots,j_n)$, its annihilator is the kernel of
+$r\mapsto (rj_1,\ldots,rj_n)$ from $\mathcal R$ to $\mathcal R^n$.
+Flatness preserves this kernel, and the base-changed map computes the
+annihilator of $J_S$. Multiplication gives equality of the different ideals
+and hence the quotient isomorphism. \cite[Tags \stackstag{07T8} and \stackstag{0BVM}]{stacks}
+\end{proof}
+
+For a closed fiber of a flat family, the map to the residue field can fail
+to be flat. Let $k$ be a field and take the finite free $k[t]$-algebra
+\[
+  A=k[t,u,v]/(u^2-tu,uv,v^2-tv).
+\]
+The displayed relations reduce every element to a linear combination of
+$1,u,v$. Evaluation at $(0,0),(t,0),(0,t)$ proves their linear independence
+over $k[t]$.
+
+At $t=1$ the equations cut out the three points $(0,0),(1,0),(0,1)$.
+Write $I$ for their ideal in $k[u,v]$. With weight $(1,1)$, the top-degree
+parts of $u^2-u,uv,v^2-v$ give $u^2,uv,v^2$. Since no nonzero affine-linear
+polynomial vanishes on the three points, every nonzero element of $I$ has
+degree at least two. Thus $\operatorname{in}_{(1,1)}I=(u,v)^2$.
+The displayed family is the weighted homogenization of $I$. Its defining
+ideal agrees with the homogenized ideal after inverting $t$. The free
+$k[t]$-basis makes the defining ideal $t$-saturated, so it contains the
+weighted homogenization of every element of $I$.
+
+The generic fiber is split of degree three. Put
+$w_0=t-u-v$, $w_1=u$, and $w_2=v$. The generic diagonal annihilator is spanned
+by $w_i\otimes w_i$, since $w_i/t$ are the coordinate idempotents. The free
+collision algebra embeds in the generic one, so its integral annihilator
+is the intersection with the generic annihilator. In a linear
+combination of these tensors, the coefficient of $u\otimes v$ is the
+coefficient of $w_0\otimes w_0$. The coefficients of $u\otimes u$ and
+$v\otimes v$ then recover the other two scalars. Thus the same three tensors
+form a $k[t]$-basis of the integral annihilator.
+
+At $t=0$, write $A_0=k\oplus M$ with $M=ku\oplus kv$ and $M^2=0$.
+The new diagonal annihilator is $M\otimes_k M$. Indeed, its elements kill
+the two diagonal differences of $u,v$. Conversely, multiplication by these
+differences forces the scalar part of an annihilator element to vanish
+and forces the two linear parts to lie in both $ku$ and $kv$.
+The image of the integral annihilator has dimension three, spanned by
+the specializations of $w_i\otimes w_i$. The full annihilator has dimension
+four. The image is spanned by $u\otimes u$, $v\otimes v$, and
+$u\otimes v+v\otimes u$, so the quotient of the full annihilator by this
+image is $\bigwedge^2 M$. Multiplication sends the integral annihilator
+onto $(t^2,tu,tv)$,
+since $w_i^2=tw_i$, and sends the new annihilator to zero. In this example
+the different commutes with specialization to $t=0$.

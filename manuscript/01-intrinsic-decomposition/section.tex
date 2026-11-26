@@ -1,0 +1,136 @@
+\section{The intrinsic decomposition}
+\label{sec:intrinsic-decomposition}
+
+Let $F\colon X\to Y$ be a morphism of schemes over $S_0$. The collision
+scheme $\mathcal C_F=X\times_Y X$ is the locus of pairs with equal images
+under $F$. For a test scheme $T$ over $S_0$, its $T$-points are pairs of
+maps $x_1,x_2\colon T\to X$ with $F\circ x_1=F\circ x_2$. Equivalently,
+$\mathcal C_F$ is the pullback of $\Delta_{Y/S_0}$ along
+$F\times F\colon X\times_{S_0}X\to Y\times_{S_0}Y$
+\cite[Tag~\stackstag{01KR}]{stacks}.
+
+The relative diagonal $\delta_F\colon X\to\mathcal C_F$ selects the equal
+pairs. For separated $F$ its image $\Delta_F$ is closed, and we write
+$\mathcal C_F^\circ=\mathcal C_F\setminus\Delta_F$ for the open complement.
+On geometric points, $\Delta_F$ records equal inputs, $\mathcal C_F^\circ$
+records distinct inputs with equal images, and the complement of
+$\mathcal C_F$ in the ambient pair space records unequal images. For
+$X=\Spec A$ and $Y=\Spec B$, the map dual to $\delta_F$ is multiplication
+$A\otimes_B A\to A$ \cite[Tag~\stackstag{01KI}]{stacks}.
+
+Let $L/K$ be a finite separable extension and write
+$f\colon X=\Spec L\to\Spec K$ for the structure map. In this case the
+collision scheme is
+\[
+  \mathcal C_{L/K}=X\times_{\Spec K}X=\Spec C,
+  \qquad C=L\otimes_K L.
+\]
+Here the diagonal is open and closed. Via the first
+tensor factor, $C$ is a finite \'etale $L$-algebra, hence a product of fields
+\cite[Tag~\stackstag{00U3}]{stacks}. Multiplication $\mu\colon C\to L$
+selects a factor isomorphic to $L$ as an $L$-algebra.
+For $J_\Delta=\ker\mu$, that factor is the ideal $\Ann_C(J_\Delta)$ with unit
+$e_\Delta$. This yields canonical decompositions
+\begin{equation}
+  C\simeq L\times R^\circ,\qquad R^\circ=C/\Ann_C(J_\Delta),
+  \qquad
+  \mathcal C_{L/K}=\Delta\sqcup\mathcal C^\circ,
+  \label{eq:intrinsic-decomposition}
+\end{equation}
+where $\mathcal C^\circ=\Spec R^\circ$. The two factors have complementary
+idempotents $e_\Delta$ and $1-e_\Delta$.
+
+\begin{table}[H]
+  \centering
+  \caption{Collision decompositions and their realizations}
+  \label{tab:realizations}
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}L{.20\linewidth}L{.065\linewidth}L{.175\linewidth}L{.205\linewidth}>{\raggedright\arraybackslash}X L{.08\linewidth}@{}}
+    \toprule
+    \textbf{Realization} & \textbf{Map} & \textbf{Distinguished} & \textbf{Residual} & \textbf{Mechanism} & \textbf{Square} \\
+    \midrule
+    Scheme-theoretic & $f$ & $\Delta$ & $\mathcal C^\circ$ & Disjoint union & \eqref{eq:scheme-square} \\
+    Algebraic & $f$ & $L$ & $R^\circ$ & Direct product & \eqref{eq:algebra-square} \\
+    Galois-theoretic & $f$ & Diagonal orbit & Off-diagonal orbits & Orbits & \eqref{eq:sheet-square} \\
+    Idempotent & $f$ & $e_\Delta$ & $1-e_\Delta$ & Projectors & \eqref{eq:idempotent-square} \\
+    \midrule
+    Sheaf-theoretic & $f$ & $\mathscr F_\Delta$ & $\mathscr F_\circ$ & Clopen restriction & \eqref{eq:sheaf-square} \\
+    Representation & $f$ & $V_\Delta$ & $V_\circ$ & Invariant summands & \eqref{eq:representation-square} \\
+    Cohomological & $f$ & $H^\bullet_\Delta$ & $H^\bullet_\circ$ & Graded sum & \eqref{eq:cohomology-square} \\
+    Chow-theoretic & $f$ & $p_\Delta$ & $1-p_\Delta$ & Correspondences & \eqref{eq:chow-betti-square} \\
+    Artin motivic & $f$ & $h(\Delta)$ & $h(\mathcal C^\circ)$ & Direct sum & \eqref{eq:artin-square} \\
+    Characteristic class & $f$ & $\ch(E_\Delta)$ & $\ch(E_\circ)$ & Additivity & \eqref{eq:characteristic-square} \\
+    Harmonic & $f$ & $\mathcal H_\Delta$ & $\mathcal H_\circ$ & Orthogonal split & \eqref{eq:harmonic-square} \\
+    Spectral & $f$ & $P_\Delta$ & $1-P_\Delta$ & Spectral projection & \eqref{eq:spectral-square} \\
+    \midrule
+    Discrete logarithm & $\phi_x$ & $\Gamma\times\{0\}$ & $\Gamma\times(H_x\setminus\{0\})$ & Difference map & \eqref{eq:dlp-square} \\
+    \bottomrule
+  \end{tabularx}
+  \par\smallskip
+  \raggedright The first four rows are canonical descriptions of the generic
+  decomposition. The other rows for $f$ use specified coefficients or
+  constructions. The map $\phi_x$ is a finite-set example of the same
+  collision construction. Section~\ref{sec:realization-comparisons}
+  gives the comparison maps and their hypotheses.
+\end{table}
+
+\Needspace{11\baselineskip}
+\subsection{Pairs of sheets and fixed fields}
+\label{sec:sheet-comparison}
+
+Choose a normal closure $N/K$ containing $L$. Put $G=\Gal(N/K)$ and
+$H=\Gal(N/L)$. The sheet set $\Sigma=\Hom_K(L,N)$ identifies with $G/H$ by
+restriction. The geometric sheets of $\mathcal C_{L/K}$ are $\Sigma^2$, with
+the diagonal $G$-action. Write $\Delta_\Sigma$ for the subset of equal pairs.
+For a $G$-set $S$, let $\Map_G(S,N)$ denote the algebra of equivariant functions
+with the usual field action on $N$. Evaluation gives a commutative square
+\begin{equation}
+\begin{CD}
+  C @>{a\otimes b\,\mapsto\,[(i,j)\mapsto i(a)j(b)]}>> \Map_G(\Sigma^2,N) \\
+  @V{\mu}VV @VV{\mathrm{restriction\ to\ }\Delta_\Sigma}V \\
+  L @>{a\,\mapsto\,[i\mapsto i(a)]}>> \Map_G(\Sigma,N).
+\end{CD}
+\label{eq:sheet-square}
+\end{equation}
+The horizontal maps are isomorphisms. Indeed, the separable splitting
+$N\otimes_K L\simeq\prod_{i\in\Sigma}N$ gives the evaluations before taking
+$G$-invariants. On $N\otimes_K C$ the invariants recover $C$, as is seen by
+writing coefficients in a $K$-basis of $C$. The square sends $e_\Delta$ to
+the characteristic function of $\Delta_\Sigma$ and gives the orbit
+description in Table~\ref{tab:realizations}.
+
+Each $G$-orbit of pairs has a representative $(\iota,g\iota)$, where
+$\iota\colon L\hookrightarrow N$ is the chosen inclusion. Two such representatives
+give the same orbit exactly when their indices lie in the same double coset
+in $H\backslash G/H$. The stabilizer of $(\iota,g\iota)$ is
+$H\cap gHg^{-1}$. An equivariant function on that orbit is determined by
+its value at the representative, which can be any element of the fixed
+field of the stabilizer \cite[Tags \stackstag{03QR} and \stackstag{09DW}]{stacks}.
+Thus, with the $L$-algebra structure
+from the first tensor factor,
+\begin{equation}
+  C\simeq\prod_{HgH\in H\backslash G/H} N^{H\cap gHg^{-1}},
+  \qquad a\otimes b\longmapsto (a\,g(b))_{HgH}.
+  \label{eq:double-coset-product}
+\end{equation}
+Each coordinate is written using a chosen representative $g$. The identity
+double coset gives $\mu$, and the other orbits give $R^\circ$. The diagonal
+and residual pieces are natural under isomorphisms and under base change of
+the whole finite \'etale algebra. In a tower $K\subseteq L\subseteq M$, the
+pullback of $e_\Delta$ from $L$ tests equality of restrictions to $L$. The
+diagonal for $M$ tests equality of the embeddings of $M$ themselves.
+
+\subsection{The extension problem}
+
+The generic decomposition raises a model-level question. Given a domain
+$B$ with fraction field $K$ and a torsion-free $B$-algebra $\mathcal R$ whose
+generic fiber is $C$, does $e_\Delta$ lie in $\mathcal R$? The extension
+problem concerns the class of $e_\Delta$ in the $B$-module
+$\mathcal R[e_\Delta]/\mathcal R$. A nonzero residual factor is compatible
+with extension. The subsequent sections study this quotient on augmented
+models, compare it with diagonal contact and ramification, and ask when
+local inertia detects the failure of extension. Comparisons of further
+realizations concern the maps and hypotheses appropriate to each row of
+Table~\ref{tab:realizations}.

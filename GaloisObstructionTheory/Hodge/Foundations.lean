@@ -1,0 +1,63 @@
+module
+
+public import GaloisObstructionTheory.Hodge.Boundary.DifferentBaseChange
+public import GaloisObstructionTheory.Hodge.Boundary.NoetherDifferentRamification
+public import GaloisObstructionTheory.Hodge.Boundary.ProjectorExtensionLocalization
+public import GaloisObstructionTheory.Hodge.Boundary.ProjectorExtensionSupport
+public import GaloisObstructionTheory.Hodge.Boundary.ProjectorRamification
+public import GaloisObstructionTheory.Hodge.Boundary.Examples.CharacteristicTwoField
+public import GaloisObstructionTheory.Hodge.Boundary.Examples.CharacteristicTwoGeneric
+public import GaloisObstructionTheory.Hodge.Boundary.Examples.GroebnerRankThreeSpecialization
+public import GaloisObstructionTheory.Hodge.Collision.Agreement
+public import GaloisObstructionTheory.Hodge.Collision.BaseChange
+public import GaloisObstructionTheory.Hodge.Collision.DiagonalRigidity
+public import GaloisObstructionTheory.Hodge.Collision.FiniteSeparableDecomposition
+public import GaloisObstructionTheory.Hodge.Collision.IdempotentComparison
+public import GaloisObstructionTheory.Hodge.Collision.MarkedRecovery
+public import GaloisObstructionTheory.Hodge.LinearAlgebra.MarkedAugmentedAlgebraDecomposition
+public import GaloisObstructionTheory.Hodge.Realization.Betti.Examples.SplitGaloisMarkedComparison
+public import GaloisObstructionTheory.Hodge.Realization.Betti.Examples.SplitSingularComparison
+public import GaloisObstructionTheory.Hodge.Realization.Chow.GaloisProjector
+public import GaloisObstructionTheory.Hodge.SheafCohomology.CechComplex
+public import GaloisObstructionTheory.Hodge.SheafCohomology.CollisionContinuousComparison
+public import GaloisObstructionTheory.Hodge.SheafCohomology.CollisionContinuousH0
+public import GaloisObstructionTheory.Hodge.SheafCohomology.CollisionEtaleH0
+public import GaloisObstructionTheory.Hodge.SheafCohomology.CollisionPushforwardCohomology
+public import GaloisObstructionTheory.Hodge.SheafCohomology.CollisionStalkProjector
+public import GaloisObstructionTheory.Hodge.SheafCohomology.EtaleSheafComparison
+public import GaloisObstructionTheory.Hodge.SheafCohomology.EtaleStalkAction
+public import GaloisObstructionTheory.Hodge.SheafCohomology.FieldEtaleContinuousExactness
+public import GaloisObstructionTheory.Hodge.SheafCohomology.FieldEtaleInjectiveAcyclicity
+
+/-!
+# Collision, inertia, and geometric realizations
+
+The foundations derive contact and the Noether different from the diagonal
+ideal and compare them with the obstruction to extending the generic
+projector. The Galois sheet results and Chow projector interfaces record
+the hypotheses for boundary extension. The finite split example constructs
+the Chow and Betti realizations of the same marked residual ideal and proves
+the comparison of projector actions on rational singular cohomology in degree zero.
+
+For the affine collision, the constant finite pushforward stalk realizes the
+sheet permutation module and its diagonal projector. The exact finite
+pushforward compares source and base étale cohomology in every degree.
+The discrete pushforward stalk also gives continuous absolute Galois cochains
+and their induced diagonal projector on cohomology.
+Short exact sequences of sheaves give short exact underlying continuous
+cochain complexes and natural connecting maps.
+The stalk of the skyscraper sheaf at the field's geometric point is the
+continuous coinduction of its coefficient module from the trivial group.
+The continuous homogeneous complex of this representation contracts in
+positive degrees, giving vanishing for the stalks of injective étale sheaves.
+The geometric skyscraper also has vanishing positive étale cohomology by
+the exact point adjunction. In both theories the connecting map gives a
+cokernel description when the next cohomology group of the middle term vanishes.
+Over the field, taking the germ at the geometric point identifies global
+sections with invariant stalk vectors. This gives the natural degree-zero
+comparison with continuous cohomology. Dimension shifting through the
+skyscraper unit extends it naturally to all degrees on underlying abelian
+groups. The composite with the finite pushforward comparison intertwines
+the collision diagonal projectors. In degree zero and for the constant
+sheaf the description is the fixed part of the permutation module.
+-/

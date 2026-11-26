@@ -1,0 +1,97 @@
+\Needspace{10\baselineskip}
+\section{Ramification and inertia}
+\label{sec:ramification-and-inertia}
+
+\subsection{The obstruction on the diagonal}
+
+Let $A$ be a flat finite-type model over $B$ as in
+\S\ref{sec:projector-extension}. Write $J$ for the kernel of multiplication
+on $\mathcal R=A\otimes_B A$ and $\mathfrak D_{A/B}$ for the Noether
+different. At $P\in\Spec A$ with diagonal prime $\mathfrak q$ in
+$\mathcal R$, \eqref{eq:local-projector-obstruction} gives
+\begin{equation}
+  (\mathfrak O_{\mathrm{split}})_{\mathfrak q}\ne 0
+  \quad\Longleftrightarrow\quad \mathfrak D_{A/B}\subseteq P
+  \quad\Longleftrightarrow\quad A/B\text{ is not unramified at }P.
+  \label{eq:projector-ramification-support}
+\end{equation}
+The second equivalence uses the detection of the unramified locus by the
+Noether different \cite[Tag~\stackstag{0BVU}]{stacks}. The conormal module of the
+diagonal is $J/J^2\simeq\Omega_{A/B}$. Its support is the same closed
+set, while the contact ring specifies the scheme $\Spec(A/\mathfrak D_{A/B})$
+on the diagonal. Comparing the Noether different with a trace-dual
+different is an additional ideal comparison.
+\cite[Tags \stackstag{00RW} and \stackstag{0BW0}]{stacks}
+
+\subsection{Primes and inertia on the marked sheets}
+
+Suppose $B$ is a Noetherian normal domain. Let $A$ and $T$ be its integral
+closures in $L$ and in the marked normal closure $N$, respectively. Both
+are finite over $B$ \cite[Tag~\stackstag{032L}]{stacks}. Retain $G=\Gal(N/K)$ and
+$H=\Gal(N/L)$. For $\mathfrak p\in\Spec B$, choose a prime $Q$ of $T$
+over $\mathfrak p$. Let $D_Q$ be its stabilizer in $G$ and $I_Q$ the
+kernel of the action of $D_Q$ on $\kappa(Q)$.
+
+The primes of $A$ over $\mathfrak p$ are indexed by $D_Q\backslash G/H$
+via $D_QgH\mapsto P_g=g^{-1}(Q)\cap A$. Indeed, $G$ acts transitively on
+the primes of $T$ over $\mathfrak p$, and $H$ acts transitively on the
+primes of $T$ over each prime of $A$. Both assertions apply the same
+Galois prime-transitivity theorem in the two extensions \cite[Tag~\stackstag{0BRK}]{stacks}.
+The inertia orbit of $gH$ in the sheet set $G/H$ has cardinality
+\begin{equation}
+  n_g=[I_Q:I_Q\cap gHg^{-1}].
+  \label{eq:relative-inertia-index}
+\end{equation}
+Changing $g$ by a left factor in $D_Q$ conjugates the stabilizer by that
+factor, which normalizes $I_Q$. Changing $g$ by a right factor
+in $H$ leaves the sheet fixed. Thus $n_g$ depends only on $P_g$.
+The singleton $\{gH\}$ is a union of inertia orbits exactly when $n_g=1$.
+
+\subsection{The height-one comparison}
+
+Assume $\operatorname{ht}(\mathfrak p)=1$. Work over the discrete valuation
+ring $B_{\mathfrak p}$ and its finite normalizations. The normalization in
+$L$ is finite torsion-free over $B_{\mathfrak p}$ and hence flat, so the
+local calculation \eqref{eq:projector-ramification-support} applies to this
+model. Write $e_g$ for the ramification index of $A_{P_g}/B_{\mathfrak p}$,
+and $f_{i,g}=[\kappa(P_g):\kappa(\mathfrak p)]_i$ for its inseparable
+residue degree.
+
+\begin{theorem}[Relative inertia at a height-one point]
+\label{thm:height-one-relative-inertia}
+In this normalization model, $n_g=e_g f_{i,g}$. The generic diagonal
+projector extends at the diagonal prime over $P_g$ exactly when $n_g=1$.
+If the residue extension at $P_g$ is separable, then $n_g=e_g$.
+\end{theorem}
+
+\begin{proof}
+For a finite Galois extension over a discrete valuation ring, counting
+the primes of the normalization gives $|D_Q|=ef$, where $e$ is the local
+ramification index and $f$ the residue degree. The residue extension is
+normal and the action of $D_Q$ surjects onto its automorphism group. This
+group has order $f_s$, the separable residue degree, so $|I_Q|=ef/f_s=ef_i$.
+\cite[Tags \stackstag{09EB}, \stackstag{09ED}, and \stackstag{09EE}]{stacks}
+
+Apply the same identity to $N/g(L)$ at $Q$. Its inertia group is
+$I_Q\cap gHg^{-1}$, since its decomposition group is $D_Q\cap gHg^{-1}$
+and the kernel still fixes $\kappa(Q)$ pointwise. The ramification indices
+and the inseparable residue degrees multiply in the tower through
+$g(L)$. Dividing the two identities gives $n_g=e_g f_{i,g}$ after transporting
+the middle valuation by $g^{-1}$. \cite[Tags \stackstag{0BRL} and \stackstag{09HK}]{stacks}
+
+At $P_g$, unramifiedness is equivalent to $e_g=1$ and $f_{i,g}=1$, by
+the local criterion for a finite-type map of Noetherian rings and the
+discrete valuation description of the two maximal ideals. The two
+positive factors therefore have product $1$ exactly at the unramified
+points. Now use \eqref{eq:projector-ramification-support}.
+\cite[Tags \stackstag{024M} and \stackstag{039G}]{stacks}
+\end{proof}
+
+In the characteristic-two example of \S\ref{sec:char-two-projector}, the
+relation gives $(x+1)(x+1+t)=1$ and $t=x^2/(x+1)$. These formulas identify
+$A$ with $k[x,(x+1)^{-1}]$, so $A$ is the normalization in $L$. At the prime
+$(t,x)$, the local maximal ideal is generated by $x$. The ramification
+index is $2$ and the residue field is $k$. The generic extension is Galois,
+with the nonidentity automorphism $x\mapsto x+t$, so $n_g=2$ at the
+ramified point. The obstruction has the length-two contact algebra
+computed in \S\ref{sec:char-two-projector}.

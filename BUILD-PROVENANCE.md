@@ -1,0 +1,231 @@
+# Source revisions
+
+The initial extraction uses local copies from the listed commits. The destination replaces the source module prefix and retains the original declaration names. Entry modules collect the copied theorems and subsequent proofs under the new package. Lake depends on Mathlib and its pinned dependencies.
+
+| Source | Commit | Source directory | Destination |
+| --- | --- | --- | --- |
+| [Jacobian collision geometry](https://github.com/what-social-construct/jacobian-collision-geometry/tree/eae220689848f0222e51bd2fb2171dc277e3f92f) | `eae220689848f0222e51bd2fb2171dc277e3f92f` | `CollisionIdeals/` | `GaloisObstructionTheory/Jacobian/` |
+| [Hodge conjecture](https://github.com/what-social-construct/HodgeConjecture/tree/41389c557322fceccfad1fa0a2d7eb0e72b331b5) | `41389c557322fceccfad1fa0a2d7eb0e72b331b5` | `HodgeConjecture/` | `GaloisObstructionTheory/Hodge/` |
+| [Homotopical encryption](https://github.com/what-social-construct/homotopical-encrypt/tree/0172f4153e25305262659c83eb15f3fcc7856fc1) | `0172f4153e25305262659c83eb15f3fcc7856fc1` | `lean/` | `GaloisObstructionTheory/Homotopical/` |
+
+Each entry includes the required local imports from its source. The Jacobian selection starts with the general collision, residual, and generic fiber modules and retains the comparison to the actual target boundary. The Hodge selection centers on the collision different, finite split realizations, Chow projector interfaces, and the explicit Čech complex. The homotopical selection consists of the Helfer fragment and the cellular cochain machinery used by that fragment.
+
+The Jacobian source pins Lean 4.28.0. The copies use the module declarations and public import convention from its Lean 4.35 port. The graph presentation stays public and keeps its private helpers out of the exported definition body. The copies of `FiberProduct/UniversalProperty`, `Galois/NormalClosure`, `GenericFiber/FunctionField`, and `GenericFiber/CollisionDiagonal` also incorporate the port's proof compatibility edits. [Lean 4.35 port](https://github.com/what-social-construct/jacobian-collision-geometry/tree/67872a1b3e6c6a85e6c93ac0079b023282bc1510).
+
+The copy of `Galois/DecompositionSheets` uses the subgroup conjugation proof from the Hodge version of the same theorem to handle the Mathlib coercion in Lean 4.35. `Normalization/BaseTransversality` uses the current Mathlib coefficient and support API. `Galois/PolynomialCollisionPair` and `Keller/ConjugateInvariantObstruction` make the applications of the conjugate maps explicit. `Normalization/DivisorialHeight` and `Keller/DivisorVisibility` express prime heights using the current public `Ideal.height` API.
+
+The Jacobian and homotopical copies carry their respective upstream MIT licenses. The copied Jacobian `FiniteNormalClosure` and Hodge `CechComplex` modules retain their upstream attribution to Axiom Stacks and the corresponding Apache 2.0 notices. [Jacobian MIT](GaloisObstructionTheory/Jacobian/LICENSE), [Jacobian Axiom Stacks](GaloisObstructionTheory/Jacobian/General/Galois/AXIOM-STACKS-LICENSE), [homotopical MIT](GaloisObstructionTheory/Homotopical/LICENSE), [Hodge Axiom Stacks](GaloisObstructionTheory/Hodge/third_party/axiom-stacks/LICENSE).
+
+## Subsequent selections
+
+The three Collision Ideals source files were untracked in the source checkout at HEAD `eae220689848f0222e51bd2fb2171dc277e3f92f`. These SHA-256 hashes identify the source contents before the local module and Lean 4.35 changes.
+
+| Source path | Source SHA-256 | Local module |
+| --- | --- | --- |
+| `CollisionIdeals/General/Galois/CollisionFactorWitness.lean` | `d332698db4da3a949de158fe66d7dbdc93ed265083395d142bcb24e0541cce32` | [Selected evaluation](GaloisObstructionTheory/Jacobian/General/Galois/CollisionFactorWitness.lean) |
+| `CollisionIdeals/General/Galois/CollisionFactorDegree.lean` | `b467ec49a74617bba864fd141aba34bc0014f3cd79ea01e0e55f686d181286c6` | [Field image and degree](GaloisObstructionTheory/Jacobian/General/Galois/CollisionFactorDegree.lean) |
+| `CollisionIdeals/General/Keller/CollisionEtale.lean` | `32150b45f5343a086ced8b6b91509b703ae7b471b58d6167761eeca333ae56ae` | [Étale collision algebra](GaloisObstructionTheory/Jacobian/General/Keller/CollisionEtale.lean) |
+
+The selected map uses general pair evaluation at $(\iota,g\iota)$ as an $L$-algebra map, with $L$ acting through $\iota$ on the target. The local comparison proves the compositum and fixed-field descriptions of its image and identifies the identity coordinate with tensor multiplication followed by the marked embedding. [Pair evaluation](GaloisObstructionTheory/Jacobian/General/FiberProduct/Evaluation.lean), [fixed-field comparison](GaloisObstructionTheory/Jacobian/General/Galois/CollisionFactorComparison.lean).
+
+The polynomial automorphism selection uses the initial Jacobian pin `eae220689848f0222e51bd2fb2171dc277e3f92f`. The copied declarations keep their names and proof bodies with local module headers and imports. The birational Keller result applies in every finite dimension and lives under `General/Keller` here. That module adds the local equivalence between collision vanishing and polynomial invertibility by base change of the affine diagonal and the generic dimension calculation.
+
+| Source path | Source SHA-256 | Local module |
+| --- | --- | --- |
+| `CollisionIdeals/General/Automorphism/Criteria.lean` | `551e8b6a43c97dc471ce926d44217daa77ee08909116c537aface32b6f9b29a3` | [Polynomial inverse criteria](GaloisObstructionTheory/Jacobian/General/Automorphism/Criteria.lean) |
+| `CollisionIdeals/Planar/Research/Vanishing/BirationalAutomorphism.lean` | `f3b52b4595add8a0078966026ac405935bcb2393960055382ae8ec33baac8cc6` | [Birational Keller criterion](GaloisObstructionTheory/Jacobian/General/Keller/BirationalAutomorphism.lean) |
+
+The Homotopical selection adapts the matrix and coordinate formula from `lean/Laplacian/Grassmannian/Metric.lean` at `3ac164b2d1e3cdc2b75b3c2580902de403f65255`. The local proof recovers the subspace by taking the range of the represented map. This makes the extraction independent of the normalized Laplacian and chordal distance modules. [Source](https://github.com/what-social-construct/homotopical-encrypt/blob/3ac164b2d1e3cdc2b75b3c2580902de403f65255/lean/Laplacian/Grassmannian/Metric.lean), [local projector coordinates](GaloisObstructionTheory/Homotopical/Laplacian/Grassmannian/OrthogonalProjector.lean).
+
+The singular cochain selection uses Hodge source commit `4019d03aecb8ba1aca1fc428313100065ba941a0`. The files have the same names under `HodgeConjecture/Realization/Betti/` upstream and `GaloisObstructionTheory/Hodge/Realization/Betti/` here. The naturality copy omits two constant-class convenience lemmas and their path-connectedness imports. [Source directory](https://github.com/what-social-construct/HodgeConjecture/tree/4019d03aecb8ba1aca1fc428313100065ba941a0/HodgeConjecture/Realization/Betti).
+
+| File | Source SHA-256 | Local SHA-256 |
+| --- | --- | --- |
+| `SimplicialCochains.lean` | `9fee406269d3c3ef7e71dabec8eba6a86614dc196a1ead5565add0cc8c609a6e` | `9fee406269d3c3ef7e71dabec8eba6a86614dc196a1ead5565add0cc8c609a6e` |
+| `SingularCochains.lean` | `269a59ccbbd1d75a3133773b6074c9761b65d66b892c2583ad4034b1779087b7` | `033f481920fe43a8eb8b35c6e3caea734adc999a778bbd08e9486bfccdd359d6` |
+| `SingularDegreeZeroNaturality.lean` | `25edf70e6900156a7d5a5f24f0e4e345b3ce9ffac174943722c271394cd79052` | `ed58441bfef7575de29c66d0e29b07d07743ea104a832fc6b11ce70212215050` |
+
+The existing copies of `Sheaf/Cellular`, `Sheaf/Morphism`, `Sheaf/Hodge`, `Sheaf/Equivalence`, and `Helfer/CochainModel` agree outside import paths with Homotopical Encrypt commit `e619391ec7d40c5349ebe31846e24461e0b49649`. The harmonic representative isomorphism is local work on those modules. [Source directory](https://github.com/what-social-construct/homotopical-encrypt/tree/e619391ec7d40c5349ebe31846e24461e0b49649/lean), [harmonic cohomology](GaloisObstructionTheory/Homotopical/Sheaf/HarmonicCohomology.lean).
+
+## Standalone verification
+
+The workspace uses Lean 4.35.0 and Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. The extraction audit verified all nine package revisions in the lock file. The aggregate `lake build` passed with 4,368 jobs and all 282 project modules reachable from `GaloisObstructionTheory`, including the root module. [Toolchain](lean-toolchain), [dependency lock](lake-manifest.json).
+
+The 16 declarations in the five modules added by the subsequent selection were checked through the package import. Each depends only on `propext`, `Classical.choice`, and `Quot.sound`. The same import checks recovery of the existing cellular harmonic subspace from the matrix of its projector.
+
+The package-level audit of the five polynomial automorphism declarations reported only `propext`, `Classical.choice`, and `Quot.sound`. Manuscript §5 states the Keller criterion under the same hypotheses. [Polynomial automorphism criterion](GaloisObstructionTheory/Jacobian/General/Keller/BirationalAutomorphism.lean), [manuscript §5](manuscript/05-rigidity-and-scope/section.tex).
+
+The proofs added for manuscript §§2–3 cover the projector-extension quotient, its localization, the characteristic-two example, and the finite flat Galois prime-tower comparison including inseparable residues. The inertia modules use the pinned Mathlib. The source ledger records the related AxiomMath and NYLL references. [Projector extension](GaloisObstructionTheory/Hodge/Boundary/ProjectorExtension.lean), [characteristic-two generic model](GaloisObstructionTheory/Hodge/Boundary/Examples/CharacteristicTwoGeneric.lean), [projector ramification](GaloisObstructionTheory/Hodge/Boundary/ProjectorRamification.lean), [source ledger](SOURCE-LEDGER.md).
+
+The specialization proofs use Mathlib's right exactness of the tensor product,
+flatness for the kernel of simultaneous multiplication, and the tensor-quotient
+equivalence. The two new modules are local work for manuscript §2.
+[Annihilator base change](GaloisObstructionTheory/Hodge/Boundary/AnnihilatorBaseChange.lean),
+[contact base change](GaloisObstructionTheory/Hodge/Boundary/DifferentBaseChange.lean).
+
+The rank-three Gröbner example computes the total-degree initial ideal and
+uses Mathlib's tensor comparison for quotients of polynomial algebras to
+identify the actual closed fiber. Injective pair evaluation proves that the
+integral annihilator is fixed by exchange of the two tensor factors. A
+square-zero tensor moved by exchange witnesses strict growth. The Noether
+different and the canonical contact comparison commute with this
+specialization. The axiom audit of these comparisons reported only
+`propext`, `Classical.choice`, and `Quot.sound`.
+[Initial ideal](GaloisObstructionTheory/Hodge/Boundary/Examples/GroebnerRankThreeInitial.lean),
+[specialization](GaloisObstructionTheory/Hodge/Boundary/Examples/GroebnerRankThreeSpecialization.lean).
+
+The affine residual comparison reuses the flat annihilator proof and the
+polynomial generic-diagonal equivalence. The new module is local work.
+[Affine residual base change](GaloisObstructionTheory/Jacobian/General/GenericFiber/ResidualBaseChange.lean).
+
+The scheme square in manuscript §4 uses Mathlib's diagonal object comparison
+and pullback pasting. Its residual comparison uses the preimage of the open
+complement along the resulting map of collision spaces. The five declarations
+depend only on `propext`, `Classical.choice`, and `Quot.sound`.
+[Scheme base change](GaloisObstructionTheory/Hodge/Collision/BaseChange.lean).
+
+The algebraic square in manuscript §4 reuses the collision Chinese remainder
+equivalence. Finite separability supplies the hypotheses for that proof. The
+new $L$-algebra equivalence is defined on the pair of the multiplication map
+and the quotient by the diagonal annihilator. The equivalence and its two
+projection identities depend only on `propext`, `Classical.choice`, and
+`Quot.sound`.
+[Finite separable decomposition](GaloisObstructionTheory/Hodge/Collision/FiniteSeparableDecomposition.lean).
+
+General pair evaluation uses Mathlib's `Algebra.TensorProduct.productMap`.
+Its pure-tensor formula, diagonal identity, and postcomposition identity
+depend only on `propext` and `Quot.sound`.
+[Evaluation at a pair of embeddings](GaloisObstructionTheory/Jacobian/General/FiberProduct/Evaluation.lean).
+
+The Galois evaluation square uses linear independence of distinct algebra
+maps for split evaluation and descends along the fixed coefficients of the
+scalar-extended tensors. Both evaluation maps are $K$-algebra isomorphisms
+for a finite separable extension embedded in a finite Galois extension.
+The axiom audit of these isomorphisms, the square, and the split evaluation
+and descent inputs reported only `propext`, `Classical.choice`, and `Quot.sound`.
+[Split evaluation](GaloisObstructionTheory/Jacobian/General/Galois/SplitEvaluation.lean),
+[tensor invariants](GaloisObstructionTheory/Jacobian/General/Galois/TensorInvariants.lean),
+[evaluation square](GaloisObstructionTheory/Jacobian/General/Galois/EvaluationEquivalence.lean).
+
+The idempotent square uses the preimage of $(1,0)$ in the intrinsic product.
+The annihilator condition forces its evaluations at unequal pairs to vanish,
+and tensor multiplication gives the value on equal pairs. The axiom audit
+reported only `propext`, `Classical.choice`, and `Quot.sound`. The complementary
+indicator values were also checked in the degree-one case.
+[Idempotent comparison](GaloisObstructionTheory/Hodge/Collision/IdempotentComparison.lean).
+
+The sheaf square uses two-piece sheaf gluing over the clopen pullbacks of
+each small étale test scheme. The global comparison takes the product of
+the two localized pushforwards and identifies it with their biproduct.
+The sectionwise comparison, biproduct isomorphism, projector idempotence,
+and commutative square depend only on `propext`, `Classical.choice`, and
+`Quot.sound`. The package import also checks the square for the canonical
+decomposition of a separated étale collision.
+[Disjoint-cover gluing](GaloisObstructionTheory/Hodge/SheafCohomology/DisjointCover.lean),
+[étale sheaf comparison](GaloisObstructionTheory/Hodge/SheafCohomology/EtaleSheafComparison.lean).
+
+The agreement comparison uses the target diagonal and the pullback of
+two graphs. The rigidity and reconstruction proofs use the clopen
+decomposition and the diagonal quotient of the marked collision algebra.
+[Agreement](GaloisObstructionTheory/Hodge/Collision/Agreement.lean),
+[diagonal rigidity](GaloisObstructionTheory/Hodge/Collision/DiagonalRigidity.lean),
+[marked recovery](GaloisObstructionTheory/Hodge/Collision/MarkedRecovery.lean).
+
+The finite pushforward stalk comparison uses an étale chart over the
+normal closure and computes its projections by evaluation on germs. For
+constant coefficients the basis isomorphism intertwines the Galois action
+and the diagonal projector. The LaTeX build compiles manuscript §§1–5.
+The package-level axiom audit checked 11 declarations covering agreement,
+rigidity, reconstruction, inertia, and the sheaf and stalk comparisons.
+They depend only on `propext`, `Classical.choice`, and `Quot.sound`.
+[Stalk comparison](GaloisObstructionTheory/Hodge/SheafCohomology/CollisionPushforwardStalk.lean),
+[projector square](GaloisObstructionTheory/Hodge/SheafCohomology/CollisionStalkProjector.lean),
+[manuscript](manuscript/main.tex).
+
+The degree-zero comparison uses Mathlib's natural identification with
+global sections, the Galois cover's self-product graphs, and the germ
+isomorphism on the one-point splitting chart. Its additive equivalence
+and projector square are local proofs. Additivity also gives the clopen
+projector on étale cohomology in every degree for the two restrictions
+pushed back to the collision site.
+The axiom audit of eight declarations from these comparisons reported
+only `propext`, `Classical.choice`, and `Quot.sound`.
+[Finite Galois descent](GaloisObstructionTheory/Hodge/SheafCohomology/GaloisCoverDescent.lean),
+[étale cohomology](GaloisObstructionTheory/Hodge/SheafCohomology/EtaleCohomologyComparison.lean),
+[degree-zero square](GaloisObstructionTheory/Hodge/SheafCohomology/CollisionEtaleH0.lean).
+
+The all-degree finite-pushforward comparison uses the small étale slice
+adjunction and Mathlib's natural Ext comparison. The collision pushforward
+preserves epimorphisms by the finite product formula for its geometric
+stalk. The comparison for module sheaves uses the natural isomorphism
+between taking underlying abelian sheaves before or after pushforward.
+The six audited declarations in this comparison depend only on
+`propext`, `Classical.choice`, and `Quot.sound`.
+[Étale adjunction](GaloisObstructionTheory/Hodge/SheafCohomology/EtalePullbackAdjunction.lean),
+[preservation of epimorphisms](GaloisObstructionTheory/Hodge/SheafCohomology/CollisionPushforwardPreservesEpis.lean),
+[cohomology comparison](GaloisObstructionTheory/Hodge/SheafCohomology/CollisionPushforwardCohomology.lean).
+
+The local field comparison uses finite Galois chart representatives of
+germs, injectivity on one-point charts, and descent. The discrete stalk
+action is continuous because the chart fixing subgroup is open. Naturality
+of evaluation at the identity on homogeneous zero-cocycles gives the
+degree-zero continuous comparison and its collision projector square.
+Functoriality also gives the continuous cochain and cohomology projectors
+in every degree. The Chow–Betti comparison now uses the copied rational
+singular cochain complex on the split complex points. The finite real
+cellular comparison uses orthogonal projection in the degree-one cocycle
+space. The package-level axiom audit of 14 declarations reported only
+`propext`, `Classical.choice`, and `Quot.sound`. [Collision degree-zero square](GaloisObstructionTheory/Hodge/SheafCohomology/CollisionContinuousH0.lean),
+[all-degree continuous projectors](GaloisObstructionTheory/Hodge/SheafCohomology/CollisionContinuousCohomology.lean),
+[split singular comparison](GaloisObstructionTheory/Hodge/Realization/Betti/Examples/SplitSingularComparison.lean),
+[harmonic representatives](GaloisObstructionTheory/Homotopical/Sheaf/HarmonicCohomology.lean).
+
+The continuous cochain exactness proofs are local work on the pinned
+Mathlib complex. Evaluation at the identity and compact-open
+postcomposition give exactness on underlying modules. The absolute Galois
+group instances transport compactness along restriction to the separable
+closure, including over imperfect fields. The long exact sequence uses
+Mathlib's connecting morphism and its naturality, with the natural
+identification after forgetting topology. The skyscraper retraction uses
+the point adjunction and conservativity of a single geometric stalk over
+the field. The package-level audit of 10 declarations reported only
+`propext`, `Classical.choice`, and `Quot.sound`. [Cochain exactness](GaloisObstructionTheory/Hodge/SheafCohomology/FieldEtaleContinuousExactness.lean),
+[compactness](GaloisObstructionTheory/Hodge/SheafCohomology/AbsoluteGaloisCompactness.lean),
+[skyscraper unit](GaloisObstructionTheory/Hodge/SheafCohomology/FieldEtaleSkyscraper.lean).
+
+The comparison with continuous coinduction uses the product projections of
+Mathlib's skyscraper sheaf. The counit evaluates a germ at its representing
+lift. Compactness supplies a finite Galois quotient for each continuous
+function into a discrete target. The resulting equivariant linear
+equivalence uses the compact-open topology, which is discrete in this
+case. The package-level audit of six declarations reported only `propext`,
+`Classical.choice`, and `Quot.sound`. The source ledger records the parallel
+Axiom Stacks constructions at `f8e70c5dd04bfabcb423d5e325461f527c85a5d6`. [Finite Galois factorization](GaloisObstructionTheory/Hodge/SheafCohomology/AbsoluteGaloisContinuousFunctions.lean),
+[chart coordinates and counit](GaloisObstructionTheory/Hodge/SheafCohomology/FieldEtaleSkyscraperChart.lean),
+[coinduction equivalence](GaloisObstructionTheory/Hodge/SheafCohomology/FieldEtaleSkyscraperCoinduction.lean),
+[source ledger](SOURCE-LEDGER.md#realizations-and-descent).
+
+The local continuous contraction starts from diagonal restriction in the
+compact-open topology and extends it by signed coinduction. The proof uses
+the recursive differentials of Mathlib's homogeneous resolution and passes
+the identities through its invariants functor. On positive-degree cycles,
+the identity gives a section of the boundary map to cycles. Functoriality
+and the geometric skyscraper retraction transfer this vanishing to the
+actual stalks of injective small étale module sheaves. The package-level
+audit of four declarations reported only `propext`, `Classical.choice`, and
+`Quot.sound`. [Contraction](GaloisObstructionTheory/Hodge/SheafCohomology/ContinuousCoinductionAcyclicity.lean),
+[injective acyclicity](GaloisObstructionTheory/Hodge/SheafCohomology/FieldEtaleInjectiveAcyclicity.lean).
+
+The field comparison packages the germ comparison as a natural isomorphism
+in degree zero. The canonical unit into the skyscraper sheaf gives a
+functorial short exact sequence with vanishing positive cohomology of its
+middle term in both theories. Étale vanishing uses the exact point adjunction
+and the projectivity of the stalk of the constant integer sheaf. The two
+connecting maps present the next cohomology groups as cokernels, so the
+comparison extends by induction as a natural isomorphism on underlying
+abelian groups. Composing with the finite pushforward comparison yields the
+collision projector square. The package-level audit of ten declarations
+reported only `propext`, `Classical.choice`, and `Quot.sound`.
+[Étale vanishing](GaloisObstructionTheory/Hodge/SheafCohomology/FieldEtaleSkyscraperAcyclicity.lean),
+[field comparison](GaloisObstructionTheory/Hodge/SheafCohomology/FieldEtaleContinuousComparison.lean),
+[collision projector square](GaloisObstructionTheory/Hodge/SheafCohomology/CollisionContinuousComparison.lean).

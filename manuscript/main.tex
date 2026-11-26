@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amscd,amsthm,mathrsfs}
+\usepackage{array,booktabs,tabularx}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage[backend=biber,style=numeric,sorting=none,defernumbers=true]{biblatex}
+\usepackage[hidelinks]{hyperref}
+\addbibresource{references.bib}
+\addbibresource{repositories.bib}
+\DeclareFieldFormat[software]{url}{\href{#1}{GitHub}}
+\AtBeginBibliography{\raggedright}
+
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\CH}{CH}
+\DeclareMathOperator{\ch}{ch}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newtheorem{theorem}{Theorem}[section]
+
+\newcommand{\papertitle}{Galois Obstruction Theory}
+\newcommand{\stackstag}[1]{\href{https://stacks.math.columbia.edu/tag/#1}{#1}}
+\hypersetup{pdftitle={\papertitle}}
+
+\begin{document}
+\begin{center}
+  {\LARGE\papertitle\par}
+  \smallskip
+  \textit{Geometry, Diagonalization, and Rigidity}
+\end{center}
+
+\begin{abstract}
+A finite separable field extension $L/K$ determines a canonical splitting
+\[
+  L\otimes_K L\simeq L\times R^\circ.
+\]
+Complementary idempotents select the diagonal and residual factors. We study
+the extension, localization, and rigidity of this intrinsic decomposition.
+
+The generic collision scheme has algebraic, Galois-theoretic,
+sheaf-theoretic, and Artin motivic descriptions. Associated chain and
+cochain complexes give homological and cohomological invariants. For
+finite-dimensional cochain complexes with inner products, harmonic
+representatives compute cohomology. We study preservation and reconstruction
+of the decomposition across these realizations and its comparison with
+Chow classes, characteristic classes, and spectral projectors.
+
+On a torsion-free augmented model, the obstruction to extending the diagonal
+idempotent is the diagonal contact module. For a flat collision model this
+is the diagonal algebra modulo the Noether different. At height-one points
+of the base, relative inertia detects its support in the normalization.
+Specialization and Gr\"obner degeneration give further settings for tracking
+the projectors and the contact quotient.
+
+We ask where the decomposition extends, how its constituents meet at the
+boundary, and when a realization determines the marked geometry up to
+isomorphism. Affine collision geometry, smooth projective correspondences,
+arithmetic descent, and inverse Galois theory provide settings in which to
+study these questions.
+\end{abstract}
+
+\input{01-intrinsic-decomposition/section}
+\input{02-projector-extension/section}
+\input{03-ramification-and-inertia/section}
+\input{04-realization-comparisons/section}
+\input{05-rigidity-and-scope/section}
+
+\nocite{mathlib,jacobian-collision-geometry,hodge-conjecture,homotopical-encrypt}
+\printbibliography[notkeyword=formal,title={Mathematical References}]
+\printbibliography[keyword=formal,title={Formalizations and Computational Sources}]
+\end{document}

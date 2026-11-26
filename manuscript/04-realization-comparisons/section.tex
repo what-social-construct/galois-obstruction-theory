@@ -1,0 +1,388 @@
+\Needspace{10\baselineskip}
+\section{Realization comparisons}
+\label{sec:realization-comparisons}
+
+Write $Y=\mathcal C_{L/K}$, $Y^\circ=\mathcal C^\circ$, $S=\Sigma^2$,
+and $D=\Delta_\Sigma$. The maps below compare the constituents of
+Table~\ref{tab:realizations}. For additive comparisons, the equation
+$TP=P'T$ also gives $T(1-P)=(1-P')T$.
+
+\subsection{Agreement loci}
+
+For two morphisms $a,b\colon Z\to W$ over $S_0$, their agreement locus
+$\operatorname{Eq}(a,b)$ is defined by the Cartesian square
+\begin{equation}
+\begin{CD}
+  \operatorname{Eq}(a,b) @>>> Z \\
+  @VVV @VV{(a,b)}V \\
+  W @>{\Delta_{W/S_0}}>> W\times_{S_0} W.
+\end{CD}
+\label{eq:agreement-square}
+\end{equation}
+It is closed in $Z$ when $W$ is separated over $S_0$
+\cite[Tag~\stackstag{01KM}]{stacks}. In that case its open complement
+records disagreement on geometric points. For a square of schemes the two
+composites have a common domain and target, and commutativity means that
+their equalizer is the whole domain.
+
+Agreement is also a self-collision of a map with two tagged sources. On
+$Z_L\sqcup Z_R$ define $\Phi\colon Z_L\sqcup Z_R\to Z\times_{S_0}W$
+by $(\mathrm{id}_Z,a)$ on $Z_L$ and $(\mathrm{id}_Z,b)$ on $Z_R$. The
+ordered cross component $Z_L\times_{Z\times_{S_0}W}Z_R$ is canonically
+$\operatorname{Eq}(a,b)$ over $Z$. Indeed, the first coordinate enforces
+the same input in both copies, and the second enforces equality of the
+two values. The same-tag components are copies of $Z$. The two ordered
+cross components form the residual collision scheme for $\Phi$.
+
+\subsection{Schemes, coordinate rings, and sheets}
+
+For a $K$-scheme $T$, write $X_T=X\times_K T$ and $Y_T=Y\times_K T$.
+The diagonal of $X_T$ over $T$ is the base change of the diagonal of
+$X$ over $K$. The square
+\begin{equation}
+\begin{CD}
+  X_T @>{\delta_T}>> Y_T \\
+  @VVV @VVV \\
+  X @>{\delta}>> Y
+\end{CD}
+\label{eq:scheme-square}
+\end{equation}
+is Cartesian by the universal property of the self-fiber product.
+The clopen complement therefore pulls back to $Y^\circ\times_K T$.
+
+On coordinate rings, let $q^\circ\colon C\to R^\circ$ be the residual
+quotient. The product isomorphism of \eqref{eq:intrinsic-decomposition}
+intertwines the diagonal quotient and the first projection
+\begin{equation}
+\begin{CD}
+  C @>{(\mu,q^\circ)}>> L\times R^\circ \\
+  @V{\mu}VV @VV{\operatorname{pr}_1}V \\
+  L @>{\mathrm{id}}>> L.
+\end{CD}
+\label{eq:algebra-square}
+\end{equation}
+The second projection gives the corresponding square for $q^\circ$.
+For the Galois-theoretic row, \eqref{eq:sheet-square} compares
+multiplication with restriction to $D$. Its evaluation map $\varepsilon$
+sends $e_\Delta$ to $\mathbf 1_D$. It therefore intertwines the two
+multiplication projectors in the category of $K$-vector spaces
+\begin{equation}
+\begin{CD}
+  C @>{\varepsilon}>> \Map_G(S,N) \\
+  @V{e_\Delta\cdot(-)}VV @VV{\mathbf 1_D\cdot(-)}V \\
+  C @>{\varepsilon}>> \Map_G(S,N).
+\end{CD}
+\label{eq:idempotent-square}
+\end{equation}
+
+\subsection{Sheaves, representations, and cohomology}
+
+Let $j_\Delta$ and $j_\circ$ be the two clopen inclusions into $Y$.
+For an \'etale sheaf $\mathscr F$ of modules over a commutative
+coefficient ring $\Lambda$, put $\mathscr F_a=j_a^*\mathscr F$ for
+$a=\Delta,\circ$. Write $\mathscr F^\oplus=j_{\Delta!}\mathscr F_\Delta
+\oplus j_{\circ!}\mathscr F_\circ$, where $j_{a!}$ is extension by zero
+\cite[Tag~\stackstag{03S2}]{stacks}. Restriction to the clopen pieces
+gives the isomorphism $\theta$ in the square
+\begin{equation}
+\begin{CD}
+  \mathscr F @>{\theta}>> \mathscr F^\oplus \\
+  @V{P_{\mathscr F}}VV @VV{\mathrm{id}\oplus 0}V \\
+  \mathscr F @>{\theta}>> \mathscr F^\oplus.
+\end{CD}
+\label{eq:sheaf-square}
+\end{equation}
+Here $P_{\mathscr F}$ acts as identity on $\Delta$ and zero on $Y^\circ$.
+Each clopen inclusion is finite \'etale, so $j_{a!}\mathscr F_a$ agrees
+with $j_{a*}\mathscr F_a$ \cite[Tag~\stackstag{03S7}]{stacks}. Over an
+\'etale test scheme $W\to Y$, the two clopen pullbacks cover $W$ with
+empty intersection. The sheaf condition identifies $\mathscr F(W)$ with
+the product of its sections on the two pullbacks. In this product
+$P_{\mathscr F}$ keeps the first coordinate and sends the second to zero.
+
+\Needspace{7\baselineskip}
+Let $p:Y\to\Spec K$ be the structure map and let $\bar\eta$ be the
+geometric point given by an algebraic closure $\Omega$ of $K$ containing $N$.
+Write $M_{\mathscr F}=(p_*\mathscr F)_{\bar\eta}$ and denote by
+$P_{M_{\mathscr F}}$ the induced stalk projector. For the constant
+sheaf $\underline\Lambda$, the finite pushforward formula identifies
+$M_{\underline\Lambda}$ with $\Lambda$-valued functions on $S$
+\cite[Tag~\stackstag{03QP}]{stacks}. A germ represented by a section over
+$W\times_K Y$, with pointed \'etale neighborhood $(W,w)$, has coordinate
+at $s$ given by its germ at the product point $(w,s)$. Precomposition by
+$\Spec(\sigma)$ acts on both components of this product point and sends
+the lift $s$ to the pair of embeddings postcomposed by $\sigma$. The
+constant coefficient identification at a lift preserves its value under
+this transport. Thus the action on a coordinate function $v$ is
+$(\sigma v)(s)=v(\sigma^{-1}s)$ \cite[Tag~\stackstag{03QW}]{stacks}.
+All these embeddings factor through the normal closure, so this action
+factors through $G$. The comparison $b$ sends the basis vector at a
+sheet to its characteristic function and gives the equivariant square
+\begin{equation}
+\begin{CD}
+  \Lambda[S] @>{b}>> M_{\underline\Lambda} \\
+  @V{P_S}VV @VV{P_{M_{\underline\Lambda}}}V \\
+  \Lambda[S] @>{b}>> M_{\underline\Lambda}.
+\end{CD}
+\label{eq:representation-square}
+\end{equation}
+Both projectors keep the coordinates in $D$. This gives the permutation
+module splitting in every coefficient characteristic.
+
+For general $\mathscr F$ as above, put $G_K=\Gal(\Omega/K)$. Restriction
+identifies this group with $\Gal(K^{\mathrm{sep}}/K)$ with the Krull topology.
+Give $M_{\mathscr F}=(p_*\mathscr F)_{\bar\eta}$ the discrete topology.
+Every germ is represented on a finite Galois chart, and the open subgroup
+fixing the chart fixes the germ. Thus the action of $G_K$ is continuous
+\cite[Tag~\stackstag{03QW}]{stacks}. The stalk projector commutes with
+this action and induces idempotents on the continuous cochain complex and
+on its cohomology.
+Evaluation at $1$ in the first variable identifies homogeneous cochains
+with continuous functions of the remaining variables. In a short exact
+sequence of discrete coefficients, the first map is a topological embedding
+and the quotient map has a continuous section as a map of spaces. Thus
+postcomposition gives a short exact sequence in each cochain degree. The
+connecting maps on the underlying cohomology modules are natural in the
+short exact sequence.
+The finite product formula for the stalks makes $p_*$ exact on abelian
+sheaves \cite[Tag~\stackstag{03QP}]{stacks}. The \'etale pullback is
+exact and carries constant sheaves to constant sheaves. The comparison
+$\alpha_q$ follows by applying the exact adjunction to the Ext
+description of \'etale cohomology. The field comparison $\beta_q$
+then identifies the cohomology on $\Spec K$ with continuous Galois
+cohomology \cite[Tag~\stackstag{03QQ}]{stacks}.
+\begin{equation}
+\begin{CD}
+  H^q_{\mathrm{\acute et}}(Y,\mathscr F) @>{\alpha_q}>>
+  H^q_{\mathrm{\acute et}}(\Spec K,p_*\mathscr F) @>{\beta_q}>> H^q(G_K,M_{\mathscr F}) \\
+  @V{H^q(P_{\mathscr F})}VV @V{H^q(p_*P_{\mathscr F})}VV @VV{H^q(G_K,P_{M_{\mathscr F}})}V \\
+  H^q_{\mathrm{\acute et}}(Y,\mathscr F) @>{\alpha_q}>>
+  H^q_{\mathrm{\acute et}}(\Spec K,p_*\mathscr F) @>{\beta_q}>> H^q(G_K,M_{\mathscr F}).
+\end{CD}
+\label{eq:cohomology-square}
+\end{equation}
+The comparisons are natural on the underlying abelian groups, so both
+squares commute. The images of the two complementary
+projectors on the left are the cohomologies of $\Delta$ and $Y^\circ$
+with their restricted coefficients. Even for the constant sheaf, the
+cohomology in this square is taken with $G_K$.
+
+In degree zero the germ of a global section gives the canonical
+identification $\Gamma(\Spec K,p_*\mathscr F)\simeq M_{\mathscr F}^{G_K}$.
+For surjectivity, represent a fixed germ on a finite Galois chart. The
+germ map on this chart is injective by separatedness of the sheaf, since
+every pointed refinement covers the one-point chart. The section is
+therefore invariant under the chart automorphisms and descends by the
+sheaf equalizer. Evaluation of a continuous homogeneous zero-cocycle at
+the group identity gives the same fixed module. These identifications
+commute with coefficient maps and give $\beta_0$.
+
+Write $\bar\eta^*$ for the geometric stalk functor on the small \'etale
+site of $\Spec K$. For a coefficient module $M$, its right adjoint gives
+the skyscraper sheaf $\bar\eta_*M$ at $\bar\eta$
+\cite[Tag~\stackstag{00Y9}]{stacks}. A section over an \'etale chart $U$
+is a function from the set of lifts of $\bar\eta$ to $U$ into $M$.
+Let $\epsilon_M:\bar\eta^*\bar\eta_*M\to M$ be the counit. The comparison
+at the geometric point is
+\[
+  \bar\eta^*\bar\eta_*M\simeq\operatorname{Map}_{\mathrm{cts}}(G_K,M),
+  \qquad a\longmapsto\bigl(\tau\longmapsto\epsilon_M(\tau^{-1}\cdot a)\bigr),
+\]
+where $M$ is discrete. On a finite Galois chart the lifts are indexed by
+its Galois group. Restriction to a finer chart pulls functions back along
+the corresponding quotient map, and every continuous function to $M$
+factors through one of these finite quotients. The right side is the
+continuous coinduction of $M$ from the trivial group, with action
+$(\sigma\cdot f)(\tau)=f(\sigma^{-1}\tau)$.
+
+The homogeneous continuous cochains with coinduced coefficients admit a
+contraction in positive degrees. Write
+$Q(V)=\operatorname{Map}_{\mathrm{cts}}(G_K,V)$ with the compact-open topology and action
+$(\sigma\cdot f)(y)=\sigma\cdot f(\sigma^{-1}y)$, and write $\iota$ for
+the constant-function map. Starting with $R_0=Q(M)$, where $M$ has the
+trivial action, set $R_{n+1}=Q(R_n)$ and take the differentials
+$d_0=\iota$ and $d_{n+1}=\iota-Q(d_n)$. Define $h_n:R_{n+1}\to R_n$
+by $h_0(c)(y)=c(y)(y)$ and $h_{n+1}=-Q(h_n)$. Restriction to the
+diagonal makes $h_0$ continuous and equivariant, and $h_0d_0=1$ by
+evaluation on constant functions. The recursions and naturality of
+$\iota$ then give by induction
+\[
+  h_{n+1}d_{n+1}+d_nh_n=1 \quad\text{on }R_{n+1}.
+\]
+Taking $G_K$-invariants gives exactness of the homogeneous complex
+$(R_{q+1}^{G_K})_{q\geq0}$ in positive degrees.
+
+The unit $\mathscr I\to\bar\eta_*\bar\eta^*\mathscr I$ is monic because
+its stalk has a left inverse by adjunction and the geometric stalk
+detects monomorphisms. For injective $\mathscr I$ the unit splits, so
+$H^q(G_K,\mathscr I_{\bar\eta})=0$ for $q>0$ by the coinduced contraction.
+
+For any small \'etale module sheaf $\mathscr G$ on $\Spec K$, the same
+unit gives a natural short exact sequence
+\[
+  0\longrightarrow\mathscr G\longrightarrow\bar\eta_*\bar\eta^*\mathscr G
+    \longrightarrow\mathscr B_{\mathscr G}\longrightarrow 0.
+\]
+The middle term also has vanishing positive \'etale cohomology. The
+stalk functor is exact, and the sectionwise products defining its right
+adjoint preserve surjections and commute with forgetting the module action.
+The geometric stalk of the constant integer sheaf is $\mathbb Z$.
+On the underlying abelian sheaves the exact adjunction therefore reduces
+the \'etale Ext groups of $\bar\eta_*M$ to
+$\operatorname{Ext}^q_{\mathbf{Ab}}(\mathbb Z,M)=0$ for $q>0$.
+
+Thus in both cohomology theories the connecting map presents the
+degree-$(q+1)$ cohomology of $\mathscr G$ as the cokernel of the map from
+degree-$q$ cohomology of the middle term to that of $\mathscr B_{\mathscr G}$.
+Starting with $\beta_0$, the isomorphisms in degree $q$ on those two terms
+induce $\beta_{q+1}$ on the cokernels. A sheaf morphism induces a morphism
+of the canonical short exact sequences. Naturality of the connecting maps
+then proves naturality of $\beta_{q+1}$. Applying it to $p_*P_{\mathscr F}$
+gives the right-hand square in \eqref{eq:cohomology-square}.
+
+For constant coefficients one can calculate directly with the finite Galois cover
+$\Spec N\to\Spec K$. The sections of $p_*\underline\Lambda$ on the cover
+identify with $\Lambda[S]$ by evaluation on the split sheets. On the
+self-product of the cover, the two projections restrict on each
+automorphism graph to that automorphism and the identity. The sheaf
+equalizer therefore identifies global sections with $\Lambda[S]^G$.
+Under
+\[
+  H^0_{\mathrm{\acute et}}(Y,\underline\Lambda)\simeq\Lambda[S]^G,
+\]
+the diagonal projector is the restriction of $P_S$ to the fixed module.
+In orbit coordinates this retains the coordinate indexed by the
+diagonal orbit.
+
+\subsection{Chow correspondences, Artin motives, and characteristic classes}
+
+The two partial diagonals in $Y\times_K Y$ give complementary
+correspondence idempotents $p_\Delta$ and $1-p_\Delta$. Their actions on
+$\CH_0(Y)_{\mathbb Q}$ select the cycles on the two clopen parts
+\cite[Tag~\stackstag{0FFZ}]{stacks}. On a finite split complex scheme $Y'$
+with the same partition of its labels, let $\Delta'$ be its distinguished
+part and $p'_\Delta$ its partial diagonal correspondence. In the rational
+singular cochain complex of $Y'(\mathbb C)$, degree-zero cocycles are all
+functions on the complex points and degree-zero coboundaries vanish.
+Under this identification the cycle class map sends each point cycle to
+its characteristic function, so
+\begin{equation}
+\begin{CD}
+  \CH_0(Y')_{\mathbb Q} @>{\mathrm{cl}}>> H^0(Y'(\mathbb C),\mathbb Q) \\
+  @V{(p'_\Delta)_*}VV @VV{\mathbf 1_{\Delta'}\cdot(-)}V \\
+  \CH_0(Y')_{\mathbb Q} @>{\mathrm{cl}}>> H^0(Y'(\mathbb C),\mathbb Q).
+\end{CD}
+\label{eq:chow-betti-square}
+\end{equation}
+Both vertical maps keep exactly the point coordinates in $\Delta'$.
+
+For the Artin motive $h(Y)$, use rational Chow correspondences acting
+covariantly on zero-cycles. Its endomorphism algebra is
+$\mathcal A=\CH_0(Y\times_K Y)_{\mathbb Q}$. After base change to $N$,
+a correspondence acts by a matrix on $\mathbb Q[S]$. Each closed point
+of $Y\times_K Y$ gives the sum of the matrix units of one $G$-orbit in
+$S\times S$, with multiplicity one since $Y$ is finite \'etale.
+These sums form a basis of the equivariant endomorphism algebra
+$\mathcal B=\End_{\mathbb Q[G]}(\mathbb Q[S])$. Flat pullback respects
+composition of correspondences, which becomes matrix multiplication on
+the split scheme \cite[Tag~\stackstag{0FFZ}]{stacks}. The resulting
+algebra isomorphism $\omega_N$ gives the square
+\begin{equation}
+\begin{CD}
+  \mathcal A @>{\omega_N}>> \mathcal B \\
+  @V{p_\Delta\circ(-)}VV @VV{P_S\circ(-)}V \\
+  \mathcal A @>{\omega_N}>> \mathcal B.
+\end{CD}
+\label{eq:artin-square}
+\end{equation}
+Here $P_S$ uses rational coefficients. Indeed, the partial diagonal is
+the sum of the matrix units on the diagonal indexed by $D$. Its image
+and the image of the complementary projector give the two summands
+$h(\Delta)$ and $h(Y^\circ)$ of $h(Y)$.
+
+Let $K_0(Y)$ be the Grothendieck group of perfect complexes. On $K_0(Y)$
+and on $\CH^0(Y)_{\mathbb Q}$, let $Q_\Delta$ denote restriction to
+$\Delta$ followed by extension by zero.
+The Chern character on a zero-dimensional smooth scheme records the
+componentwise alternating ranks. Consequently
+\begin{equation}
+\begin{CD}
+  K_0(Y) @>{\ch}>> \CH^0(Y)_{\mathbb Q} \\
+  @V{Q_\Delta}VV @VV{Q_\Delta}V \\
+  K_0(Y) @>{\ch}>> \CH^0(Y)_{\mathbb Q}.
+\end{CD}
+\label{eq:characteristic-square}
+\end{equation}
+For a perfect complex $E$, the two projectors give
+$\ch(E)=\ch(E_\Delta)+\ch(E_\circ)$. A localized characteristic class
+on a model requires a specified complex and support.
+
+\subsection{Harmonic and spectral projectors}
+
+Suppose a coefficient realization on a chosen finite-dimensional real
+inner product cochain complex $(W^\bullet,d)$ supplies a self-adjoint
+cochain idempotent $P$ for $e_\Delta$. The identities
+$d_kP_k=P_{k+1}d_k$ and their adjoints imply that $P_k$ commutes with
+$\mathcal L_k=d_{k-1}d_{k-1}^*+d_k^*d_k$. Put
+$\mathcal H^k=\ker\mathcal L_k$. The harmonic representative
+isomorphism $\rho_k(h)=[h]$ \cite[\S3.2]{hansen-ghrist} gives
+\begin{equation}
+\begin{CD}
+  \mathcal H^k @>{\rho_k}>> H^k(W^\bullet) \\
+  @V{P_k|_{\mathcal H^k}}VV @VV{H^k(P)}V \\
+  \mathcal H^k @>{\rho_k}>> H^k(W^\bullet).
+\end{CD}
+\label{eq:harmonic-square}
+\end{equation}
+Both paths send $h$ to $[P_kh]$. The harmonic constituents are
+$\mathcal H_\Delta=\mathcal H^k\cap\operatorname{im}P_k$ and
+$\mathcal H_\circ=\mathcal H^k\cap\ker P_k$.
+For the finite real cellular complex in degree one, the inverse of $\rho_1$
+takes a cocycle to its orthogonal projection onto the orthogonal complement
+of $\operatorname{im}d_0$ in $\ker d_1$. This projection is constant on
+coboundary cosets.
+
+For the spectral row, let $E_\lambda$ be the eigenspaces of $\mathcal L_k$,
+put $E=\bigoplus_\lambda E_\lambda$, and let $\Psi_k:W^k\to E$ give
+the orthogonal eigenspace decomposition. Let $S_\Delta$ and $S_\circ$ be the
+spectra on $\operatorname{im}P_k$ and $\ker P_k$, and let $M_\Delta$
+keep the coordinates with eigenvalue in $S_\Delta$. The proposed
+spectral comparison is
+\begin{equation}
+\begin{CD}
+  W^k @>{\Psi_k}>> E \\
+  @V{P_k}VV @VV{M_\Delta}V \\
+  W^k @>{\Psi_k}>> E.
+\end{CD}
+\label{eq:spectral-square}
+\end{equation}
+It commutes exactly when $S_\Delta\cap S_\circ=\varnothing$. Under this
+condition each eigenspace lies in one block, so $P_\Delta=P_k$ is the
+spectral projection onto $S_\Delta$. If an eigenvalue occurs in both
+blocks, $M_\Delta$ keeps an eigenvector in the residual block that
+$P_k$ kills. Two nonzero harmonic blocks already share the eigenvalue zero.
+
+\Needspace{14\baselineskip}
+\subsection{An arithmetic collision space}
+
+Let $g$ have order $r>1$ and let $h=g^x$. Put
+$\Gamma=(\mathbb Z/r\mathbb Z)^2$ and define
+$\phi_x(a,b)=g^a h^b$. The kernel is
+$H_x=\{(-xb,b): b\in\mathbb Z/r\mathbb Z\}$. This relation also occurs
+in the Fourier formulation of discrete logarithms \cite[\S6]{shor}.
+Writing $C_x=\Gamma\times_{\langle g\rangle}\Gamma$, subtraction gives
+the square of finite sets
+\begin{equation}
+\begin{CD}
+  \Gamma @>{u\mapsto(u,u)}>> C_x \\
+  @V{\mathrm{id}}VV @VV{(u,v)\mapsto(u,v-u)}V \\
+  \Gamma @>{u\mapsto(u,0)}>> \Gamma\times H_x.
+\end{CD}
+\label{eq:dlp-square}
+\end{equation}
+The right map is an isomorphism with inverse $(u,w)\mapsto(u,u+w)$.
+It carries the residual to $\Gamma\times(H_x\setminus\{0\})$.
+The same square holds for the associated split finite \'etale schemes.
+The two constituent sizes are independent of $x$. Keeping the inclusion
+$H_x\subseteq\Gamma$ in the marked coordinates recovers $x$ from the
+unique element of $H_x$ with second coordinate $1$.
