@@ -66,9 +66,19 @@ proof are adapted to that map and use Mathlib's finite preimage theorem.
 | `HodgeConjecture/Cycles/FinitePushforwardCoefficients.lean` | `82c02193ed7e58f0194cfaefbee7cc49f892f26d3f5757640d2362e22c79feef` |
 | `HodgeConjecture/Cycles/FinitePushforwardComposition.lean` | `0bde0a67e6ada4917fa86f70974da24bc436dfd4d9faace561c08d8bb6f899d6` |
 
+The zero-dimensional Chow quotient adapts the integral-curve index,
+principal-divisor relation span, and quotient maps from
+`HodgeConjecture/Realization/Chow/Examples/SplitRationalEquivalence.lean`
+at the initial Hodge pin `41389c557322fceccfad1fa0a2d7eb0e72b331b5`.
+The source SHA-256 is `68282c797811d8fe7959d25f954e626201afaa095e7015840ba18af1fba80d2f`.
+The dimension proof uses the actual closed immersion into a discrete
+scheme, so the construction also applies to the nonsplit base.
+[Pinned Hodge file](https://github.com/what-social-construct/HodgeConjecture/blob/41389c557322fceccfad1fa0a2d7eb0e72b331b5/HodgeConjecture/Realization/Chow/Examples/SplitRationalEquivalence.lean),
+[local quotient](GaloisObstructionTheory/Hodge/Cycles/ZeroDimensionalChow.lean).
+
 ## Standalone verification
 
-The workspace uses Lean 4.35.0 and Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. The extraction audit verified all nine package revisions in the lock file. The aggregate `lake build` passed with 4,390 jobs and all 299 project modules reachable from `GaloisObstructionTheory`, including the root module. [Toolchain](lean-toolchain), [dependency lock](lake-manifest.json).
+The workspace uses Lean 4.35.0 and Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. The extraction audit verified all nine package revisions in the lock file. The aggregate `lake build` passed with 4,392 jobs and all 301 project modules reachable from `GaloisObstructionTheory`, including the root module. [Toolchain](lean-toolchain), [dependency lock](lake-manifest.json).
 
 The 16 declarations in the five modules added by the subsequent selection were checked through the package import. Each depends only on `propext`, `Classical.choice`, and `Quot.sound`. The same import checks recovery of the existing cellular harmonic subspace from the matrix of its projector.
 
@@ -192,6 +202,17 @@ eight declarations reported only `propext`, `Classical.choice`, and
 [Cycle operations](GaloisObstructionTheory/Hodge/Cycles/FiniteEtaleCycleOperations.lean),
 [split cycle comparison](GaloisObstructionTheory/Hodge/Realization/Chow/Examples/SplitCycleOperationsComparison.lean),
 [composition](GaloisObstructionTheory/Hodge/Realization/Chow/FiniteEtaleComposition.lean).
+
+The orbit classification makes the base spectrum finite and discrete.
+The class map is a linear equivalence because every integral closed
+support has dimension zero and the principal-divisor index is empty.
+The cycle pullback factors through the base quotient, its split Chow
+matrix gives the invariant matrix equivalence, and quotient composition
+takes the class of the cycle composition. The package-level audit of
+eight declarations reported only `propext`, `Classical.choice`, and
+`Quot.sound`.
+[Base geometry](GaloisObstructionTheory/Hodge/Correspondence/OrbitPoints.lean),
+[finite étale Chow comparison](GaloisObstructionTheory/Hodge/Realization/Chow/FiniteEtaleChow.lean).
 
 The idempotent square uses the preimage of $(1,0)$ in the intrinsic product.
 The annihilator condition forces its evaluations at unequal pairs to vanish,

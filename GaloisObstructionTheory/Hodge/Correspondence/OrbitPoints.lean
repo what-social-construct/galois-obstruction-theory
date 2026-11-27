@@ -140,6 +140,17 @@ theorem galoisPrimeSpectrum_isClosed_singleton (e : A ≃ₐ[K] B) (p : PrimeSpe
   exact (galoisEquivariantPrimeSpectrum_isClosed_singleton K N S (homeo p)).preimage
     homeo.continuous
 
+/-- The descended prime spectrum has finitely many points, indexed by the label orbits. -/
+theorem galoisPrimeSpectrum_finite (e : A ≃ₐ[K] B) : Finite (PrimeSpectrum A) :=
+  Finite.of_equiv Q (galoisPrimeSpectrumOrbitEquiv K N S e).symm
+
+/-- The descended prime spectrum is discrete because it is finite and all its points are closed. -/
+theorem galoisPrimeSpectrum_discreteTopology (e : A ≃ₐ[K] B) :
+    DiscreteTopology (PrimeSpectrum A) := by
+  let : Finite (PrimeSpectrum A) := galoisPrimeSpectrum_finite K N S e
+  let : T1Space (PrimeSpectrum A) := ⟨galoisPrimeSpectrum_isClosed_singleton K N S e⟩
+  exact Finite.instDiscreteTopology
+
 variable [FiniteDimensional K N] [IsGalois K N]
 
 /-- The scalar-extension projection sends each split point to its orbit on the base. -/

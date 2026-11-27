@@ -21,6 +21,7 @@ public import GaloisObstructionTheory.Hodge.Realization.Betti.Examples.SplitGalo
 public import GaloisObstructionTheory.Hodge.Realization.Betti.Examples.SplitSingularComparison
 public import GaloisObstructionTheory.Hodge.Realization.Chow.Examples.SplitOrbitBasis
 public import GaloisObstructionTheory.Hodge.Realization.Chow.Examples.SplitOrbitPullback
+public import GaloisObstructionTheory.Hodge.Realization.Chow.FiniteEtaleChow
 public import GaloisObstructionTheory.Hodge.Realization.Chow.FiniteEtaleComposition
 public import GaloisObstructionTheory.Hodge.Realization.Chow.GaloisProjector
 public import GaloisObstructionTheory.Hodge.SheafCohomology.CechComplex
@@ -53,6 +54,8 @@ In compatible equivariant split presentations, finite pushforward
 commutes with scalar-extension pullback on rational cycles.
 The triple-product comparison carries rational cycle composition to
 split Chow composition in these presentations.
+The zero-dimensional quotient identifies rational Chow classes on the
+base with these cycles and realizes them by the same invariant matrices.
 
 For the affine collision, the constant finite pushforward stalk realizes the
 sheet permutation module and its diagonal projector. The exact finite

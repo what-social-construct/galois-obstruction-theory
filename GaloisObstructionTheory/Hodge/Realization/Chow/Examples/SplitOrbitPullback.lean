@@ -50,11 +50,20 @@ instance splitOrbitProjection_etale [FiniteDimensional K N] [Algebra.IsSeparable
 
 /-- Pull cycles back to the split scheme, take their Chow class, and read
 its matrix in split correspondence coordinates. -/
+@[expose]
 def splitOrbitPullbackMatrix [FiniteDimensional K N] [DecidableEq I]
     (split : N ⊗[K] A ≃ₐ[N] ((I × I) → N)) : Cycles Y ℚ →ₗ[ℚ] Matrix I I ℚ :=
   (matrixAlgEquiv N I).toLinearMap.comp
     ((SplitZeroCycles.classMap N (I × I) ℚ).comp
       (finiteFiberPullback (splitOrbitProjection K N A I split) ℚ))
+
+@[simp]
+theorem splitOrbitPullbackMatrix_apply [FiniteDimensional K N] [DecidableEq I]
+    (split : N ⊗[K] A ≃ₐ[N] ((I × I) → N)) (z : Cycles Y ℚ) :
+    splitOrbitPullbackMatrix K N A I split z =
+      matrixAlgEquiv N I (SplitZeroCycles.classMap N (I × I) ℚ
+        (finiteFiberPullback (splitOrbitProjection K N A I split) ℚ z)) := by
+  rfl
 
 variable [FiniteDimensional K N] [IsGalois K N] [MulAction (N ≃ₐ[K] N) I]
 
