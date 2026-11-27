@@ -18,6 +18,7 @@ public import GaloisObstructionTheory.Hodge.Collision.MarkedRecovery
 public import GaloisObstructionTheory.Hodge.Correspondence.OrbitPoints
 public import GaloisObstructionTheory.Hodge.Correspondence.SplitCyclePushforward
 public import GaloisObstructionTheory.Hodge.LinearAlgebra.MarkedAugmentedAlgebraDecomposition
+public import GaloisObstructionTheory.Hodge.LinearAlgebra.PolarizedDegreeComparison
 public import GaloisObstructionTheory.Hodge.Realization.Betti.Examples.SplitGaloisMarkedComparison
 public import GaloisObstructionTheory.Hodge.Realization.Betti.Examples.SplitSingularComparison
 public import GaloisObstructionTheory.Hodge.Realization.Betti.RelativeCochains

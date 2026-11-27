@@ -99,6 +99,10 @@ On the finite real cellular complex the harmonic representative of a degree-one 
 
 The finite-set DLP example applies the collision construction to its evaluation map. The marked kernel inclusion, which the comparison retains, determines the logarithm.
 
+### Rosati equality for polarized endomorphisms
+
+Geometric positivity of $Q_H$ on the real endomorphism algebra makes $Q_H(u-v)=0$ equivalent to $u=v$. The complex Tate realization takes values in a real space of operators with quadratic form $B(T)=\operatorname{Re}\operatorname{Tr}(T^*T)$. Compatibility of adjoints and the Tate trace formula give $B(\rho u-\rho v)=2gQ_H(u-v)$. Since $g>0$, this detects the same equality. The Lean proofs use positivity and the pullback identity as inputs. [Geometric proof and hypotheses](RESEARCH-PROGRAM.md#polarized-abelian-varieties), [Lean declarations](GaloisObstructionTheory/Hodge/LinearAlgebra/PolarizedDegreeComparison.lean).
+
 ## 5. Diagonal rigidity and marked reconstruction
 
 For a separated étale map, residual emptiness makes the relative diagonal an isomorphism and the original map a monomorphism. Étaleness then makes it an open immersion. The marked collision algebra of a finite separable extension recovers its diagonal field through the quotient by $(1-e_\Delta)C$. Lean proves that an equivalence of collision algebras preserving the mark descends to an equivalence of the diagonal fields. [Lean rigidity criterion](GaloisObstructionTheory/Hodge/Collision/DiagonalRigidity.lean), [marked reconstruction](GaloisObstructionTheory/Hodge/Collision/MarkedRecovery.lean).

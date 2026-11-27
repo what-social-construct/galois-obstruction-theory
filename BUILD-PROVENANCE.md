@@ -124,9 +124,13 @@ The companion under `research/HodgeComparison/` depends on the main package by r
 | `Realization/Chow/ProjectiveLineFinitePoint.lean` | `18a88897af65c82bb67f0c0acb0a7e24ca58471926198b447b324a485686bf02` | `18a88897af65c82bb67f0c0acb0a7e24ca58471926198b447b324a485686bf02` |
 | `Realization/DeRham/ProjectiveLineFinitePointComparison.lean` | `5906f07045eb003f41e2285b64422a46f2fd26108210d425614a73b2425534eb` | `5906f07045eb003f41e2285b64422a46f2fd26108210d425614a73b2425534eb` |
 
+### Rosati criterion handoff
+
+Galois owns the module `GaloisObstructionTheory.Hodge.LinearAlgebra.PolarizedDegreeComparison`. Its sole import is `Mathlib.LinearAlgebra.QuadraticForm.Basic`. The complete Lean source has SHA-256 `1f3e47c52d53a4b02fca819996b14a39dfe03e6fd1d7461ff53bba0383ef331b`. Downstream checks applied all three declarations with $c=2g$ and $g>0$ over both $\mathbb Q$ and $\mathbb R$. Each declaration depends only on `propext`, `Classical.choice`, and `Quot.sound`. [Lean source](GaloisObstructionTheory/Hodge/LinearAlgebra/PolarizedDegreeComparison.lean), [geometric hypotheses and proof status](RESEARCH-PROGRAM.md#polarized-abelian-varieties), [downstream handoff](https://github.com/what-social-construct/P-VS-NP/blob/05571eb96020927455f3eb3641d27e572a1e132c/SOURCE-LEDGER.md#handoff-to-galois-collision).
+
 ## Standalone verification
 
-The workspace uses Lean 4.35.0 and Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. The extraction audit verified all nine package revisions in the lock file. The aggregate `lake build` passed with 4,404 jobs and all 313 project modules reachable from `GaloisObstructionTheory`, including the root module. [Toolchain](lean-toolchain), [dependency lock](lake-manifest.json).
+The workspace uses Lean 4.35.0 and Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. The extraction audit verified all nine package revisions in the lock file. The aggregate `lake build` passed with 4,405 jobs and all 314 project modules reachable from `GaloisObstructionTheory`, including the root module. [Toolchain](lean-toolchain), [dependency lock](lake-manifest.json).
 
 The package-level axiom audit of 15 declarations from the ordinary Chow comparison, relative cochains, and quadratic branch calculation reported only `propext`, `Classical.choice`, and `Quot.sound`.
 

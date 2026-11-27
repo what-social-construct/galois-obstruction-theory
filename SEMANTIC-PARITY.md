@@ -134,6 +134,13 @@ The manuscript's intrinsic decomposition fixes a marked normal closure $N/K$, wi
 | Green operator | $G_\Delta=\Delta^+$, $1-P_{\mathrm{harm}}=\Delta G_\Delta=G_\Delta\Delta$ | Range inverse for the actual degree-one Laplacian and transport along Laplacian intertwiners | [`degreeOneLaplacian_isPositive`, `harmonicOneProjection`](GaloisObstructionTheory/Homotopical/Sheaf/Hodge.lean), [external range-inverse proof](https://github.com/tonysf/rockafellar/blob/10e9c0beba469f001425f5b2aa9d2fb4f317ba65/RockafellarWets/Chapter11/QuadraticPseudoinverse.lean#L19) | Target for the local Green operator and its comparison with the existing harmonic projector. The external proof supplies the range condition for uniqueness. |
 | Homotopical | $H^i(C^\bullet)$ under quasi-isomorphism | Invariance of homology objects and the closed cohomology tests | [`Data.complex`, `homologyIso`, `closedTestInvariance`](GaloisObstructionTheory/Homotopical/Helfer/CochainModel.lean) | Proof present for the explicit bounded-below real cochain model and Helfer fragment. The argument that all objects are fibrant here uses semisimplicity of the coefficient field. |
 
+## Originating object — a polarized abelian variety
+
+| Realization | Manuscript notation | Semantic role | Lean declaration / owner | Status / guardrail |
+| --- | --- | --- | --- | --- |
+| Rosati equality, research program §18 | $Q_H(u-v)=0\iff u=v$ on $\operatorname{End}^0(A)\otimes\mathbb R$ | The mixed degree on the difference detects equality of endomorphisms extended to real scalars. | [`sub_eq_zero_iff`](GaloisObstructionTheory/Hodge/LinearAlgebra/PolarizedDegreeComparison.lean), [written geometric proof](RESEARCH-PROGRAM.md#polarized-abelian-varieties). | Lean proves the equivalence given positive definiteness. The geometric construction of $Q_H$ and its positivity for a symmetric ample class have written proofs. |
+| Tate realization, research program §18 | $B(\rho x)=2gQ_H(x)$ | The real trace form of the realized difference detects the same equality and implies faithfulness. | [`realized_sub_eq_zero_iff`, `injective_of_quadratic_pullback`](GaloisObstructionTheory/Hodge/LinearAlgebra/PolarizedDegreeComparison.lean). | Lean takes the quadratic pullback identity and nonzero scalar as hypotheses. The Tate trace normalization and the existence of a Hermitian form compatible with Rosati have written proofs. |
+
 ## Originating object — the collision geometry of a Keller map
 
 | Realization | Manuscript notation | Semantic role | Lean declaration / owner | Status / guardrail |

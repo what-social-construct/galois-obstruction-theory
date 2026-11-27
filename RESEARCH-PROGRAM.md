@@ -1156,6 +1156,32 @@ $$
 
 The central additional problem is establishing how arbitrary rational Hodge classes relate to the Galois decomposition framework.
 
+### Polarized abelian varieties
+
+Galois Obstruction Theory owns the general Rosati equality criterion and its realization hypotheses. Let $A$ be an abelian variety of dimension $g>0$ over an algebraically closed field $K$, and let $H$ be the numerical class of a symmetric ample line bundle. For a group endomorphism $x$ of $A$, put
+
+$$
+Q_H(x)=\frac{x^*H\cdot H^{g-1}}{H^g},\qquad E=\operatorname{End}^0(A)=\operatorname{End}(A)\otimes_{\mathbb Z}\mathbb Q.
+$$
+
+**Written geometric proof.** The theorem of the cube gives a quadratic form that extends to $E$. For $x\ne0$ the image of $x$ has positive dimension. A suitable hyperplane section for a very ample multiple of $H$ pulls back to a nonzero effective divisor, whose intersection with $H^{g-1}$ is positive. Homogeneity gives positivity on nonzero rational quasi-endomorphisms. On $E_{\mathbb R}=E\otimes_{\mathbb Q}\mathbb R$, density gives positive semidefiniteness. A singular rational Gram matrix would have a nonzero rational kernel vector, so the real extension is positive definite. Consequently $Q_H(u-v)=0\iff u=v$ for $u,v\in E_{\mathbb R}$. [Written proof of the degree form and positivity](https://github.com/long-mathematics/abelian-degree-polynomials/blob/117cb4e316eb7977ff7144e68ab8fe7c8c1f0f21/papers/abelian_comparison_streamlined.tex#L33-L81).
+
+**Written realization proof.** Write $x^\dagger=\varphi_H^{-1}x^\vee\varphi_H$. For a prime $\ell\ne\operatorname{char}K$, the degree–determinant identity on the rational Tate module gives
+$$
+\operatorname{Tr}_{V_\ell A}(x^\dagger x)=2g\,Q_H(x)\qquad(x\in E).
+$$
+For the complex realization choose an abstract field embedding $\iota:\overline{\mathbb Q}_\ell\hookrightarrow\mathbb C$ and put $V=V_\ell A\otimes_{\mathbb Q_\ell,\iota}\mathbb C$. There is a single positive definite Hermitian form on $V$ for which the action of $x^\dagger$ is the adjoint of the action of $x$ for every $x\in E$. With $W=\operatorname{End}_{\mathbb C}(V)$ viewed as a **real** vector space, set $B(T)=\operatorname{Re}\operatorname{Tr}_{\mathbb C}(T^*T)$. The real-linear extension $\rho:E_{\mathbb R}\to W$ then satisfies $B(\rho x)=2g\,Q_H(x)$. The construction of $Q_H$, its geometric positivity, the Tate trace identity, and the compatible Hermitian form have written proofs. Formalizing these geometric inputs in Lean remains open. [Degree identity and Hermitian comparison](https://github.com/long-mathematics/abelian-degree-polynomials/blob/117cb4e316eb7977ff7144e68ab8fe7c8c1f0f21/papers/abelian_comparison_streamlined.tex#L50-L91).
+
+**Lean proofs.** Import `GaloisObstructionTheory.Hodge.LinearAlgebra.PolarizedDegreeComparison`. The three declarations below belong to the namespace `HodgeConjecture.PolarizedDegreeComparison`. For the geometric application take $Q=Q_H$ and $c=2g$. [Lean source](GaloisObstructionTheory/Hodge/LinearAlgebra/PolarizedDegreeComparison.lean).
+
+| Declaration | Hypotheses | Proven statement |
+| --- | --- | --- |
+| `sub_eq_zero_iff` | A positive definite quadratic form $Q$ | $Q(u-v)=0\iff u=v$ |
+| `realized_sub_eq_zero_iff` | Also a linear $\rho$, a target quadratic form $B$, and $B(\rho x)=cQ(x)$ for every $x$, with $c\ne0$ and no zero divisors in the scalar ring | $B(\rho u-\rho v)=0\iff u=v$ |
+| `injective_of_quadratic_pullback` | The same pullback hypotheses | $\rho$ is injective |
+
+Further geometric targets include mixed-degree comparison with exterior powers and its specialization to Frobenius on a curve Jacobian. P-vs-NP owns the smooth model of its degree-24 curve, the Frobenius calculation on its genus-43 Jacobian, and the common-line application. [Hu's abelian comparison](https://doi.org/10.1090/jag/806), [P-vs-NP handoff](https://github.com/what-social-construct/P-VS-NP/blob/05571eb96020927455f3eb3641d27e572a1e132c/SOURCE-LEDGER.md#handoff-to-galois-collision).
+
 ## §19. Quasi-projective and singular geometry
 
 Study compactifications, mixed Hodge structures, singular characteristic classes, normalization, and boundary-supported obstruction geometry.
