@@ -11,7 +11,7 @@ public import GaloisObstructionTheory.Hodge.Boundary.Examples.GroebnerRankThreeS
 public import GaloisObstructionTheory.Hodge.Boundary.Examples.SquareCoverTensor
 public import GaloisObstructionTheory.Hodge.Collision.Agreement
 public import GaloisObstructionTheory.Hodge.Collision.BaseChange
-public import GaloisObstructionTheory.Hodge.Collision.CollisionModuleFibers
+public import GaloisObstructionTheory.Hodge.Collision.CollisionComplexFibers
 public import GaloisObstructionTheory.Hodge.Collision.DiagonalRigidity
 public import GaloisObstructionTheory.Hodge.Collision.FiniteSeparableDecomposition
 public import GaloisObstructionTheory.Hodge.Collision.IdempotentComparison
@@ -27,6 +27,7 @@ public import GaloisObstructionTheory.Hodge.Realization.Chow.ArtinChowCompositio
 public import GaloisObstructionTheory.Hodge.Realization.Chow.ArtinChowDiagonal
 public import GaloisObstructionTheory.Hodge.Realization.Chow.ArtinChowProjector
 public import GaloisObstructionTheory.Hodge.Realization.Chow.ArtinOrdinaryChow
+public import GaloisObstructionTheory.Hodge.Realization.Chow.BoundedModuleFibers
 public import GaloisObstructionTheory.Hodge.Realization.Chow.CollisionChernCharacter
 public import GaloisObstructionTheory.Hodge.Realization.Chow.Examples.SplitOrbitBasis
 public import GaloisObstructionTheory.Hodge.Realization.Chow.Examples.SplitOrbitPullback
@@ -57,6 +58,10 @@ the closed points by double cosets and identifying their fields recovers
 the fixed-field product as an algebra over the left tensor factor. Every
 module over the collision algebra decomposes naturally into residue-field
 fibers, with each idempotent acting by restriction to its component.
+For cochain complexes, these isomorphisms commute with the differentials
+and with cochain maps. Both idempotents act by the corresponding coordinate
+projections. Bounded complexes of finite modules give bounded representatives
+over the residue fields with the same bound on degrees.
 The finite split example constructs
 the Chow and Betti realizations of the same marked residual ideal and proves
 the comparison of projector actions on rational singular cohomology in degree zero.

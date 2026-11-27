@@ -1139,22 +1139,11 @@ $$
 
 That is a specific rigidity objective, not the general definition of obstruction.
 
-## §18. The smooth projective case — Hodge conjecture
+## §18. Hodge realizations of collision correspondences
 
-Assume smooth projective complex varieties.
+Let $X$ be a smooth projective complex variety of dimension $d$. Suppose a collision construction supplies a correspondence $p\in\mathrm{CH}^d(X\times X)_{\mathbb Q}$ with $p\circ p=p$. The diagonal class is the identity for composition, so $[\Delta_X]-p$ gives the complementary projector. The comparison problem here is to identify the actions of these two specified cycles on rational cohomology and determine their image Hodge structures. For finite split sheets the cycle class map is an isomorphism in degree zero, and the local Lean proof uses its inverse to lift each class in that model. [Finite split proof](GaloisObstructionTheory/Hodge/Realization/Betti/Examples/SplitTateBlock.lean#L189).
 
-Develop generically finite presentations, Galois correspondences, algebraic projectors, Chow classes, and their Hodge realizations.
-
-Investigate
-
-$$
-\operatorname{cl}:
-\mathrm{CH}^{p}(X)_{\mathbb Q}
-\longrightarrow
-H^{2p}(X,\mathbb Q)\cap H^{p,p}(X).
-$$
-
-The central additional problem is establishing how arbitrary rational Hodge classes relate to the Galois decomposition framework.
+The Hodge Conjecture repository owns the converse existence problem. Given a rational class $\alpha$ of type $(r,r)$ in $H^{2r}(X,\mathbb Q)$, does some $z\in\mathrm{CH}^r(X)_{\mathbb Q}$ satisfy $\operatorname{cl}(z)=\alpha$? The rational Hodge conjecture asks this for every such $X$, $r$, and $\alpha$. The upstream Lean interface distinguishes a statement for one model from a statement quantified over a family. Our comparison project pins the Hodge results used here. [Hodge class interface](https://github.com/what-social-construct/HodgeConjecture/blob/1dd1b2790bd0530d1a32cab417674dc6551fa984/HodgeConjecture/Realization/HodgeClasses.lean), [comparison project](research/HodgeComparison/lakefile.toml).
 
 ### Polarized abelian varieties
 
