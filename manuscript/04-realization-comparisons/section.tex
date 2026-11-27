@@ -276,6 +276,17 @@ its characteristic function, so
 \end{equation}
 Both vertical maps keep exactly the point coordinates in $\Delta'$.
 
+More generally, for $X_T=\coprod_{t\in T}\Spec N$ over a field $N$ and
+a finite label set $T$, every integral support is a point of dimension
+zero. There are no integral curves contributing principal-divisor
+relations. Sending a reduced point to its basis vector identifies
+$\CH_0(X_T)_{\mathbb Q}$ with $\mathbb Q^T$. For a map of label
+sets $u:T\to T'$, pushforward sums the coordinates over each fiber of
+$u$, and flat pullback sends $b$ to $b\circ u$. Thus on the split
+correspondence scheme the ordinary Chow class and its labelled
+presentation have the same point coefficients
+\cite{hodge-projective-line-comparisons}.
+
 For the Artin motive $h(Y)$, use rational Chow correspondences acting
 covariantly on zero-cycles. Its endomorphism algebra is
 $\mathcal A=\CH_0(Y\times_K Y)_{\mathbb Q}$. The finite \'etale pair
@@ -347,9 +358,19 @@ presentation $j$ takes $\sigma$ to $(\sigma,\sigma)$, so $j_*[\Delta]$
 has coefficient $\mathbf 1_D$ on the split points of $Y$. Applying the
 pushforward square first to $j$ and then to $d$ gives
 \[
-  \omega_N(p_\Delta)=\operatorname{diag}(\mathbf 1_D)=P_S,
-  \qquad \omega_N(d_*[Y]-p_\Delta)=I-P_S.
+  \omega_N(p_\Delta)=\operatorname{diag}(\mathbf 1_D)=P_S.
 \]
+Let $j^\circ:Y^\circ\hookrightarrow Y$ be the residual inclusion. Each
+closed point of $Y$ belongs to exactly one of the two clopen components.
+The inclusion induces an isomorphism on its residue field, so its
+pushforward coefficient is one. Hence
+$j_*[\Delta]+j^\circ_*[Y^\circ]=[Y]$ as zero-cycles on $Y$.
+Pushing along $d$ and taking Chow classes gives
+\[
+  p_\circ:=d_*j^\circ_*[Y^\circ]=d_*[Y]-p_\Delta,
+  \qquad \omega_N(p_\circ)=I-P_S.
+\]
+When $Y^\circ$ is empty, its fundamental cycle and $p_\circ$ are zero.
 The resulting algebra isomorphism $\omega_N$ gives the square
 \begin{equation}
 \begin{CD}
@@ -377,6 +398,45 @@ componentwise alternating ranks. Consequently
 For a perfect complex $E$, the two projectors give
 $\ch(E)=\ch(E_\Delta)+\ch(E_\circ)$. A localized characteristic class
 on a model requires a specified complex and support.
+
+\subsection{Forgetting the support of a point class}
+\label{sec:point-gysin}
+
+For closed subsets $Z\subset X$ and $W\subset Y$ of topological spaces,
+write $H^n_Z(X)=H^n(X,X\setminus Z;\mathbb Q)$. A continuous map
+$g:X\to Y$ with $g(X\setminus Z)\subset Y\setminus W$ gives a square
+\begin{equation}
+\begin{CD}
+  H^n_W(Y) @>{g^*}>> H^n_Z(X) \\
+  @V{\mathrm{forget}}VV @VV{\mathrm{forget}}V \\
+  H^n(Y;\mathbb Q) @>{g^*}>> H^n(X;\mathbb Q).
+\end{CD}
+\label{eq:forget-support-square}
+\end{equation}
+Relative singular cochains vanish on the simplices contained in the
+complement. Precomposition preserves this condition and commutes with
+inclusion in the absolute cochains, proving the square in every degree.
+
+Take $X=Y=\mathbf P^1(\mathbb C)$, $g(z)=z^2$ and $Z=W=\{0\}$.
+The map fixes the origin. Its restriction to the boundary circle has
+degree two, so $g^*\tau_0=2\tau_0$ for the supported Thom class.
+Taking the cycle class of the fiber in \S\ref{sec:complex-square-branch}
+gives the same absolute class,
+\[
+  \mathrm{cl}(g^*[0])=\mathrm{forget}(g^*\tau_0)=2\,\mathrm{cl}([0]).
+\]
+For any finite $a\in\mathbb C$,
+the complex orientation gives a supported point class
+$\tau_a\in H^2_{\{a\}}(X)$. Changing the normal coordinate
+$z\mapsto a+uz$ with $u\in\mathbb C^\times$ preserves $\tau_a$.
+The forgetful map sends each $\tau_a$ to the same positive generator
+of $H^2(X;\mathbb Q)$, the Betti cycle class of the reduced point $[a]$.
+The geometric Gysin maps and this cycle-class comparison are constructed
+using affine charts and relative excision in \cite{hodge-projective-line-comparisons}.
+For each fixed $a$ the forgetful map is an isomorphism, since
+$X\setminus\{a\}$ is contractible. Its target class therefore determines
+the generator for a specified support, while the point $a$ must be
+retained separately to recover the supported pair.
 
 \subsection{Harmonic and spectral projectors}
 

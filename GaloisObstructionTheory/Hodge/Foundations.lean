@@ -8,6 +8,7 @@ public import GaloisObstructionTheory.Hodge.Boundary.ProjectorRamification
 public import GaloisObstructionTheory.Hodge.Boundary.Examples.CharacteristicTwoField
 public import GaloisObstructionTheory.Hodge.Boundary.Examples.CharacteristicTwoGeneric
 public import GaloisObstructionTheory.Hodge.Boundary.Examples.GroebnerRankThreeSpecialization
+public import GaloisObstructionTheory.Hodge.Boundary.Examples.SquareCoverTensor
 public import GaloisObstructionTheory.Hodge.Collision.Agreement
 public import GaloisObstructionTheory.Hodge.Collision.BaseChange
 public import GaloisObstructionTheory.Hodge.Collision.DiagonalRigidity
@@ -19,9 +20,11 @@ public import GaloisObstructionTheory.Hodge.Correspondence.SplitCyclePushforward
 public import GaloisObstructionTheory.Hodge.LinearAlgebra.MarkedAugmentedAlgebraDecomposition
 public import GaloisObstructionTheory.Hodge.Realization.Betti.Examples.SplitGaloisMarkedComparison
 public import GaloisObstructionTheory.Hodge.Realization.Betti.Examples.SplitSingularComparison
+public import GaloisObstructionTheory.Hodge.Realization.Betti.RelativeCochains
 public import GaloisObstructionTheory.Hodge.Realization.Chow.ArtinChowComposition
 public import GaloisObstructionTheory.Hodge.Realization.Chow.ArtinChowDiagonal
 public import GaloisObstructionTheory.Hodge.Realization.Chow.ArtinChowProjector
+public import GaloisObstructionTheory.Hodge.Realization.Chow.ArtinOrdinaryChow
 public import GaloisObstructionTheory.Hodge.Realization.Chow.Examples.SplitOrbitBasis
 public import GaloisObstructionTheory.Hodge.Realization.Chow.Examples.SplitOrbitPullback
 public import GaloisObstructionTheory.Hodge.Realization.Chow.FiniteEtaleChow
@@ -62,8 +65,14 @@ base with these cycles and realizes them by the same invariant matrices.
 The comparison preserves the product on Chow classes in compatible
 pair and triple presentations. The invariant matrix algebra is the
 centralizer of the permutation action. The full relative diagonal class
-maps to the identity matrix, and the partial diagonal class maps to the
-projector onto the equal-pair labels.
+maps to the identity matrix. The partial diagonals of the two clopen
+components map to the projectors onto equal and unequal pairs, respectively.
+Ordinary rational zero-cycles on the split scheme give the same matrices.
+In point coordinates, split pullback is precomposition and pushforward
+sums over the fibers of the label map.
+
+For a continuous map of pairs, pullback on relative singular cohomology
+commutes with forgetting supports to absolute rational cohomology.
 
 For the affine collision, the constant finite pushforward stalk realizes the
 sheet permutation module and its diagonal projector. The exact finite

@@ -1,0 +1,15 @@
+name = "hodge-comparison"
+version = "0.1.0"
+defaultTargets = ["HodgeComparison"]
+
+[[require]]
+name = "galois-obstruction-theory"
+path = "../.."
+
+[[require]]
+name = "hodge-conjecture"
+git = "https://github.com/what-social-construct/HodgeConjecture.git"
+rev = "28a519c11319c6fca2d9a2243ceb3571cbb5bab4"
+
+[[lean_lib]]
+name = "HodgeComparison"

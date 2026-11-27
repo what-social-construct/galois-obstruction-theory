@@ -95,3 +95,22 @@ index is $2$ and the residue field is $k$. The generic extension is Galois,
 with the nonidentity automorphism $x\mapsto x+t$, so $n_g=2$ at the
 ramified point. The obstruction has the length-two contact algebra
 computed in \S\ref{sec:char-two-projector}.
+
+\subsection{The complex square cover at its branch point}
+\label{sec:complex-square-branch}
+
+Consider $f:\mathbf P^1_{\mathbb C}\to\mathbf P^1_{\mathbb C}$ given on
+the affine chart by $t=x^2$. The function field extension
+$\mathbb C(x)/\mathbb C(t)$ is separable of degree two.
+The collision algebra over the first sheet
+is $\mathbb C[x,y]/(y^2-x^2)$. Evaluation on $y=x$ and $y=-x$ gives the
+diagonal and residual branches. After inverting $x$, their diagonal
+projector is $(y+x)/(2x)$. Indeed, a representative $a+by$ evaluates
+to $(a+bx,a-bx)$. To obtain $(1,0)$ one needs $2xb=1$, which is
+impossible in the local ring at $x=0$.
+
+The two branches meet along $(y-x,y+x)$, giving the reduced contact
+ring $\mathbb C[x]/(2x)\simeq\mathbb C$. The fiber of the cover over
+$t=0$ is $\operatorname{Spec}\mathbb C[x]/(x^2)$ and has length two.
+Thus $f^*[0]=2[0]$ as zero-cycles. The same local multiplicity occurs
+in cohomology with support in \S\ref{sec:point-gysin}.

@@ -44,6 +44,8 @@ The Jacobian construction supplies the first implementation examples. The image-
 
 In the Hodge finite split example the marked residual ideal has explicit Chow and Betti realizations, and the cycle map compares them. [Finite split comparison](GaloisObstructionTheory/Hodge/Realization/Betti/Examples/SplitGaloisMarkedComparison.lean).
 
+The main library also computes both Artin projectors in ordinary split Chow coordinates and the diagonal contact of the quadratic cover. The companion package checks the Hodge library’s structurally graded Chow maps and the supported Gysin calculation on the complex projective line. Run `lake -d research/HodgeComparison build` from the repository root to build that comparison. [Artin projectors](GaloisObstructionTheory/Hodge/Realization/Chow/ArtinOrdinaryChow.lean), [Hodge comparison package](research/HodgeComparison/lakefile.toml).
+
 The projector-extension theorem identifies the splitting obstruction with diagonal contact, both on the model and after localization at a diagonal prime. For a finite flat Galois prime tower, the relative inertia index includes the inseparable residue degree and detects the local obstruction. The double-coset product identifies the generic factors as fixed fields and the identity coordinate as multiplication through the marked embedding. [Projector extension](GaloisObstructionTheory/Hodge/Boundary/ProjectorExtension.lean), [localization](GaloisObstructionTheory/Hodge/Boundary/ProjectorExtensionLocalization.lean), [relative inertia](GaloisObstructionTheory/Hodge/Boundary/RelativeInertiaResidueDegree.lean), [double-coset product](GaloisObstructionTheory/Jacobian/General/Galois/CollisionDoubleCosetProduct.lean).
 
 See [build provenance and attribution](BUILD-PROVENANCE.md).

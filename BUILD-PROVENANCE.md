@@ -100,9 +100,37 @@ The pinned MIT notice is identical to the notice linked below.
 [local adaptation](GaloisObstructionTheory/Hodge/LinearAlgebra/InvariantMatrixAlgebra.lean),
 [MIT license](GaloisObstructionTheory/Homotopical/LICENSE).
 
+### Ordinary split Chow groups and cohomology with supports
+
+The ordinary split Chow comparison specializes Hodge's structurally graded construction to dimension-zero supports in the main library. On a discrete finite scheme every integral support has dimension zero and the principal-divisor index is empty. The local maps reuse residue-degree pushforward and fiber-length pullback. The companion also computes the ordinary diagonal matrix using Hodge's original graded class map and finite pushforward. The source `HodgeConjecture/Realization/Chow/Examples/SplitOrdinaryChow.lean` at `5fb923f88b49ba8164bc3cf8d9a83d977c3df813` has SHA-256 `b8eeb650aabfd00fb6b9c8cff2882f645b90ccf84165737597e4bc2104bfe36f`. [Upstream proof](https://github.com/what-social-construct/HodgeConjecture/blob/5fb923f88b49ba8164bc3cf8d9a83d977c3df813/HodgeConjecture/Realization/Chow/Examples/SplitOrdinaryChow.lean), [local comparison](GaloisObstructionTheory/Hodge/Realization/Chow/Examples/SplitOrdinaryChow.lean), [Artin projectors](GaloisObstructionTheory/Hodge/Realization/Chow/ArtinOrdinaryChow.lean), [structurally graded projectors](research/HodgeComparison/HodgeComparison/OrdinaryProjectors.lean).
+
+The relative cochain selection retains the kernel of restriction, inclusions, pullbacks of pairs, identity, composition, and naturality of the map to absolute cohomology. The source files are under `HodgeConjecture/Realization/Betti/` at `fbea2d17bda31337dfd4b2130ba4c5e6a0c590b4`. The copy uses the existing simplicial cochain module directly in place of its upstream wrappers. The singular comparison uses the subcomplex of simplices contained in a subset, for spaces in any universe. [Upstream source directory](https://github.com/what-social-construct/HodgeConjecture/tree/fbea2d17bda31337dfd4b2130ba4c5e6a0c590b4/HodgeConjecture/Realization/Betti), [local relative and singular maps](GaloisObstructionTheory/Hodge/Realization/Betti/RelativeCochains.lean).
+
+| Source file | SHA-256 |
+| --- | --- |
+| `RelativeCochains.lean` | `f6e520082ba476477fdbaaabefd084dedcc38d8f0fd674a09d6a1f97533dee11` |
+| `RelativeCochainsNaturality.lean` | `7b2f493c89619f7cfdc2f9f4689908b41956db36cd6d48b5b78ef004d9011904` |
+| `SingularSubcomplexes.lean` | `8518f6f9b7c317f1bba2b29d425dee405f8f9e79c6291234f440a2de2444d53f` |
+
+The quadratic branch calculation is local. It uses the existing contact quotient, the image of the diagonal annihilator, and Mathlib's monic polynomial quotient. The tensor comparison carries multiplication to evaluation on the diagonal branch. [Quadratic collision](GaloisObstructionTheory/Hodge/Boundary/Examples/SquareCover.lean), [tensor presentation](GaloisObstructionTheory/Hodge/Boundary/Examples/SquareCoverTensor.lean).
+
+The companion under `research/HodgeComparison/` depends on the main package by relative path and on Hodge commit `28a519c11319c6fca2d9a2243ceb3571cbb5bab4`. At the time of selection, the Hodge finite-point branch included proof repairs to the affine chart, the singleton complement, and the supported Gysin calculation. The companion retains the corrected source of those three modules and the two downstream finite-point modules, with their internal imports redirected. Each filename below is relative to `HodgeConjecture/` upstream. The local copies use the same basenames under `research/HodgeComparison/HodgeComparison/Selection/`. The selected-source hashes precede import relocation. [Pinned Hodge checkpoint](https://github.com/what-social-construct/HodgeConjecture/tree/28a519c11319c6fca2d9a2243ceb3571cbb5bab4), [companion sources](research/HodgeComparison/HodgeComparison/Selection), [comparison theorems](research/HodgeComparison/HodgeComparison.lean).
+
+| Upstream source | Checkpoint SHA-256 | Selected source SHA-256 |
+| --- | --- | --- |
+| `Geometry/ProjectiveLineAffineChart.lean` | `9739d9ccf20c95e51512daf01a9c81dac416dbf5a10883df9662fbd0ab7e3d20` | `3df8f69e9cc65f15c1af74452c7520d88a6ada5cf710a72eb5a0a1ed81c77443` |
+| `Realization/Betti/Examples/ProjectiveLineFinitePointSupport.lean` | `362a8dfa6ad010e9255fef5d5b0f32d2743e26c614e8be6811cac7969cd88e31` | `dd7539e0f8b2e14a67a09061576f96c288d661fd60cbd6a4756401f6e7871282` |
+| `Realization/Betti/ProjectiveLineFinitePointGysin.lean` | `0e4cd8dbafc75324517e4a3b142f378897e221f064c15a7474a4f996e74ed796` | `2415260625794204f316aa5f02d00d5107c6224d763155b33bef91da36219728` |
+| `Realization/Chow/ProjectiveLineFinitePoint.lean` | `18a88897af65c82bb67f0c0acb0a7e24ca58471926198b447b324a485686bf02` | `18a88897af65c82bb67f0c0acb0a7e24ca58471926198b447b324a485686bf02` |
+| `Realization/DeRham/ProjectiveLineFinitePointComparison.lean` | `5906f07045eb003f41e2285b64422a46f2fd26108210d425614a73b2425534eb` | `5906f07045eb003f41e2285b64422a46f2fd26108210d425614a73b2425534eb` |
+
 ## Standalone verification
 
-The workspace uses Lean 4.35.0 and Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. The extraction audit verified all nine package revisions in the lock file. The aggregate `lake build` passed with 4,397 jobs and all 306 project modules reachable from `GaloisObstructionTheory`, including the root module. [Toolchain](lean-toolchain), [dependency lock](lake-manifest.json).
+The workspace uses Lean 4.35.0 and Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. The extraction audit verified all nine package revisions in the lock file. The aggregate `lake build` passed with 4,404 jobs and all 313 project modules reachable from `GaloisObstructionTheory`, including the root module. [Toolchain](lean-toolchain), [dependency lock](lake-manifest.json).
+
+The package-level axiom audit of 15 declarations from the ordinary Chow comparison, relative cochains, and quadratic branch calculation reported only `propext`, `Classical.choice`, and `Quot.sound`.
+
+The separate `lake -d research/HodgeComparison build` passed with 5,034 jobs at the pinned checkpoint and selected sources above. Its public import identifies the local square-cover fiber dimension with Hodge’s scheme-fiber multiplicity and gives the Chow and supported Betti pullback formulas with that coefficient. The finite-point theorem compares the supports and absolute classes for any two distinct finite labels. All ten audited companion theorems reported exactly `propext`, `Classical.choice`, and `Quot.sound` through the public import. [Companion dependency lock](research/HodgeComparison/lake-manifest.json), [branch comparison](research/HodgeComparison/HodgeComparison.lean), [finite-point theorem](research/HodgeComparison/HodgeComparison/FinitePoint.lean).
 
 The 16 declarations in the five modules added by the subsequent selection were checked through the package import. Each depends only on `propext`, `Classical.choice`, and `Quot.sound`. The same import checks recovery of the existing cellular harmonic subspace from the matrix of its projector.
 
@@ -268,6 +296,20 @@ The package-level audit of nine declarations from the residual projection
 and Artin partial diagonal comparisons reported only `propext`,
 `Classical.choice`, and `Quot.sound`.
 [Artin partial diagonal](GaloisObstructionTheory/Hodge/Realization/Chow/ArtinChowProjector.lean).
+
+The residual correspondence uses the clopen inclusion already constructed
+for the étale sheaf projector. Its pushforward preserves the coefficient
+one on its image, since an open immersion induces residue field
+isomorphisms. The complementary images partition the fundamental cycle
+on the collision scheme. Applying diagonal pushforward and the class map
+identifies the residual correspondence with the full diagonal minus the
+distinguished correspondence. The empty scheme has zero fundamental cycle.
+The package-level audit of eight declarations covering the residual inclusion,
+the cycle formulas, and the Chow comparison reported only `propext`,
+`Classical.choice`, and `Quot.sound`.
+[Residual inclusion](GaloisObstructionTheory/Hodge/Collision/AffineResidualInclusion.lean),
+[clopen fundamental cycles](GaloisObstructionTheory/Hodge/Cycles/ClopenFundamentalCycle.lean),
+[Chow comparison](GaloisObstructionTheory/Hodge/Realization/Chow/ArtinChowProjector.lean).
 
 The idempotent square uses the preimage of $(1,0)$ in the intrinsic product.
 The annihilator condition forces its evaluations at unequal pairs to vanish,
