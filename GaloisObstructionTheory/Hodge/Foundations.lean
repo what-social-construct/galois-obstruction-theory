@@ -16,6 +16,7 @@ public import GaloisObstructionTheory.Hodge.Collision.DiagonalRigidity
 public import GaloisObstructionTheory.Hodge.Collision.FiniteSeparableDecomposition
 public import GaloisObstructionTheory.Hodge.Collision.IdempotentComparison
 public import GaloisObstructionTheory.Hodge.Collision.MarkedRecovery
+public import GaloisObstructionTheory.Hodge.Collision.ResidueComplexReassembly
 public import GaloisObstructionTheory.Hodge.Correspondence.OrbitPoints
 public import GaloisObstructionTheory.Hodge.Correspondence.SplitCyclePushforward
 public import GaloisObstructionTheory.Hodge.LinearAlgebra.MarkedAugmentedAlgebraDecomposition
@@ -62,6 +63,8 @@ For cochain complexes, these isomorphisms commute with the differentials
 and with cochain maps. Both idempotents act by the corresponding coordinate
 projections. Bounded complexes of finite modules give bounded representatives
 over the residue fields with the same bound on degrees.
+In the reverse direction, tensoring a product of residue-field complexes
+with the residue field at a point recovers the specified complex there.
 The finite split example constructs
 the Chow and Betti realizations of the same marked residual ideal and proves
 the comparison of projector actions on rational singular cohomology in degree zero.

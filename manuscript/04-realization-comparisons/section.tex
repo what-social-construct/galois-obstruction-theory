@@ -431,9 +431,37 @@ If $E^\bullet$ has finitely generated terms and vanishes outside a finite
 set of degrees, each $E_y^\bullet$ vanishes outside the same set and is
 termwise finite-dimensional over $\kappa(y)$. In particular, this applies
 to bounded complexes of finitely generated projective $C$-modules.
-Conversely, given a bounded finite-dimensional complex at each $y$,
-their finite product is bounded
-and termwise finitely generated projective over $C$, since each
+
+Conversely, let $F_y^\bullet$ be a complex over each $\kappa(y)$ and
+write $R(F)^\bullet=\prod_y F_y^\bullet$ with its coordinatewise
+differential and $C$-action. At a point $x$, evaluation gives
+\[
+  \epsilon_{F,x}:\kappa(x)\otimes_C R(F)^\bullet
+       \xrightarrow{\ \sim\ } F_x^\bullet,\qquad
+       a\otimes v\longmapsto a v_x .
+\]
+Its inverse sends $w$ to $1\otimes\iota_x(w)$, where $\iota_x$ extends
+by zero at the other points. To check the inverse on a pure tensor,
+choose $t\in C$ whose residue-field coordinates are $a$ at $x$ and zero
+elsewhere. Then $\iota_x(av_x)=t v$ and $1\otimes t v=a\otimes v$.
+For any family of cochain maps $f_y:F_y^\bullet\to G_y^\bullet$, the
+following square commutes, since both paths send $a\otimes v$ to $a f_x(v_x)$.
+\begin{equation}
+\begin{CD}
+  \kappa(x)\otimes_C R(F)^\bullet @>{\epsilon_{F,x}}>> F_x^\bullet \\
+  @V{\mathrm{id}\otimes R(f)}VV @VV{f_x}V \\
+  \kappa(x)\otimes_C R(G)^\bullet @>{\epsilon_{G,x}}>> G_x^\bullet .
+\end{CD}
+\label{eq:reassembled-fiber}
+\end{equation}
+Thus taking fibers and forming their product give inverse equivalences
+between the category of $C$-module cochain complexes and the product of
+the cochain categories over the $\kappa(y)$. For example, on the
+$x$-fiber of $E^\bullet$ the triangle identity sends $a\otimes m$ to
+$a\otimes(1\otimes m)_y$ and then to $a\otimes m$.
+If each $F_y^\bullet$ is bounded and termwise finite-dimensional, the
+union of their finite degree bounds is a finite bound for $R(F)^\bullet$.
+Its terms are finitely generated projective over $C$, since each
 $\kappa(y)$ is a direct summand of $C$. The affine comparison
 identifies the Grothendieck group of these perfect complexes with
 $K_0(Y)$ \cite[Tags~\stackstag{0FDG} and~\stackstag{0FDH}]{stacks}.
@@ -484,7 +512,9 @@ sum formula in ordinary rational Chow. Lean proves the natural module
 and cochain isomorphisms, both projector identities in
 \eqref{eq:cochain-fiber-projectors}, and the construction of the
 bounded residue-field family from a complex of finitely generated terms
-with a common finite bound on its degrees.
+with a common finite bound on its degrees. The reverse square
+\eqref{eq:reassembled-fiber} and the resulting equivalence of cochain
+categories are also formalized.
 The comparison of sheaf-defined perfect complexes with these families,
 and the induced identification of their Grothendieck groups, remain to
 be formalized.
@@ -552,6 +582,19 @@ For the finite real cellular complex in degree one, the inverse of $\rho_1$
 takes a cocycle to its orthogonal projection onto the orthogonal complement
 of $\operatorname{im}d_0$ in $\ker d_1$. This projection is constant on
 coboundary cosets.
+
+There is also a comparison between two finite real cellular presentations
+$F$ and $G$. Write $Q_F$ and $Q_G$ for orthogonal projection onto their
+degree-one harmonic spaces. A degreewise cochain isometry $U$ intertwines
+the Laplacians and maps the first harmonic space onto the second.
+The projection identity of Paper 1 \cite{homotopical-paper-one} and
+its complement give
+\[
+   U_1Q_F=Q_GU_1,\qquad U_1(I-Q_F)=(I-Q_G)U_1.
+\]
+Here $Q_F$ projects onto the entire harmonic space. The sheet projector
+$P_1$ in \eqref{eq:harmonic-square} acts on that space once the
+coefficient realization supplies it.
 
 For the spectral row, let $E_\lambda$ be the eigenspaces of $\mathcal L_k$,
 put $E=\bigoplus_\lambda E_\lambda$, and let $\Psi_k:W^k\to E$ give
