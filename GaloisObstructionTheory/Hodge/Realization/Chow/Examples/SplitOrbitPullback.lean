@@ -37,6 +37,7 @@ local notation "X" => scheme N (I × I)
 
 /-- The projection from the split scheme to the original affine scheme,
 using the supplied identification after scalar extension. -/
+@[expose]
 def splitOrbitProjection (split : N ⊗[K] A ≃ₐ[N] ((I × I) → N)) : X ⟶ Y :=
   splitScalarExtensionProjection K N A (I × I) split
 

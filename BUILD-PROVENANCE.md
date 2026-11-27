@@ -28,6 +28,19 @@ The three Collision Ideals source files were untracked in the source checkout at
 
 The selected map uses general pair evaluation at $(\iota,g\iota)$ as an $L$-algebra map, with $L$ acting through $\iota$ on the target. The local comparison proves the compositum and fixed-field descriptions of its image and identifies the identity coordinate with tensor multiplication followed by the marked embedding. [Pair evaluation](GaloisObstructionTheory/Jacobian/General/FiberProduct/Evaluation.lean), [fixed-field comparison](GaloisObstructionTheory/Jacobian/General/Galois/CollisionFactorComparison.lean).
 
+The residual selection adapts the affine quotient map, its scalar extension,
+surjectivity, and the clopen kernel computation from Collision Ideals commit
+`e3b8a200de998e808a61ed2b76bd36db5d0156b8`. The maps use the existing
+coordinate-image algebra instances. The local flat-base-change proof
+continues to give the kernel for finitely generated diagonal ideals, and
+the existing product equivalence now commutes with the quotient map and
+the residual projection. [Local module](GaloisObstructionTheory/Jacobian/General/GenericFiber/ResidualBaseChange.lean).
+
+| Source path | Source SHA-256 |
+| --- | --- |
+| [`CollisionIdeals/General/ResidualCollision/GenericBaseChange.lean`](https://github.com/what-social-construct/jacobian-collision-geometry/blob/e3b8a200de998e808a61ed2b76bd36db5d0156b8/CollisionIdeals/General/ResidualCollision/GenericBaseChange.lean) | `8d39ab2a96a491f5e30b439fe4bd7495a420b4b4c3a7d605317b62b3aaeaec33` |
+| [`CollisionIdeals/General/ResidualCollision/GenericComparison.lean`](https://github.com/what-social-construct/jacobian-collision-geometry/blob/e3b8a200de998e808a61ed2b76bd36db5d0156b8/CollisionIdeals/General/ResidualCollision/GenericComparison.lean) | `81074561f4b2709a0eff82f9fbd77daba603c26957f6d47e4d024c5c63a6bd96` |
+
 The polynomial automorphism selection uses the initial Jacobian pin `eae220689848f0222e51bd2fb2171dc277e3f92f`. The copied declarations keep their names and proof bodies with local module headers and imports. The birational Keller result applies in every finite dimension and lives under `General/Keller` here. That module adds the local equivalence between collision vanishing and polynomial invertibility by base change of the affine diagonal and the generic dimension calculation.
 
 | Source path | Source SHA-256 | Local module |
@@ -76,9 +89,20 @@ scheme, so the construction also applies to the nonsplit base.
 [Pinned Hodge file](https://github.com/what-social-construct/HodgeConjecture/blob/41389c557322fceccfad1fa0a2d7eb0e72b331b5/HodgeConjecture/Realization/Chow/Examples/SplitRationalEquivalence.lean),
 [local quotient](GaloisObstructionTheory/Hodge/Cycles/ZeroDimensionalChow.lean).
 
+The finite symmetry selection takes the permutation action and the
+matrix commutation criterion from `lean/PvsNP/FiniteSymmetry.lean`
+at P-vs-NP commit `96fa380608e2ac9af02e088f1484b2f8acd98da9`.
+The source SHA-256 is `3f4fe8ffa91dbb0aca72eacd25167127835d8f89b8816896c980716c981ed712`.
+The local import points to the existing orbit-matrix module, which
+is byte-identical to the pinned `lean/PvsNP/GaloisOrbitMatrices.lean`.
+The pinned MIT notice is identical to the notice linked below.
+[Pinned source](https://github.com/what-social-construct/P-VS-NP/blob/96fa380608e2ac9af02e088f1484b2f8acd98da9/lean/PvsNP/FiniteSymmetry.lean),
+[local adaptation](GaloisObstructionTheory/Hodge/LinearAlgebra/InvariantMatrixAlgebra.lean),
+[MIT license](GaloisObstructionTheory/Homotopical/LICENSE).
+
 ## Standalone verification
 
-The workspace uses Lean 4.35.0 and Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. The extraction audit verified all nine package revisions in the lock file. The aggregate `lake build` passed with 4,392 jobs and all 301 project modules reachable from `GaloisObstructionTheory`, including the root module. [Toolchain](lean-toolchain), [dependency lock](lake-manifest.json).
+The workspace uses Lean 4.35.0 and Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. The extraction audit verified all nine package revisions in the lock file. The aggregate `lake build` passed with 4,397 jobs and all 306 project modules reachable from `GaloisObstructionTheory`, including the root module. [Toolchain](lean-toolchain), [dependency lock](lake-manifest.json).
 
 The 16 declarations in the five modules added by the subsequent selection were checked through the package import. Each depends only on `propext`, `Classical.choice`, and `Quot.sound`. The same import checks recovery of the existing cellular harmonic subspace from the matrix of its projector.
 
@@ -104,8 +128,10 @@ specialization. The axiom audit of these comparisons reported only
 [specialization](GaloisObstructionTheory/Hodge/Boundary/Examples/GroebnerRankThreeSpecialization.lean).
 
 The affine residual comparison reuses the flat annihilator proof and the
-polynomial generic-diagonal equivalence. The new module is local work.
-[Affine residual base change](GaloisObstructionTheory/Jacobian/General/GenericFiber/ResidualBaseChange.lean).
+polynomial generic-diagonal equivalence. The adapted quotient maps give
+the two vertical arrows in the residual projection square in §5.
+[Affine residual base change](GaloisObstructionTheory/Jacobian/General/GenericFiber/ResidualBaseChange.lean),
+[manuscript §5](manuscript/05-rigidity-and-scope/section.tex).
 
 The scheme square in manuscript §4 uses Mathlib's diagonal object comparison
 and pullback pasting. Its residual comparison uses the preimage of the open
@@ -213,6 +239,35 @@ eight declarations reported only `propext`, `Classical.choice`, and
 `Quot.sound`.
 [Base geometry](GaloisObstructionTheory/Hodge/Correspondence/OrbitPoints.lean),
 [finite étale Chow comparison](GaloisObstructionTheory/Hodge/Realization/Chow/FiniteEtaleChow.lean).
+
+The invariant submodule is a unital subalgebra under matrix
+multiplication. The matrix action identifies this subalgebra with the
+centralizer of the permutation operators. The three projection squares
+give the Chow multiplication comparison by applying the existing
+cycle-level identity to cycle class representatives. The package-level
+audit of seven declarations reported only `propext`, `Classical.choice`,
+and `Quot.sound`.
+[Invariant matrix algebra](GaloisObstructionTheory/Hodge/LinearAlgebra/InvariantMatrixAlgebra.lean),
+[Chow multiplication](GaloisObstructionTheory/Hodge/Realization/Chow/ArtinChowComposition.lean).
+
+Tensor multiplication presents the geometric relative diagonal. Pair
+evaluation proves that its scalar extension sends a label $s$ to $(s,s)$.
+Finite étale pullback preserves the coefficient-one fundamental cycle.
+The pushforward square then sends its diagonal class to the split diagonal,
+which corresponds to the identity matrix. The package-level audit of six
+declarations reported only `propext`, `Classical.choice`, and `Quot.sound`.
+[Fundamental zero-cycle](GaloisObstructionTheory/Hodge/Cycles/FundamentalZeroCycle.lean),
+[Artin diagonal unit](GaloisObstructionTheory/Hodge/Realization/Chow/ArtinChowDiagonal.lean).
+
+The partial diagonal pushes the coefficient-one cycle through the
+distinguished inclusion and then through the relative diagonal. The
+first diagonal comparison reads its split coefficients from the smaller
+identity matrix. The weighted diagonal pushforward turns those
+coefficients into the equal-pair projector in the larger matrix algebra.
+The package-level audit of nine declarations from the residual projection
+and Artin partial diagonal comparisons reported only `propext`,
+`Classical.choice`, and `Quot.sound`.
+[Artin partial diagonal](GaloisObstructionTheory/Hodge/Realization/Chow/ArtinChowProjector.lean).
 
 The idempotent square uses the preimage of $(1,0)$ in the intrinsic product.
 The annihilator condition forces its evaluations at unequal pairs to vanish,

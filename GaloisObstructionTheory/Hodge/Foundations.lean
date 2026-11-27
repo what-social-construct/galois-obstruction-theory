@@ -19,6 +19,9 @@ public import GaloisObstructionTheory.Hodge.Correspondence.SplitCyclePushforward
 public import GaloisObstructionTheory.Hodge.LinearAlgebra.MarkedAugmentedAlgebraDecomposition
 public import GaloisObstructionTheory.Hodge.Realization.Betti.Examples.SplitGaloisMarkedComparison
 public import GaloisObstructionTheory.Hodge.Realization.Betti.Examples.SplitSingularComparison
+public import GaloisObstructionTheory.Hodge.Realization.Chow.ArtinChowComposition
+public import GaloisObstructionTheory.Hodge.Realization.Chow.ArtinChowDiagonal
+public import GaloisObstructionTheory.Hodge.Realization.Chow.ArtinChowProjector
 public import GaloisObstructionTheory.Hodge.Realization.Chow.Examples.SplitOrbitBasis
 public import GaloisObstructionTheory.Hodge.Realization.Chow.Examples.SplitOrbitPullback
 public import GaloisObstructionTheory.Hodge.Realization.Chow.FiniteEtaleChow
@@ -56,6 +59,11 @@ The triple-product comparison carries rational cycle composition to
 split Chow composition in these presentations.
 The zero-dimensional quotient identifies rational Chow classes on the
 base with these cycles and realizes them by the same invariant matrices.
+The comparison preserves the product on Chow classes in compatible
+pair and triple presentations. The invariant matrix algebra is the
+centralizer of the permutation action. The full relative diagonal class
+maps to the identity matrix, and the partial diagonal class maps to the
+projector onto the equal-pair labels.
 
 For the affine collision, the constant finite pushforward stalk realizes the
 sheet permutation module and its diagonal projector. The exact finite

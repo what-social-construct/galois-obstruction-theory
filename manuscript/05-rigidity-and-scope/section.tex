@@ -95,6 +95,28 @@ Keller substitution on $A$ is injective with image $B$, so it is an
 automorphism.
 \end{proof}
 
+For the affine-to-generic residual comparison, let $P$ be the polynomial
+pair ring, $C=P/I_R$, and $J=I_\Delta C$. The first-colon quotient
+$Q=P/(I_R:I_\Delta)$ is $C/\operatorname{Ann}_C J$. Put
+$K=\operatorname{Frac}(B)$ and $L=\operatorname{Frac}(A)$. Suppose the
+generic-source map $K\otimes_B A\to L$ is an isomorphism and $L/K$ is
+finite separable. The coordinate differences finitely generate $J$.
+Flat base change to $K$ therefore extends its annihilator to the
+annihilator of the generic diagonal ideal \cite[Tag~\stackstag{0BVM}]{stacks}.
+Under the canonical product \eqref{eq:intrinsic-decomposition} the
+base-changed quotient map is the residual projection:
+\begin{equation}
+\begin{CD}
+ K\otimes_B C @>{\sim}>> L\times R^\circ \\
+ @V{1\otimes q}VV @VV{\operatorname{pr}_2}V \\
+ K\otimes_B Q @>{\sim}>> R^\circ,
+\end{CD}
+\label{eq:affine-residual-projection}
+\end{equation}
+where $q:C\to Q$ is the quotient. If $J=Cq_0$ for an idempotent $q_0$ in
+$C$, then $\ker(q)=C(1-q_0)$ already on the affine model, and base change
+preserves these complementary generators.
+
 Let $F$ be Keller and let $N/K$ be a marked separable normal closure of
 $\operatorname{Frac}(A)/K$, where $K=\operatorname{Frac}(B)$ and
 $G=\Gal(N/K)$. In $N$ let $E$ be the $B$-algebra

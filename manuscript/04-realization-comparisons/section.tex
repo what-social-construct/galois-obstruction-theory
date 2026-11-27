@@ -291,9 +291,12 @@ The scalar-extension projection is finite \'etale, so each fiber local
 ring is a field and contributes length one to the pullback of the point
 cycle \cite[Tags~\stackstag{02RB} and~\stackstag{02GL}]{stacks}.
 The resulting matrix is $\sum_{(s,t)\in O} E_{t,s}$,
-where $s$ is the source and $t$ the target. The orbit indicators form a
-basis of $\mathcal B=\End_{\mathbb Q[G]}(\mathbb Q[S])$ because equivariant
-matrices have entries constant on the simultaneous $G$-orbits. Hence
+where $s$ is the source and $t$ the target. A matrix commutes with the
+permutation action on $\mathbb Q[S]$ exactly when its entries are
+constant on the simultaneous $G$-orbits of row and column labels.
+The orbit indicators therefore form a basis of
+$\mathcal B=\End_{\mathbb Q[G]}(\mathbb Q[S])$, which is a unital
+subalgebra in these matrix coordinates. Hence
 pullback followed by matrix coordinates gives a $\mathbb Q$-linear
 isomorphism $\mathcal A\simeq\mathcal B$.
 
@@ -333,6 +336,20 @@ for $p_{13}$ then gives
 where $\pi_2$ is the scalar-extension projection of the pair product.
 On the split scheme, composition sums over the middle label and hence
 becomes matrix multiplication \cite[Tag~\stackstag{0FFZ}]{stacks}.
+Let $d:Y\to Y\times_K Y$ be the full relative diagonal. Its class is
+$d_*[Y]$, where $[Y]$ has coefficient one at every closed point.
+After scalar extension, $d$ sends each split label $s$ to $(s,s)$.
+The pushforward square gives the sum of these point correspondences,
+so $\omega_N(d_*[Y])=\sum_{s\in S}E_{s,s}=I$.
+Let $j:\Delta\hookrightarrow Y$ be the distinguished inclusion. The
+partial diagonal class is $p_\Delta=d_*j_*[\Delta]$. In the split
+presentation $j$ takes $\sigma$ to $(\sigma,\sigma)$, so $j_*[\Delta]$
+has coefficient $\mathbf 1_D$ on the split points of $Y$. Applying the
+pushforward square first to $j$ and then to $d$ gives
+\[
+  \omega_N(p_\Delta)=\operatorname{diag}(\mathbf 1_D)=P_S,
+  \qquad \omega_N(d_*[Y]-p_\Delta)=I-P_S.
+\]
 The resulting algebra isomorphism $\omega_N$ gives the square
 \begin{equation}
 \begin{CD}
@@ -342,10 +359,7 @@ The resulting algebra isomorphism $\omega_N$ gives the square
 \end{CD}
 \label{eq:artin-square}
 \end{equation}
-Here $P_S$ uses rational coefficients. Indeed, the partial diagonal is
-the sum of the matrix units on the diagonal indexed by $D$. Its image
-and the image of the complementary projector give the two summands
-$h(\Delta)$ and $h(Y^\circ)$ of $h(Y)$.
+The projectors give the two summands $h(\Delta)$ and $h(Y^\circ)$ of $h(Y)$.
 
 Let $K_0(Y)$ be the Grothendieck group of perfect complexes. On $K_0(Y)$
 and on $\CH^0(Y)_{\mathbb Q}$, let $Q_\Delta$ denote restriction to
