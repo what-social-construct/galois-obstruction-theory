@@ -68,7 +68,7 @@ proof are adapted to that map and use Mathlib's finite preimage theorem.
 
 ## Standalone verification
 
-The workspace uses Lean 4.35.0 and Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. The extraction audit verified all nine package revisions in the lock file. The aggregate `lake build` passed with 4,387 jobs and all 296 project modules reachable from `GaloisObstructionTheory`, including the root module. [Toolchain](lean-toolchain), [dependency lock](lake-manifest.json).
+The workspace uses Lean 4.35.0 and Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. The extraction audit verified all nine package revisions in the lock file. The aggregate `lake build` passed with 4,390 jobs and all 299 project modules reachable from `GaloisObstructionTheory`, including the root module. [Toolchain](lean-toolchain), [dependency lock](lake-manifest.json).
 
 The 16 declarations in the five modules added by the subsequent selection were checked through the package import. Each depends only on `propext`, `Classical.choice`, and `Quot.sound`. The same import checks recovery of the existing cellular harmonic subspace from the matrix of its projector.
 
@@ -177,6 +177,21 @@ reported only `propext`, `Classical.choice`, and `Quot.sound`.
 [Residue degrees](GaloisObstructionTheory/Hodge/Correspondence/OrbitPoints.lean),
 [orbit fiber cardinality](GaloisObstructionTheory/Hodge/Correspondence/OrbitFiberCard.lean),
 [cycle square](GaloisObstructionTheory/Hodge/Correspondence/SplitCyclePushforward.lean).
+
+The composition comparison combines the two finite étale pullback
+squares with the coefficient product on integral supports. The ideal
+sheaves of distinct closed points sum to the unit ideal, and the
+product rule on point generators has the same disjointness criterion.
+The point-support comparison is reused in its general form for finite
+split schemes. The split coefficient product gives the Chow
+intersection defined by diagonal pullback. Applying the endpoint
+pushforward square identifies the composition of rational cycles with
+the existing split Chow composition. The package-level audit of the
+eight declarations reported only `propext`, `Classical.choice`, and
+`Quot.sound`.
+[Cycle operations](GaloisObstructionTheory/Hodge/Cycles/FiniteEtaleCycleOperations.lean),
+[split cycle comparison](GaloisObstructionTheory/Hodge/Realization/Chow/Examples/SplitCycleOperationsComparison.lean),
+[composition](GaloisObstructionTheory/Hodge/Realization/Chow/FiniteEtaleComposition.lean).
 
 The idempotent square uses the preimage of $(1,0)$ in the intrinsic product.
 The annihilator condition forces its evaluations at unequal pairs to vanish,

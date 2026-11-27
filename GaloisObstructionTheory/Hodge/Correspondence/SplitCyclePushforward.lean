@@ -27,7 +27,8 @@ noncomputable section
 
 universe u
 
-private theorem mapOfFunction_residueDegree (N S T : Type u) [Field N]
+/-- A map between split schemes has residue degree one at each source point. -/
+theorem mapOfFunction_residueDegree (N S T : Type u) [Field N]
     [Finite S] [Finite T] (v : S → T) (x : scheme N S) :
     (mapOfFunction N v).residueDegree x = 1 := by
   obtain ⟨s, rfl⟩ := (labelEquivScheme N S).surjective x

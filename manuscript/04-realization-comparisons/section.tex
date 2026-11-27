@@ -311,10 +311,25 @@ are the factors of $\kappa(u)\otimes_{\kappa(v)}N$, a product of copies of
 $N$ of total dimension $[\kappa(u):\kappa(v)]$. Each contributes one to
 the lower pushforward \cite[Tag~\stackstag{02RG}]{stacks}.
 
-Flat pullback respects
-composition of correspondences, which becomes matrix multiplication on
-the split scheme \cite[Tag~\stackstag{0FFZ}]{stacks}. The resulting
-algebra isomorphism $\omega_N$ gives the square
+Write $p_{ij}:Y\times_K Y\times_K Y\to Y\times_K Y$ for the pair
+projections. For correspondences $a$ and $b$ in $\mathcal A$, the
+composition is
+\[
+  b\circ a=(p_{13})_*\bigl(p_{12}^*a\cdot p_{23}^*b\bigr).
+\]
+On the finite \'etale triple product, two distinct closed points have
+disjoint support and each closed point is a reduced clopen component.
+Thus intersection multiplies the coefficients at each closed point.
+Scalar-extension pullback preserves this product and commutes with
+the two projection pullbacks. Equation~\eqref{eq:artin-pushforward-square}
+for $p_{13}$ then gives
+\[
+  \pi_2^*(b\circ a)=\pi_2^*b\circ\pi_2^*a,
+\]
+where $\pi_2$ is the scalar-extension projection of the pair product.
+On the split scheme, composition sums over the middle label and hence
+becomes matrix multiplication \cite[Tag~\stackstag{0FFZ}]{stacks}.
+The resulting algebra isomorphism $\omega_N$ gives the square
 \begin{equation}
 \begin{CD}
   \mathcal A @>{\omega_N}>> \mathcal B \\

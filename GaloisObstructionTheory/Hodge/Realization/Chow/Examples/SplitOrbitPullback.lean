@@ -1,7 +1,6 @@
 module
 
-public import GaloisObstructionTheory.Hodge.Correspondence.SplitScalarExtension
-public import GaloisObstructionTheory.Hodge.Cycles.FiniteFiberPullback
+public import GaloisObstructionTheory.Hodge.Realization.Chow.Examples.SplitCycleOperationsComparison
 public import GaloisObstructionTheory.Hodge.Realization.Chow.Examples.SplitOrbitBasis
 
 public section
@@ -56,17 +55,6 @@ def splitOrbitPullbackMatrix [FiniteDimensional K N] [DecidableEq I]
   (matrixAlgEquiv N I).toLinearMap.comp
     ((SplitZeroCycles.classMap N (I × I) ℚ).comp
       (finiteFiberPullback (splitOrbitProjection K N A I split) ℚ))
-
-private theorem pointSupport_label (s : I × I) :
-    pointSupport X (labelEquivScheme N (I × I) s) = pointIntegralSubscheme N (I × I) s := by
-  let Z := pointIntegralSubscheme N (I × I) s
-  have h : ambientGenericPoint Z = labelEquivScheme N (I × I) s := by
-    have hmem := (ambientGenericPoint_isGenericPoint Z).mem
-    change ambientGenericPoint Z ∈ ((pointInclusion N (I × I) s).ker.support : Set X) at hmem
-    rw [Scheme.Hom.support_ker, (pointInclusion N (I × I) s).isClosedEmbedding.isClosed_range.closure_eq,
-      range_pointInclusion] at hmem
-    exact Set.mem_singleton_iff.mp hmem
-  rw [← h, pointSupport_ambientGenericPoint]
 
 variable [FiniteDimensional K N] [IsGalois K N] [MulAction (N ≃ₐ[K] N) I]
 
@@ -125,7 +113,7 @@ theorem classMap_finiteFiberPullback_basePoint (p : PrimeSpectrum A) :
   ext j i
   rw [matrixAlgEquiv_ofSplitOrbit_apply, matrixAlgEquiv_apply, matrixCoordinates_apply]
   rw [SplitZeroCycles.chowCoordinates_classMap, SplitZeroCycles.coordinates_apply,
-    ← pointSupport_label N I, finiteFiberPullback_apply_pointSupport,
+    ← pointSupport_label N (I × I), finiteFiberPullback_apply_pointSupport,
     finiteFiberMultiplicity_of_etale, Nat.cast_one, mul_one, fundamentalCycle, Finsupp.single_apply]
   have hOrbit := splitOrbitProjection_point K N A I evaluate equivariant split split_tmul (i, j)
   have hCondition :
