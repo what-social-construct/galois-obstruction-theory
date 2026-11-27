@@ -11,6 +11,7 @@ public import GaloisObstructionTheory.Hodge.Boundary.Examples.GroebnerRankThreeS
 public import GaloisObstructionTheory.Hodge.Boundary.Examples.SquareCoverTensor
 public import GaloisObstructionTheory.Hodge.Collision.Agreement
 public import GaloisObstructionTheory.Hodge.Collision.BaseChange
+public import GaloisObstructionTheory.Hodge.Collision.CollisionModuleFibers
 public import GaloisObstructionTheory.Hodge.Collision.DiagonalRigidity
 public import GaloisObstructionTheory.Hodge.Collision.FiniteSeparableDecomposition
 public import GaloisObstructionTheory.Hodge.Collision.IdempotentComparison
@@ -26,11 +27,13 @@ public import GaloisObstructionTheory.Hodge.Realization.Chow.ArtinChowCompositio
 public import GaloisObstructionTheory.Hodge.Realization.Chow.ArtinChowDiagonal
 public import GaloisObstructionTheory.Hodge.Realization.Chow.ArtinChowProjector
 public import GaloisObstructionTheory.Hodge.Realization.Chow.ArtinOrdinaryChow
+public import GaloisObstructionTheory.Hodge.Realization.Chow.CollisionChernCharacter
 public import GaloisObstructionTheory.Hodge.Realization.Chow.Examples.SplitOrbitBasis
 public import GaloisObstructionTheory.Hodge.Realization.Chow.Examples.SplitOrbitPullback
 public import GaloisObstructionTheory.Hodge.Realization.Chow.FiniteEtaleChow
 public import GaloisObstructionTheory.Hodge.Realization.Chow.FiniteEtaleComposition
 public import GaloisObstructionTheory.Hodge.Realization.Chow.GaloisProjector
+public import GaloisObstructionTheory.Hodge.Realization.Chow.SplitChernCharacter
 public import GaloisObstructionTheory.Hodge.SheafCohomology.CechComplex
 public import GaloisObstructionTheory.Hodge.SheafCohomology.CollisionContinuousComparison
 public import GaloisObstructionTheory.Hodge.SheafCohomology.CollisionContinuousH0
@@ -48,7 +51,13 @@ public import GaloisObstructionTheory.Hodge.SheafCohomology.FieldEtaleInjectiveA
 The foundations derive contact and the Noether different from the diagonal
 ideal and compare them with the obstruction to extending the generic
 projector. The Galois sheet results and Chow projector interfaces record
-the hypotheses for boundary extension. The finite split example constructs
+the hypotheses for boundary extension. Affine evaluation identifies the
+collision algebra with the product of its scheme residue fields. Reindexing
+the closed points by double cosets and identifying their fields recovers
+the fixed-field product as an algebra over the left tensor factor. Every
+module over the collision algebra decomposes naturally into residue-field
+fibers, with each idempotent acting by restriction to its component.
+The finite split example constructs
 the Chow and Betti realizations of the same marked residual ideal and proves
 the comparison of projector actions on rational singular cohomology in degree zero.
 Given equivariant split evaluation, the scalar-extension projection sends
@@ -70,7 +79,14 @@ maps to the identity matrix. The partial diagonals of the two clopen
 components map to the projectors onto equal and unequal pairs, respectively.
 Ordinary rational zero-cycles on the split scheme give the same matrices.
 In point coordinates, split pullback is precomposition and pushforward
-sums over the fibers of the label map.
+sums over the fibers of the label map. The degree-zero Chern character sends
+a bounded family to its Euler-rank cycle. On the original collision scheme
+the complexes are over the residue fields of its closed points. The map
+descends through quasi-isomorphism and cone relations and intertwines each
+of the two clopen projectors with ordinary Chow pullback and pushforward.
+A positive definite
+quadratic form also detects equality of endomorphisms once its geometric
+construction and its degree identity are supplied.
 
 For a continuous map of pairs, pullback on relative singular cohomology
 commutes with forgetting supports to absolute rational cohomology.

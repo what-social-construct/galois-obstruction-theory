@@ -61,7 +61,7 @@ idempotents $e_\Delta$ and $1-e_\Delta$.
     Cohomological & $f$ & $H^\bullet_\Delta$ & $H^\bullet_\circ$ & Graded sum & \eqref{eq:cohomology-square} \\
     Chow-theoretic & $f$ & $p_\Delta$ & $1-p_\Delta$ & Correspondences & \eqref{eq:chow-betti-square} \\
     Artin motivic & $f$ & $h(\Delta)$ & $h(\mathcal C^\circ)$ & Direct sum & \eqref{eq:artin-square} \\
-    Characteristic class & $f$ & $\ch(E_\Delta)$ & $\ch(E_\circ)$ & Additivity & \eqref{eq:characteristic-square} \\
+    Characteristic class & $f$ & $c_Y([E_\Delta])$ & $c_Y([E_\circ])$ & Euler rank & \eqref{eq:characteristic-square} \\
     Harmonic & $f$ & $\mathcal H_\Delta$ & $\mathcal H_\circ$ & Orthogonal split & \eqref{eq:harmonic-square} \\
     Spectral & $f$ & $P_\Delta$ & $1-P_\Delta$ & Spectral projection & \eqref{eq:spectral-square} \\
     \midrule
@@ -71,7 +71,8 @@ idempotents $e_\Delta$ and $1-e_\Delta$.
   \par\smallskip
   \raggedright The first four rows are canonical descriptions of the generic
   decomposition. The other rows for $f$ use specified coefficients or
-  constructions. The map $\phi_x$ is a finite-set example of the same
+  constructions. The characteristic-class row uses $Y=\mathcal C_{L/K}$
+  and $c_Y([E])=\ch_0(E)\cap[Y]$. The map $\phi_x$ is a finite-set example of the same
   collision construction. Section~\ref{sec:realization-comparisons}
   gives the comparison maps and their hypotheses.
 \end{table}
@@ -115,9 +116,37 @@ from the first tensor factor,
   \qquad a\otimes b\longmapsto (a\,g(b))_{HgH}.
   \label{eq:double-coset-product}
 \end{equation}
-Choose $1$ as the representative of the identity double coset. Its fixed
-field is the marked copy of $L$, and its coordinate is $\iota\circ\mu$.
-The other orbits give $R^\circ$. The diagonal
+Write $Q=H\backslash G/H$, let $F_q=N^{H\cap gHg^{-1}}$ for the chosen
+representative $g$ of $q$, and denote the isomorphism in
+\eqref{eq:double-coset-product} by $\Phi$. The projection
+$\pi_q=\operatorname{pr}_q\circ\Phi$ is surjective. Its kernel defines a
+closed point $y_q$ of $Y=\Spec C$. Since the prime ideals of a finite
+product of fields are the kernels of its projections, $q\mapsto y_q$
+is a bijection onto $|Y|$.
+
+For $y\in |Y|$, write $\varepsilon_y:C\to\kappa(y)$ for the map taking
+a section to its germ at $y$ and reducing modulo the maximal ideal.
+The ring $C$ is reduced and Artinian,
+so $\varepsilon=(\varepsilon_y)_y$ is an $L$-algebra isomorphism
+$C\simeq\prod_{y\in |Y|}\kappa(y)$
+\cite[Tags~\stackstag{00U3} and~\stackstag{00JB}]{stacks}.
+The quotient $C/\ker\pi_q$ induces the field isomorphism $\rho_q$
+in the commutative square of $L$-algebras
+\begin{equation}
+\begin{CD}
+  C @>{\varepsilon_{y_q}}>> \kappa(y_q) \\
+  @V{\Phi}VV @VV{\rho_q}V \\
+  \displaystyle\prod_{r\in Q}F_r @>{\operatorname{pr}_q}>> F_q .
+\end{CD}
+\label{eq:residue-factor-square}
+\end{equation}
+For the identity double coset $H$, take $g=1$. Then $F_H=\iota(L)$,
+$\pi_H$ is multiplication followed by $\iota:L\xrightarrow{\sim}\iota(L)$,
+and $y_H=\ker\mu$. In residue-field
+coordinates $e_\Delta$ is one at this point and zero elsewhere.
+Its complement selects the factors of $R^\circ$.
+
+The diagonal
 and residual pieces are natural under isomorphisms and under base change of
 the whole finite \'etale algebra. In a tower $K\subseteq L\subseteq M$, the
 pullback of $e_\Delta$ from $L$ tests equality of restrictions to $L$. The
