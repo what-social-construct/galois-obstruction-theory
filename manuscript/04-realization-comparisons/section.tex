@@ -440,10 +440,12 @@ differential and $C$-action. At a point $x$, evaluation gives
        \xrightarrow{\ \sim\ } F_x^\bullet,\qquad
        a\otimes v\longmapsto a v_x .
 \]
-Its inverse sends $w$ to $1\otimes\iota_x(w)$, where $\iota_x$ extends
-by zero at the other points. To check the inverse on a pure tensor,
-choose $t\in C$ whose residue-field coordinates are $a$ at $x$ and zero
-elsewhere. Then $\iota_x(av_x)=t v$ and $1\otimes t v=a\otimes v$.
+For a specified $x$ and $w\in F_x^i$, extension by zero gives
+$\iota_x(w)\in R(F)^i$. The tensor $1\otimes\iota_x(w)$ witnesses
+recovery of $w$, since $\epsilon_{F,x}(1\otimes\iota_x(w))=w$.
+This formula is also a left inverse. Let $t\in C$ have residue-field
+coordinate $a$ at $x$ and zero elsewhere. Then
+$1\otimes\iota_x(av_x)=1\otimes t v=a\otimes v$, as required on pure tensors.
 For any family of cochain maps $f_y:F_y^\bullet\to G_y^\bullet$, the
 following square commutes, since both paths send $a\otimes v$ to $a f_x(v_x)$.
 \begin{equation}
@@ -553,10 +555,17 @@ The forgetful map sends each $\tau_a$ to the same positive generator
 of $H^2(X;\mathbb Q)$, the Betti cycle class of the reduced point $[a]$.
 The geometric Gysin maps and this cycle-class comparison are constructed
 using affine charts and relative excision in \cite{hodge-projective-line-comparisons}.
-For each fixed $a$ the forgetful map is an isomorphism, since
-$X\setminus\{a\}$ is contractible. Its target class therefore determines
-the generator for a specified support, while the point $a$ must be
-retained separately to recover the supported pair.
+Write $\mathrm{forget}_a:H^2_{\{a\}}(X)\to H^2(X;\mathbb Q)$.
+For a specified $a$ this map is an isomorphism, since $X\setminus\{a\}$
+is contractible. To ask whether the absolute class also determines the
+support, take the two finite points $0$ and $1$. They satisfy
+\[
+  \{0\}\ne\{1\},\qquad
+  \mathrm{forget}_0(\tau_0)=\mathrm{forget}_1(\tau_1).
+\]
+Thus there is no function $D:H^2(X;\mathbb Q)\to\mathcal P(X)$ with
+$D(\mathrm{forget}_a(\tau_a))=\{a\}$ for every finite $a$. On the common
+class of $0$ and $1$, such a function would have to return both singletons.
 
 \subsection{Harmonic and spectral projectors}
 
@@ -595,6 +604,16 @@ its complement give
 Here $Q_F$ projects onto the entire harmonic space. The sheet projector
 $P_1$ in \eqref{eq:harmonic-square} acts on that space once the
 coefficient realization supplies it.
+
+The cellular example in \cite{homotopical-paper-one} illustrates the role
+of the chosen coordinates. Two presentations with degree-one space
+$\mathbb R^2$ have the same set of degrees with nonzero cohomology.
+Their Laplacians in these coordinates are $\operatorname{diag}(1,0)$
+and $\operatorname{diag}(0,1)$. The vector $b=(0,1)$ is killed by the
+first and fixed by the second. Hence those cohomological data cannot
+determine the harmonic kernel as a subspace of the specified $\mathbb R^2$.
+Exchanging the two coordinates is a cochain isometry and carries the first
+kernel onto the second.
 
 For the spectral row, let $E_\lambda$ be the eigenspaces of $\mathcal L_k$,
 put $E=\bigoplus_\lambda E_\lambda$, and let $\Psi_k:W^k\to E$ give

@@ -40,4 +40,14 @@ theorem finitePoint_distinct_supports_same_absolute_class {a b : ℂ} (hab : a �
     ProjectiveLineFinitePointComparison.gysin_pointUnit_eq_cycleClass a u⟩
   rw [gysin_pointUnit, gysin_pointUnit]
 
+/-- No function on absolute classes recovers the singleton support of every
+finite point, even with the normal coordinate fixed at scale one. -/
+theorem finitePoint_no_support_recovery :
+    ¬ ∃ recover : AbsoluteH2 → Set ProjectiveLineComplexPoints.Point,
+      ∀ a : ℂ, recover (gysin a 1 (pointUnit a)) = support a := by
+  rintro ⟨recover, h⟩
+  obtain ⟨hs, hc, _⟩ :=
+    finitePoint_distinct_supports_same_absolute_class (a := 0) (b := 1) zero_ne_one 1 1
+  exact hs ((h 0).symm.trans ((congrArg recover hc).trans (h 1)))
+
 end GaloisObstructionTheory.HodgeComparison
