@@ -519,8 +519,10 @@ $x$-fiber of $E^\bullet$ the triangle identity sends $a\otimes m$ to
 $a\otimes(1\otimes m)_y$ and then to $a\otimes m$.
 If each $F_y^\bullet$ is bounded and termwise finite-dimensional, the
 union of their finite degree bounds is a finite bound for $R(F)^\bullet$.
-Its terms are finitely generated projective over $C$, since each
-$\kappa(y)$ is a direct summand of $C$. The affine comparison
+Each term is a finite direct sum of copies of the $\kappa(y)$.
+Each $\kappa(y)$ is a direct summand of $C$, so the terms are finitely
+generated projective $C$-modules. In each degree $i$ this gives a
+retraction $C^{n_i}\to R(F)^i$ with a $C$-linear section. The affine comparison
 identifies the Grothendieck group of these perfect complexes with
 $K_0(Y)$ \cite[Tags~\stackstag{0FDG} and~\stackstag{0FDH}]{stacks}.
 The fiber rank formula and the degree-zero Chern character
@@ -575,12 +577,15 @@ sum formula in ordinary rational Chow. Lean proves the natural module
 and cochain isomorphisms, both projector identities in
 \eqref{eq:cochain-fiber-projectors}, and the construction of the
 bounded residue-field family from a complex of finitely generated terms
-with a common finite bound on its degrees. The reverse square
-\eqref{eq:reassembled-fiber} and the resulting equivalence of cochain
-categories are also formalized.
-The comparison of sheaf-defined perfect complexes with these families,
-and the induced identification of their Grothendieck groups, remain to
-be formalized.
+with a common finite bound on its degrees. Lean also proves the reverse square
+\eqref{eq:reassembled-fiber}, the equivalence of cochain categories, and
+the strict degree bounds and termwise finite projectivity of the product.
+For any commutative ring $C$, Axiom's formalization of
+Tag~\stackstag{0FDH} identifies $K_0(\Spec C)$ with $K_0(C)$ and sends a
+bounded projective representative with finitely generated terms to its
+alternating sum of term classes \cite{axiom-stacks-affine-k0}.
+It remains to identify the residue-family quotient with this group in Lean
+and to transport the two clopen projectors across that identification.
 
 \subsection{Forgetting the support of a point class}
 \label{sec:point-gysin}
