@@ -30,7 +30,10 @@ public import GaloisObstructionTheory.Hodge.Realization.Chow.ArtinChowProjector
 public import GaloisObstructionTheory.Hodge.Realization.Chow.ArtinOrdinaryChow
 public import GaloisObstructionTheory.Hodge.Realization.Chow.BoundedModuleFibers
 public import GaloisObstructionTheory.Hodge.Realization.Chow.BoundedProjectiveReassembly
+public import GaloisObstructionTheory.Hodge.Realization.Chow.ClopenProjectiveComplex
 public import GaloisObstructionTheory.Hodge.Realization.Chow.CollisionChernCharacter
+public import GaloisObstructionTheory.Hodge.Realization.Chow.ReassemblyEulerCoordinates
+public import GaloisObstructionTheory.Hodge.Realization.Chow.ResidueFamilyRankEquiv
 public import GaloisObstructionTheory.Hodge.Realization.Chow.Examples.SplitOrbitBasis
 public import GaloisObstructionTheory.Hodge.Realization.Chow.Examples.SplitOrbitPullback
 public import GaloisObstructionTheory.Hodge.Realization.Chow.FiniteEtaleChow
@@ -67,7 +70,9 @@ over the residue fields with the same bound on degrees.
 In the reverse direction, tensoring a product of residue-field complexes
 with the residue field at a point recovers the specified complex there.
 For a bounded family with finite-dimensional terms, this product is a
-bounded complex of finitely generated projective modules.
+bounded complex of finitely generated projective modules. Integral Euler ranks
+identify the family quotient with the integer functions on the closed points.
+Extension of scalars to a clopen followed by restriction selects exactly its ranks.
 The finite split example constructs
 the Chow and Betti realizations of the same marked residual ideal and proves
 the comparison of projector actions on rational singular cohomology in degree zero.

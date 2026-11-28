@@ -1,0 +1,15 @@
+name = "affine-k0-comparison"
+version = "0.1.0"
+defaultTargets = ["AffineK0"]
+
+[[require]]
+name = "galois-obstruction-theory"
+path = "../.."
+
+[[require]]
+name = "Stacks"
+git = "https://github.com/AxiomMath/Stacks.git"
+rev = "f56a316ddf7a930906d88b78d6f9a2668cffd0cf"
+
+[[lean_lib]]
+name = "AffineK0"
