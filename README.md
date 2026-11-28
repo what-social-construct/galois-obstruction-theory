@@ -1,5 +1,7 @@
 # Galois Obstruction Theory
 
+**[Read the manuscript (PDF)](output/pdf/galois-obstruction-theory.pdf)** · [Download PDF](https://github.com/what-social-construct/galois-obstruction-theory/raw/refs/heads/main/output/pdf/galois-obstruction-theory.pdf) · [LaTeX source](manuscript/main.tex)
+
 A research program in the geometry, decomposition, and rigidity of finite separable field extensions. A map $F:X\to Y$ has collision scheme $X\times_Y X$, whose pairs have equal images. For a finite separable $L/K$, the collision algebra $L\otimes_K L$ splits canonically as $L\times R^\circ$ through the multiplication map. The residual factor $R^\circ$ is the geometric complement of the diagonal. Obstructions arise when a specified decomposition, extension, or descent fails in a chosen setting.
 
 [Research program](RESEARCH-PROGRAM.md) · [Proof spine](PROOF-SPINE.md) · [Source ledger](SOURCE-LEDGER.md) · [Semantic parity](SEMANTIC-PARITY.md) · [Contributing](CONTRIBUTING.md)
@@ -18,10 +20,12 @@ The [LaTeX draft](manuscript/main.tex) compiles §§1–5, including Table 1, th
 | [§4. Realization comparisons](manuscript/04-realization-comparisons/section.tex) | [Sheaves and stalks](GaloisObstructionTheory/Hodge/SheafCohomology), [Chow and Betti](GaloisObstructionTheory/Hodge/Realization), [cellular cochains](GaloisObstructionTheory/Homotopical/Sheaf) | 6–8 |
 | [§5. Diagonal rigidity and marked reconstruction](manuscript/05-rigidity-and-scope/section.tex) | [Diagonal rigidity](GaloisObstructionTheory/Hodge/Collision/DiagonalRigidity.lean), [marked reconstruction](GaloisObstructionTheory/Hodge/Collision/MarkedRecovery.lean), [affine automorphism criterion](GaloisObstructionTheory/Jacobian/General/Keller/BirationalAutomorphism.lean), [affine boundary](GaloisObstructionTheory/Jacobian/General/Keller/ConjugateInvariantObstruction.lean) | 9 |
 
-The manuscript build uses `latexmk` and Biber.
+The PDF has section bookmarks, a tagged realization table, MathML for formulas, and English descriptions of the commutative diagrams. To rebuild it with TeX Live 2026, LuaLaTeX, and Biber, run the following commands from the repository root.
 
 ```sh
-latexmk -cd -pdf -outdir=../.lake/manuscript manuscript/main.tex
+latexmk -cd -lualatex -halt-on-error -outdir=../.lake/manuscript manuscript/main.tex
+mkdir -p output/pdf
+cp .lake/manuscript/main.pdf output/pdf/galois-obstruction-theory.pdf
 ```
 
 ## Lean library

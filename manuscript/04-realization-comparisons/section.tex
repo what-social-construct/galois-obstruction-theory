@@ -11,14 +11,18 @@ $TP=P'T$ also gives $T(1-P)=(1-P')T$.
 
 For two morphisms $a,b\colon Z\to W$ over $S_0$, their agreement locus
 $\operatorname{Eq}(a,b)$ is defined by the Cartesian square
+\begin{diagramreading}{The agreement locus of two maps is the pullback of the diagonal. On this
+  locus, taking their ordered pair equals repeating their common value in
+  both coordinates.}
 \begin{equation}
-\begin{CD}
-  \operatorname{Eq}(a,b) @>>> Z \\
-  @VVV @VV{(a,b)}V \\
-  W @>{\Delta_{W/S_0}}>> W\times_{S_0} W.
-\end{CD}
+\begin{array}{ccc}
+  \operatorname{Eq}(a,b) & \longrightarrow & Z \\
+  \big\downarrow & \mspace{0mu} & \big\downarrow\,{\scriptstyle (a,b)} \\
+  W & \xrightarrow{\Delta_{W/S_0}} & W\times_{S_0} W.
+\end{array}
 \label{eq:agreement-square}
 \end{equation}
+\end{diagramreading}
 It is closed in $Z$ when $W$ is separated over $S_0$
 \cite[Tag~\stackstag{01KM}]{stacks}. In that case its open complement
 records disagreement on geometric points. For a square of schemes the two
@@ -39,41 +43,53 @@ cross components form the residual collision scheme for $\Phi$.
 For a $K$-scheme $T$, write $X_T=X\times_K T$ and $Y_T=Y\times_K T$.
 The diagonal of $X_T$ over $T$ is the base change of the diagonal of
 $X$ over $K$. The square
+\begin{diagramreading}{The relative diagonal after base change is the pullback of the original
+  diagonal. Forming an equal pair and then forgetting the base change gives
+  the same pair as forgetting the base change first.}
 \begin{equation}
-\begin{CD}
-  X_T @>{\delta_T}>> Y_T \\
-  @VVV @VVV \\
-  X @>{\delta}>> Y
-\end{CD}
+\begin{array}{ccc}
+  X_T & \xrightarrow{\delta_T} & Y_T \\
+  \big\downarrow & \mspace{0mu} & \big\downarrow \\
+  X & \xrightarrow{\delta} & Y
+\end{array}
 \label{eq:scheme-square}
 \end{equation}
+\end{diagramreading}
 is Cartesian by the universal property of the self-fiber product.
 The clopen complement therefore pulls back to $Y^\circ\times_K T$.
 
 On coordinate rings, let $q^\circ\colon C\to R^\circ$ be the residual
 quotient. The product isomorphism of \eqref{eq:intrinsic-decomposition}
 intertwines the diagonal quotient and the first projection
+\begin{diagramreading}{Split the collision algebra into its diagonal and residual factors, then
+  project onto the first factor. The resulting map to the extension field is
+  tensor multiplication.}
 \begin{equation}
-\begin{CD}
-  C @>{(\mu,q^\circ)}>> L\times R^\circ \\
-  @V{\mu}VV @VV{\operatorname{pr}_1}V \\
-  L @>{\mathrm{id}}>> L.
-\end{CD}
+\begin{array}{ccc}
+  C & \xrightarrow{(\mu,q^\circ)} & L\times R^\circ \\
+  {\scriptstyle \mu}\,\big\downarrow & \mspace{0mu} & \big\downarrow\,{\scriptstyle \operatorname{pr}_1} \\
+  L & \xrightarrow{\mathrm{id}} & L.
+\end{array}
 \label{eq:algebra-square}
 \end{equation}
+\end{diagramreading}
 The second projection gives the corresponding square for $q^\circ$.
 For the Galois-theoretic row, \eqref{eq:sheet-square} compares
 multiplication with restriction to $D$. Its evaluation map $\varepsilon$
 sends $e_\Delta$ to $\mathbf 1_D$. It therefore intertwines the two
 multiplication projectors in the category of $K$-vector spaces
+\begin{diagramreading}{Evaluate an element of the collision algebra after multiplying by the
+  diagonal idempotent. This is the same as evaluating first and setting the
+  values on unequal pairs of embeddings to zero.}
 \begin{equation}
-\begin{CD}
-  C @>{\varepsilon}>> \Map_G(S,N) \\
-  @V{e_\Delta\cdot(-)}VV @VV{\mathbf 1_D\cdot(-)}V \\
-  C @>{\varepsilon}>> \Map_G(S,N).
-\end{CD}
+\begin{array}{ccc}
+  C & \xrightarrow{\varepsilon} & \Map_G(S,N) \\
+  {\scriptstyle e_\Delta\cdot(-)}\,\big\downarrow & \mspace{0mu} & \big\downarrow\,{\scriptstyle \mathbf 1_D\cdot(-)} \\
+  C & \xrightarrow{\varepsilon} & \Map_G(S,N).
+\end{array}
 \label{eq:idempotent-square}
 \end{equation}
+\end{diagramreading}
 
 \subsection{Sheaves, representations, and cohomology}
 
@@ -84,14 +100,19 @@ $a=\Delta,\circ$. Write $\mathscr F^\oplus=j_{\Delta!}\mathscr F_\Delta
 \oplus j_{\circ!}\mathscr F_\circ$, where $j_{a!}$ is extension by zero
 \cite[Tag~\stackstag{03S2}]{stacks}. Restriction to the clopen pieces
 gives the isomorphism $\theta$ in the square
+\begin{diagramreading}{Split the sheaf into its restrictions to the two open and closed pieces,
+  each extended by zero. Applying the diagonal projector before splitting
+  has the same effect as retaining the diagonal summand and zeroing the
+  residual summand afterward.}
 \begin{equation}
-\begin{CD}
-  \mathscr F @>{\theta}>> \mathscr F^\oplus \\
-  @V{P_{\mathscr F}}VV @VV{\mathrm{id}\oplus 0}V \\
-  \mathscr F @>{\theta}>> \mathscr F^\oplus.
-\end{CD}
+\begin{array}{ccc}
+  \mathscr F & \xrightarrow{\theta} & \mathscr F^\oplus \\
+  {\scriptstyle P_{\mathscr F}}\,\big\downarrow & \mspace{0mu} & \big\downarrow\,{\scriptstyle \mathrm{id}\oplus 0} \\
+  \mathscr F & \xrightarrow{\theta} & \mathscr F^\oplus.
+\end{array}
 \label{eq:sheaf-square}
 \end{equation}
+\end{diagramreading}
 Here $P_{\mathscr F}$ acts as identity on $\Delta$ and zero on $Y^\circ$.
 Each clopen inclusion is finite \'etale, so $j_{a!}\mathscr F_a$ agrees
 with $j_{a*}\mathscr F_a$ \cite[Tag~\stackstag{03S7}]{stacks}. Over an
@@ -118,14 +139,19 @@ $(\sigma v)(s)=v(\sigma^{-1}s)$ \cite[Tag~\stackstag{03QW}]{stacks}.
 All these embeddings factor through the normal closure, so this action
 factors through $G$. The comparison $b$ sends the basis vector at a
 sheet to its characteristic function and gives the equivariant square
+\begin{diagramreading}{The sheet basis maps to the indicator functions in the geometric stalk of
+  the constant sheaf after finite pushforward. Projecting before or after
+  this identification keeps exactly the coordinates indexed by equal pairs
+  of embeddings.}
 \begin{equation}
-\begin{CD}
-  \Lambda[S] @>{b}>> M_{\underline\Lambda} \\
-  @V{P_S}VV @VV{P_{M_{\underline\Lambda}}}V \\
-  \Lambda[S] @>{b}>> M_{\underline\Lambda}.
-\end{CD}
+\begin{array}{ccc}
+  \Lambda[S] & \xrightarrow{b} & M_{\underline\Lambda} \\
+  {\scriptstyle P_S}\,\big\downarrow & \mspace{0mu} & \big\downarrow\,{\scriptstyle P_{M_{\underline\Lambda}}} \\
+  \Lambda[S] & \xrightarrow{b} & M_{\underline\Lambda}.
+\end{array}
 \label{eq:representation-square}
 \end{equation}
+\end{diagramreading}
 Both projectors keep the coordinates in $D$. This gives the permutation
 module splitting in every coefficient characteristic.
 
@@ -151,16 +177,19 @@ $\alpha_q$ follows by applying the exact adjunction to the Ext
 description of \'etale cohomology. The field comparison $\beta_q$
 then identifies the cohomology on $\Spec K$ with continuous Galois
 cohomology \cite[Tag~\stackstag{03QQ}]{stacks}.
+\begin{diagramreading}{Two comparisons take étale cohomology of the collision scheme first to
+  étale cohomology of the finite pushforward on the base field, then to
+  continuous Galois cohomology of its discrete geometric stalk. In each
+  degree, both comparisons commute with the diagonal projector.}
 \begin{equation}
-\begin{CD}
-  H^q_{\mathrm{\acute et}}(Y,\mathscr F) @>{\alpha_q}>>
-  H^q_{\mathrm{\acute et}}(\Spec K,p_*\mathscr F) @>{\beta_q}>> H^q(G_K,M_{\mathscr F}) \\
-  @V{H^q(P_{\mathscr F})}VV @V{H^q(p_*P_{\mathscr F})}VV @VV{H^q(G_K,P_{M_{\mathscr F}})}V \\
-  H^q_{\mathrm{\acute et}}(Y,\mathscr F) @>{\alpha_q}>>
-  H^q_{\mathrm{\acute et}}(\Spec K,p_*\mathscr F) @>{\beta_q}>> H^q(G_K,M_{\mathscr F}).
-\end{CD}
+\begin{array}{ccccc}
+  H^q_{\mathrm{\acute et}}(Y,\mathscr F) & \xrightarrow{\alpha_q} & H^q_{\mathrm{\acute et}}(\Spec K,p_*\mathscr F) & \xrightarrow{\beta_q} & H^q(G_K,M_{\mathscr F}) \\
+  {\scriptstyle H^q(P_{\mathscr F})}\,\big\downarrow & \mspace{0mu} & {\scriptstyle H^q(p_*P_{\mathscr F})}\,\big\downarrow & \mspace{0mu} & \big\downarrow\,{\scriptstyle H^q(G_K,P_{M_{\mathscr F}})} \\
+  H^q_{\mathrm{\acute et}}(Y,\mathscr F) & \xrightarrow{\alpha_q} & H^q_{\mathrm{\acute et}}(\Spec K,p_*\mathscr F) & \xrightarrow{\beta_q} & H^q(G_K,M_{\mathscr F}).
+\end{array}
 \label{eq:cohomology-square}
 \end{equation}
+\end{diagramreading}
 The comparisons are natural on the underlying abelian groups, so both
 squares commute. The images of the two complementary
 projectors on the left are the cohomologies of $\Delta$ and $Y^\circ$
@@ -266,14 +295,19 @@ singular cochain complex of $Y'(\mathbb C)$, degree-zero cocycles are all
 functions on the complex points and degree-zero coboundaries vanish.
 Under this identification the cycle class map sends each point cycle to
 its characteristic function, so
+\begin{diagramreading}{On the split complex scheme, the cycle class map sends each reduced point
+  to its indicator function in degree-zero Betti cohomology. Acting by the
+  partial diagonal on cycles, or by the diagonal indicator on functions,
+  retains the same point coefficients.}
 \begin{equation}
-\begin{CD}
-  \CH_0(Y')_{\mathbb Q} @>{\mathrm{cl}}>> H^0(Y'(\mathbb C),\mathbb Q) \\
-  @V{(p'_\Delta)_*}VV @VV{\mathbf 1_{\Delta'}\cdot(-)}V \\
-  \CH_0(Y')_{\mathbb Q} @>{\mathrm{cl}}>> H^0(Y'(\mathbb C),\mathbb Q).
-\end{CD}
+\begin{array}{ccc}
+  \CH_0(Y')_{\mathbb Q} & \xrightarrow{\mathrm{cl}} & H^0(Y'(\mathbb C),\mathbb Q) \\
+  {\scriptstyle (p'_\Delta)_*}\,\big\downarrow & \mspace{0mu} & \big\downarrow\,{\scriptstyle \mathbf 1_{\Delta'}\cdot(-)} \\
+  \CH_0(Y')_{\mathbb Q} & \xrightarrow{\mathrm{cl}} & H^0(Y'(\mathbb C),\mathbb Q).
+\end{array}
 \label{eq:chow-betti-square}
 \end{equation}
+\end{diagramreading}
 Both vertical maps keep exactly the point coordinates in $\Delta'$.
 
 More generally, for $X_T=\coprod_{t\in T}\Spec N$ over a field $N$ and
@@ -314,14 +348,18 @@ isomorphism $\mathcal A\simeq\mathcal B$.
 For a morphism $f:U\to V$ of finite \'etale $K$-schemes split over $N$,
 write $f_N:U_N\to V_N$ for its scalar extension and $\pi_U,\pi_V$ for
 the projections. On rational zero-cycles,
+\begin{diagramreading}{For a map of finite étale schemes split by the chosen field, pushing a
+  rational zero-cycle forward and then extending scalars equals extending
+  scalars first and pushing forward along the resulting map.}
 \begin{equation}
-\begin{CD}
-  Z_0(U)_{\mathbb Q} @>{f_*}>> Z_0(V)_{\mathbb Q} \\
-  @V{\pi_U^*}VV @VV{\pi_V^*}V \\
-  Z_0(U_N)_{\mathbb Q} @>{(f_N)_*}>> Z_0(V_N)_{\mathbb Q}.
-\end{CD}
+\begin{array}{ccc}
+  Z_0(U)_{\mathbb Q} & \xrightarrow{f_*} & Z_0(V)_{\mathbb Q} \\
+  {\scriptstyle \pi_U^*}\,\big\downarrow & \mspace{0mu} & \big\downarrow\,{\scriptstyle \pi_V^*} \\
+  Z_0(U_N)_{\mathbb Q} & \xrightarrow{(f_N)_*} & Z_0(V_N)_{\mathbb Q}.
+\end{array}
 \label{eq:artin-pushforward-square}
 \end{equation}
+\end{diagramreading}
 At a closed point $u$ with $v=f(u)$, the upper pushforward has weight
 $[\kappa(u):\kappa(v)]$. Each point $v'$ over $v$ receives this same
 coefficient along the lower route. The points over the pair $(u,v')$
@@ -372,14 +410,19 @@ Pushing along $d$ and taking Chow classes gives
 \]
 When $Y^\circ$ is empty, its fundamental cycle and $p_\circ$ are zero.
 The resulting algebra isomorphism $\omega_N$ gives the square
+\begin{diagramreading}{In compatible splitting-field coordinates, rational Chow correspondences
+  act by matrices commuting with the Galois action. Left composition by the
+  partial diagonal correspondence becomes left multiplication by the matrix
+  projecting onto the equal-pair sheets.}
 \begin{equation}
-\begin{CD}
-  \mathcal A @>{\omega_N}>> \mathcal B \\
-  @V{p_\Delta\circ(-)}VV @VV{P_S\circ(-)}V \\
-  \mathcal A @>{\omega_N}>> \mathcal B.
-\end{CD}
+\begin{array}{ccc}
+  \mathcal A & \xrightarrow{\omega_N} & \mathcal B \\
+  {\scriptstyle p_\Delta\circ(-)}\,\big\downarrow & \mspace{0mu} & \big\downarrow\,{\scriptstyle P_S\circ(-)} \\
+  \mathcal A & \xrightarrow{\omega_N} & \mathcal B.
+\end{array}
 \label{eq:artin-square}
 \end{equation}
+\end{diagramreading}
 The projectors give the two summands $h(\Delta)$ and $h(Y^\circ)$ of $h(Y)$.
 
 Write the finite \'etale scheme as
@@ -393,14 +436,18 @@ $\eta_M$, since tensor product distributes over finite direct sums
 \cite[Tag~\stackstag{00CY}]{stacks}.
 For a $C$-linear map $f:M\to M'$, put $f_y=\mathrm{id}_{\kappa(y)}\otimes f$.
 Then the following square commutes.
+\begin{diagramreading}{Send a module element to all its residue-field fibers. Applying a linear
+  map first, or applying its scalar extension in each fiber afterward, gives
+  one tensored with the image of the element at every point.}
 \begin{equation}
-\begin{CD}
-  M @>{\eta_M}>> \displaystyle\prod_{y} M_y \\
-  @V{f}VV @VV{\prod_y f_y}V \\
-  M' @>{\eta_{M'}}>> \displaystyle\prod_{y} M'_y .
-\end{CD}
+\begin{array}{ccc}
+  M & \xrightarrow{\eta_M} & \displaystyle\prod_{y} M_y \\
+  {\scriptstyle f}\,\big\downarrow & \mspace{0mu} & \big\downarrow\,{\scriptstyle \prod_y f_y} \\
+  M' & \xrightarrow{\eta_{M'}} & \displaystyle\prod_{y} M'_y .
+\end{array}
 \label{eq:module-fiber-square}
 \end{equation}
+\end{diagramreading}
 Both composites send $m$ to $(1\otimes f(m))_y$. On $M_y$ the action of
 $a\in C$ is multiplication by $\varepsilon_y(a)$. Hence $e_\Delta$
 retains precisely the fibers on $\Delta$, and $1-e_\Delta$ retains
@@ -414,14 +461,19 @@ below each $E_y^\bullet$ is viewed as a complex of $C$-modules by
 restriction of scalars. For either clopen summand $S$, let $e_S$ be its
 idempotent. Let $P_S$ retain the coordinates in $S$ and set the others
 to zero. Then
+\begin{diagramreading}{Identify a cochain complex over the collision algebra with the product of
+  its residue-field complexes. For either open and closed component,
+  multiplication by its idempotent keeps exactly its fiber coordinates and
+  zeros the others in every degree.}
 \begin{equation}
-\begin{CD}
-  E^\bullet @>{\eta_E}>> \displaystyle\prod_y E_y^\bullet \\
-  @V{e_S\cdot(-)}VV @VV{P_S}V \\
-  E^\bullet @>{\eta_E}>> \displaystyle\prod_y E_y^\bullet .
-\end{CD}
+\begin{array}{ccc}
+  E^\bullet & \xrightarrow{\eta_E} & \displaystyle\prod_y E_y^\bullet \\
+  {\scriptstyle e_S\cdot(-)}\,\big\downarrow & \mspace{0mu} & \big\downarrow\,{\scriptstyle P_S} \\
+  E^\bullet & \xrightarrow{\eta_E} & \displaystyle\prod_y E_y^\bullet .
+\end{array}
 \label{eq:cochain-fiber-projectors}
 \end{equation}
+\end{diagramreading}
 Indeed, in degree $i$ and coordinate $y$ both composites send $m$
 to $\varepsilon_y(e_S)(1\otimes m)$, with $\varepsilon_y(e_S)=1$
 on $S$ and $0$ on its complement. Applying \eqref{eq:module-fiber-square}
@@ -448,14 +500,18 @@ coordinate $a$ at $x$ and zero elsewhere. Then
 $1\otimes\iota_x(av_x)=1\otimes t v=a\otimes v$, as required on pure tensors.
 For any family of cochain maps $f_y:F_y^\bullet\to G_y^\bullet$, the
 following square commutes, since both paths send $a\otimes v$ to $a f_x(v_x)$.
+\begin{diagramreading}{At a chosen point, take the residue fiber of a product of complexes and
+  evaluate there. For a family of cochain maps, evaluation after the product
+  map equals the map at that point after evaluation.}
 \begin{equation}
-\begin{CD}
-  \kappa(x)\otimes_C R(F)^\bullet @>{\epsilon_{F,x}}>> F_x^\bullet \\
-  @V{\mathrm{id}\otimes R(f)}VV @VV{f_x}V \\
-  \kappa(x)\otimes_C R(G)^\bullet @>{\epsilon_{G,x}}>> G_x^\bullet .
-\end{CD}
+\begin{array}{ccc}
+  \kappa(x)\otimes_C R(F)^\bullet & \xrightarrow{\epsilon_{F,x}} & F_x^\bullet \\
+  {\scriptstyle \mathrm{id}\otimes R(f)}\,\big\downarrow & \mspace{0mu} & \big\downarrow\,{\scriptstyle f_x} \\
+  \kappa(x)\otimes_C R(G)^\bullet & \xrightarrow{\epsilon_{G,x}} & G_x^\bullet .
+\end{array}
 \label{eq:reassembled-fiber}
 \end{equation}
+\end{diagramreading}
 Thus taking fibers and forming their product give inverse equivalences
 between the category of $C$-module cochain complexes and the product of
 the cochain categories over the $\kappa(y)$. For example, on the
@@ -494,14 +550,19 @@ $Q_\Delta=j_*j^*$ on perfect complexes and on zero-cycles.
 On complexes it retains $E_y^\bullet$ for $y\in\Delta$ and gives zero
 elsewhere. On cycles $j^*$ restricts the point coefficients, and $j_*$
 includes those points with residue degree one. Hence
+\begin{diagramreading}{For the finite étale collision scheme, retaining the diagonal fibers of a
+  perfect complex and then taking its degree-zero Chern cycle equals taking
+  the cycle first and retaining its diagonal point coefficients. Each
+  retained coefficient is the Euler characteristic of that fiber.}
 \begin{equation}
-\begin{CD}
-  K_0(Y) @>{c_Y}>> \CH_0(Y)_{\mathbb Q} \\
-  @V{Q_\Delta}VV @VV{Q_\Delta}V \\
-  K_0(Y) @>{c_Y}>> \CH_0(Y)_{\mathbb Q}.
-\end{CD}
+\begin{array}{ccc}
+  K_0(Y) & \xrightarrow{c_Y} & \CH_0(Y)_{\mathbb Q} \\
+  {\scriptstyle Q_\Delta}\,\big\downarrow & \mspace{0mu} & \big\downarrow\,{\scriptstyle Q_\Delta} \\
+  K_0(Y) & \xrightarrow{c_Y} & \CH_0(Y)_{\mathbb Q}.
+\end{array}
 \label{eq:characteristic-square}
 \end{equation}
+\end{diagramreading}
 The complementary clopen gives $c_Y([E])=c_Y([E_\Delta])+c_Y([E_\circ])$.
 A localized characteristic class on a model requires a specified
 complex and support.
@@ -527,14 +588,19 @@ be formalized.
 For closed subsets $Z\subset X$ and $W\subset Y$ of topological spaces,
 write $H^n_Z(X)=H^n(X,X\setminus Z;\mathbb Q)$. A continuous map
 $g:X\to Y$ with $g(X\setminus Z)\subset Y\setminus W$ gives a square
+\begin{diagramreading}{For a map sending the complement of the source support into the complement
+  of the target support, pulling back a supported class and then forgetting
+  support equals forgetting its support first and pulling back the absolute
+  class.}
 \begin{equation}
-\begin{CD}
-  H^n_W(Y) @>{g^*}>> H^n_Z(X) \\
-  @V{\mathrm{forget}}VV @VV{\mathrm{forget}}V \\
-  H^n(Y;\mathbb Q) @>{g^*}>> H^n(X;\mathbb Q).
-\end{CD}
+\begin{array}{ccc}
+  H^n_W(Y) & \xrightarrow{g^*} & H^n_Z(X) \\
+  {\scriptstyle \mathrm{forget}}\,\big\downarrow & \mspace{0mu} & \big\downarrow\,{\scriptstyle \mathrm{forget}} \\
+  H^n(Y;\mathbb Q) & \xrightarrow{g^*} & H^n(X;\mathbb Q).
+\end{array}
 \label{eq:forget-support-square}
 \end{equation}
+\end{diagramreading}
 Relative singular cochains vanish on the simplices contained in the
 complement. Precomposition preserves this condition and commutes with
 inclusion in the absolute cochains, proving the square in every degree.
@@ -576,14 +642,19 @@ $d_kP_k=P_{k+1}d_k$ and their adjoints imply that $P_k$ commutes with
 $\mathcal L_k=d_{k-1}d_{k-1}^*+d_k^*d_k$. Put
 $\mathcal H^k=\ker\mathcal L_k$. The harmonic representative
 isomorphism $\rho_k(h)=[h]$ \cite[\S3.2]{hansen-ghrist} gives
+\begin{diagramreading}{On a finite-dimensional real inner product cochain complex with a
+  self-adjoint cochain projector, take the cohomology class of a harmonic
+  vector. Projecting the vector first or applying the induced projector to
+  its class gives the class of the projected vector.}
 \begin{equation}
-\begin{CD}
-  \mathcal H^k @>{\rho_k}>> H^k(W^\bullet) \\
-  @V{P_k|_{\mathcal H^k}}VV @VV{H^k(P)}V \\
-  \mathcal H^k @>{\rho_k}>> H^k(W^\bullet).
-\end{CD}
+\begin{array}{ccc}
+  \mathcal H^k & \xrightarrow{\rho_k} & H^k(W^\bullet) \\
+  {\scriptstyle P_k|_{\mathcal H^k}}\,\big\downarrow & \mspace{0mu} & \big\downarrow\,{\scriptstyle H^k(P)} \\
+  \mathcal H^k & \xrightarrow{\rho_k} & H^k(W^\bullet).
+\end{array}
 \label{eq:harmonic-square}
 \end{equation}
+\end{diagramreading}
 Both paths send $h$ to $[P_kh]$. The harmonic constituents are
 $\mathcal H_\Delta=\mathcal H^k\cap\operatorname{im}P_k$ and
 $\mathcal H_\circ=\mathcal H^k\cap\ker P_k$.
@@ -621,14 +692,19 @@ the orthogonal eigenspace decomposition. Let $S_\Delta$ and $S_\circ$ be the
 spectra on $\operatorname{im}P_k$ and $\ker P_k$, and let $M_\Delta$
 keep the coordinates with eigenvalue in $S_\Delta$. The proposed
 spectral comparison is
+\begin{diagramreading}{Decompose a vector into Laplacian eigenspaces. Keeping the eigenvalues
+  occurring in the diagonal block agrees with first projecting the vector
+  onto that block exactly when the diagonal and residual blocks have
+  disjoint spectra.}
 \begin{equation}
-\begin{CD}
-  W^k @>{\Psi_k}>> E \\
-  @V{P_k}VV @VV{M_\Delta}V \\
-  W^k @>{\Psi_k}>> E.
-\end{CD}
+\begin{array}{ccc}
+  W^k & \xrightarrow{\Psi_k} & E \\
+  {\scriptstyle P_k}\,\big\downarrow & \mspace{0mu} & \big\downarrow\,{\scriptstyle M_\Delta} \\
+  W^k & \xrightarrow{\Psi_k} & E.
+\end{array}
 \label{eq:spectral-square}
 \end{equation}
+\end{diagramreading}
 It commutes exactly when $S_\Delta\cap S_\circ=\varnothing$. Under this
 condition each eigenspace lies in one block, so $P_\Delta=P_k$ is the
 spectral projection onto $S_\Delta$. If an eigenvalue occurs in both
@@ -645,14 +721,18 @@ $H_x=\{(-xb,b): b\in\mathbb Z/r\mathbb Z\}$. This relation also occurs
 in the Fourier formulation of discrete logarithms \cite[\S6]{shor}.
 Writing $C_x=\Gamma\times_{\langle g\rangle}\Gamma$, subtraction gives
 the square of finite sets
+\begin{diagramreading}{A colliding pair of exponent vectors is identified with its first vector
+  and their difference, which belongs to the kernel. An equal pair therefore
+  has coordinates given by the original vector and zero in the kernel.}
 \begin{equation}
-\begin{CD}
-  \Gamma @>{u\mapsto(u,u)}>> C_x \\
-  @V{\mathrm{id}}VV @VV{(u,v)\mapsto(u,v-u)}V \\
-  \Gamma @>{u\mapsto(u,0)}>> \Gamma\times H_x.
-\end{CD}
+\begin{array}{ccc}
+  \Gamma & \xrightarrow{u\mapsto(u,u)} & C_x \\
+  {\scriptstyle \mathrm{id}}\,\big\downarrow & \mspace{0mu} & \big\downarrow\,{\scriptstyle (u,v)\mapsto(u,v-u)} \\
+  \Gamma & \xrightarrow{u\mapsto(u,0)} & \Gamma\times H_x.
+\end{array}
 \label{eq:dlp-square}
 \end{equation}
+\end{diagramreading}
 The right map is an isomorphism with inverse $(u,w)\mapsto(u,u+w)$.
 It carries the residual to $\Gamma\times(H_x\setminus\{0\})$.
 The same square holds for the associated split finite \'etale schemes.

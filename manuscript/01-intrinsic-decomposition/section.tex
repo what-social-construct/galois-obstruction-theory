@@ -47,6 +47,7 @@ idempotents $e_\Delta$ and $1-e_\Delta$.
   \small
   \renewcommand{\arraystretch}{1.25}
   \setlength{\tabcolsep}{4pt}
+  \tagpdfsetup{table/header-rows={1},table/header-columns={1}}
   \begin{tabularx}{\linewidth}{@{}L{.20\linewidth}L{.065\linewidth}L{.175\linewidth}L{.205\linewidth}>{\raggedright\arraybackslash}X L{.08\linewidth}@{}}
     \toprule
     \textbf{Realization} & \textbf{Map} & \textbf{Distinguished} & \textbf{Residual} & \textbf{Mechanism} & \textbf{Square} \\
@@ -87,14 +88,18 @@ restriction. The geometric sheets of $\mathcal C_{L/K}$ are $\Sigma^2$, with
 the diagonal $G$-action. Write $\Delta_\Sigma$ for the subset of equal pairs.
 For a $G$-set $S$, let $\Map_G(S,N)$ denote the algebra of equivariant functions
 with the usual field action on $N$. Evaluation gives a commutative square
+\begin{diagramreading}{Over the splitting field, evaluate a tensor on every pair of embeddings
+  and restrict to equal pairs. This gives the same function as multiplying
+  the tensor factors first and evaluating their product at each embedding.}
 \begin{equation}
-\begin{CD}
-  C @>{a\otimes b\,\mapsto\,[(i,j)\mapsto i(a)j(b)]}>> \Map_G(\Sigma^2,N) \\
-  @V{\mu}VV @VV{\mathrm{restriction\ to\ }\Delta_\Sigma}V \\
-  L @>{a\,\mapsto\,[i\mapsto i(a)]}>> \Map_G(\Sigma,N).
-\end{CD}
+\begin{array}{ccc}
+  C & \xrightarrow{a\otimes b\,\mapsto\,[(i,j)\mapsto i(a)j(b)]} & \Map_G(\Sigma^2,N) \\
+  {\scriptstyle \mu}\,\big\downarrow & \mspace{0mu} & \big\downarrow\,{\scriptstyle \mathrm{restriction\ to\ }\Delta_\Sigma} \\
+  L & \xrightarrow{a\,\mapsto\,[i\mapsto i(a)]} & \Map_G(\Sigma,N).
+\end{array}
 \label{eq:sheet-square}
 \end{equation}
+\end{diagramreading}
 The horizontal maps are isomorphisms. Indeed, the separable splitting
 $N\otimes_K L\simeq\prod_{i\in\Sigma}N$ gives the evaluations before taking
 $G$-invariants. On $N\otimes_K C$ the invariants recover $C$, as is seen by
@@ -132,14 +137,18 @@ $C\simeq\prod_{y\in |Y|}\kappa(y)$
 \cite[Tags~\stackstag{00U3} and~\stackstag{00JB}]{stacks}.
 The quotient $C/\ker\pi_q$ induces the field isomorphism $\rho_q$
 in the commutative square of $L$-algebras
+\begin{diagramreading}{Fix a double coset and its closed point. Taking the residue there and
+  identifying its field gives the same value as decomposing the collision
+  algebra into fixed fields and selecting that double coset.}
 \begin{equation}
-\begin{CD}
-  C @>{\varepsilon_{y_q}}>> \kappa(y_q) \\
-  @V{\Phi}VV @VV{\rho_q}V \\
-  \displaystyle\prod_{r\in Q}F_r @>{\operatorname{pr}_q}>> F_q .
-\end{CD}
+\begin{array}{ccc}
+  C & \xrightarrow{\varepsilon_{y_q}} & \kappa(y_q) \\
+  {\scriptstyle \Phi}\,\big\downarrow & \mspace{0mu} & \big\downarrow\,{\scriptstyle \rho_q} \\
+  \displaystyle\prod_{r\in Q}F_r & \xrightarrow{\operatorname{pr}_q} & F_q .
+\end{array}
 \label{eq:residue-factor-square}
 \end{equation}
+\end{diagramreading}
 For the identity double coset $H$, take $g=1$. Then $F_H=\iota(L)$,
 $\pi_H$ is multiplication followed by $\iota:L\xrightarrow{\sim}\iota(L)$,
 and $y_H=\ker\mu$. In residue-field

@@ -105,14 +105,20 @@ Flat base change to $K$ therefore extends its annihilator to the
 annihilator of the generic diagonal ideal \cite[Tag~\stackstag{0BVM}]{stacks}.
 Under the canonical product \eqref{eq:intrinsic-decomposition} the
 base-changed quotient map is the residual projection:
+\begin{diagramreading}{Assume the generic source algebra is its fraction field and the field
+  extension is finite separable. After scalar extension to the base fraction
+  field, taking the first-colon quotient of the affine collision algebra
+  equals projecting its generic product decomposition onto the residual
+  factor.}
 \begin{equation}
-\begin{CD}
- K\otimes_B C @>{\sim}>> L\times R^\circ \\
- @V{1\otimes q}VV @VV{\operatorname{pr}_2}V \\
- K\otimes_B Q @>{\sim}>> R^\circ,
-\end{CD}
+\begin{array}{ccc}
+  K\otimes_B C & \xrightarrow{\sim} & L\times R^\circ \\
+  {\scriptstyle 1\otimes q}\,\big\downarrow & \mspace{0mu} & \big\downarrow\,{\scriptstyle \operatorname{pr}_2} \\
+  K\otimes_B Q & \xrightarrow{\sim} & R^\circ,
+\end{array}
 \label{eq:affine-residual-projection}
 \end{equation}
+\end{diagramreading}
 where $q:C\to Q$ is the quotient. If $J=Cq_0$ for an idempotent $q_0$ in
 $C$, then $\ker(q)=C(1-q_0)$ already on the affine model, and base change
 preserves these complementary generators.
