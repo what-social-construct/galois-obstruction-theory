@@ -121,6 +121,12 @@ The manuscript's intrinsic decomposition fixes a marked normal closure $N/K$, wi
 | Extension to prescribed Chow action | $\widetilde e$ with prescribed restriction and cohomological action | Lifting a chosen generic projector with a fixed realization target | [`PrescribedChowProjectorLift`, `nonempty_iff_forall_different_not_le`](GaloisObstructionTheory/Hodge/Realization/Chow/GaloisProjector.lean) | Conditional comparison. The restriction, Chow convolution idempotence, boundary extension, ramification and realization inputs remain visible. Arbitrary prescribed rational Hodge classes are a further target. |
 | Characteristic class | $G_0$, $K_0$, localized Chern classes and $\operatorname{ch}$ | Possible invariants of coherent or perfect obstruction data | [`CollisionContactRing`](GaloisObstructionTheory/Hodge/Collision/DecompositionDefect.lean) supplies a geometric support model | Targets require a defined object in the appropriate category and cycle comparison. Object vanishing, class vanishing, and vanishing of a rational Chern character are distinct tests. |
 
+## Supported class of the diagonal
+
+| Realization | Manuscript notation | Semantic role | Lean declaration / owner | Status / guardrail |
+| --- | --- | --- | --- | --- |
+| Supported Hodge class and the finite étale comparison | $\delta_\Delta$ in degree $d$ of $(X\times X,(X\times X)\setminus\Delta)$ | Below-depth vanishing on charts permits gluing the local diagonal symbols in degree $d$. Pullback along a scaled graph commutes with forgetting support. | [External Hodge construction](SOURCE-LEDGER.md#realizations-and-descent), [local clopen idempotent in product coordinates](GaloisObstructionTheory/Hodge/Collision/FiniteSeparableDecomposition.lean). | **Comparison target in characteristic zero.** For $X=\operatorname{Spec}L$ finite étale over $K$, $d=0$. On regular functions, $\ker(C\to R^\circ)=L\times 0$ for $C=L\otimes_K L\simeq L\times R^\circ$. The missing comparison should carry the supported degree-zero symbol after forgetting support to $e_\Delta=(1,0)$ in $C$. |
+
 ## Originating object — a cover with descent or lifting data
 
 | Realization | Manuscript notation | Semantic role | Lean declaration / owner | Status / guardrail |
