@@ -17,6 +17,7 @@ public import GaloisObstructionTheory.Hodge.Collision.FiniteSeparableDecompositi
 public import GaloisObstructionTheory.Hodge.Collision.IdempotentComparison
 public import GaloisObstructionTheory.Hodge.Collision.MarkedRecovery
 public import GaloisObstructionTheory.Hodge.Collision.ResidueComplexReassembly
+public import GaloisObstructionTheory.Hodge.Collision.ResidualPointCriterion
 public import GaloisObstructionTheory.Hodge.Correspondence.OrbitPoints
 public import GaloisObstructionTheory.Hodge.Correspondence.SplitCyclePushforward
 public import GaloisObstructionTheory.Hodge.LinearAlgebra.MarkedAugmentedAlgebraDecomposition
@@ -40,6 +41,7 @@ public import GaloisObstructionTheory.Hodge.Realization.Chow.FiniteEtaleChow
 public import GaloisObstructionTheory.Hodge.Realization.Chow.FiniteEtaleComposition
 public import GaloisObstructionTheory.Hodge.Realization.Chow.GaloisProjector
 public import GaloisObstructionTheory.Hodge.Realization.Chow.SplitChernCharacter
+public import GaloisObstructionTheory.Hodge.Realization.Hodge.CollisionDegreeZero
 public import GaloisObstructionTheory.Hodge.SheafCohomology.CechComplex
 public import GaloisObstructionTheory.Hodge.SheafCohomology.CollisionContinuousComparison
 public import GaloisObstructionTheory.Hodge.SheafCohomology.CollisionContinuousH0

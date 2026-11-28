@@ -704,6 +704,70 @@ Thus there is no function $D:H^2(X;\mathbb Q)\to\mathcal P(X)$ with
 $D(\mathrm{forget}_a(\tau_a))=\{a\}$ for every finite $a$. On the common
 class of $0$ and $1$, such a function would have to return both singletons.
 
+\subsection{The supported Hodge diagonal in degree zero}
+\label{sec:supported-hodge-diagonal}
+
+Let $K$ have characteristic zero, let $L/K$ be finite separable, and put
+$X=\Spec L$, $Y=X\times_K X=\Spec C$. Write $U=Y\setminus\Delta=\Spec R^\circ$
+and $q:C\to R^\circ$ for restriction. We use the square-zero test model
+of Hodge cohomology in \cite{grh-supported-diagonal}. On a test $(B,M)$,
+with $M$ finite free over $B$, its coefficients are the additive group of
+$\bigwedge_B M$ and its points are $Y(B\oplus M)$, where $M^2=0$.
+In degree zero the Ext group is the group of natural homomorphisms.
+Evaluating on the generators of the free abelian group on these points
+gives a natural assignment of coefficients. The relative group uses the
+quotient by the generators over $U$, so a supported class vanishes there.
+
+The local construction in dimension $d$ uses the $d$ differences of
+étale coordinates along the diagonal. Vanishing with support in degrees
+below $d$ enters the gluing of the local symbols. Here $d=0$, so this
+range is empty. The empty determinant and the empty exterior product both
+equal one, fixing the normalization. Write $\delta_\Delta$ for
+the resulting supported class and $h_\Delta$ for its image after forgetting
+support.
+
+\begin{theorem}
+Evaluation at the universal point of $Y$ on the test $(C,0)$ gives the
+commutative square
+\begin{diagramreading}{Evaluate a supported degree-zero Hodge class on the universal point.
+Its value vanishes on the residual component. Forgetting support gives the
+same value in the collision algebra as including this kernel. The normalized
+diagonal class has value one on the diagonal and zero on the residual.}
+\begin{equation}
+\begin{array}{ccc}
+ H^0_{\mathrm{Hdg},\Delta}(Y) & \xrightarrow{\mathrm{forget}} & H^0_{\mathrm{Hdg}}(Y) \\
+ {\scriptstyle \mathrm{ev}_\Delta}\,\big\downarrow & \mspace{0mu} &
+      \big\downarrow\,{\scriptstyle \mathrm{ev}_Y} \\
+ \ker(q) & \lhook\joinrel\longrightarrow & C .
+\end{array}
+\label{eq:supported-hodge-square}
+\end{equation}
+\end{diagramreading}
+The vertical maps are additive isomorphisms. In the coordinates of
+\eqref{eq:intrinsic-decomposition}, $\mathrm{ev}_Y(h_\Delta)=e_\Delta=(1,0)$
+and $\mathrm{ev}_Y(1-h_\Delta)=1-e_\Delta=(0,1)$, where $1$ denotes the
+constant unit class.
+\end{theorem}
+
+\begin{proof}
+Formal étaleness identifies $Y(B\oplus M)$ with $Y(B)$. Each such point
+is therefore the scalar lift of a homomorphism $p:C\to B$. Naturality
+along the resulting map of tests $(C,0)\to(B,M)$ forces the value of a
+class with universal value $a\in\bigwedge_C(0)=C$ to be the image of
+$p(a)$ in $\bigwedge_B M$. Conversely this formula defines a class for
+every $a\in C$. Restriction to $U$ evaluates $a$ at $q$.
+Thus a supported class corresponds to $q(a)=0$ and forgetting support
+includes that kernel into $C$.
+
+At a field-valued pair of embeddings $(i,j)$, the local symbol has value
+one if $i=j$. If $i\ne j$, the pair belongs to $U$ and its relative
+generator is zero. These are the values of $e_\Delta$. Evaluation on pairs
+over a normal closure is injective by the sheet decomposition, so
+$a=e_\Delta$. Subtraction from the constant unit gives the residual
+formula. For an arbitrary test algebra $B$, the value is $p(e_\Delta)$;
+this idempotent can select a proper clopen subset of $\Spec B$.
+\end{proof}
+
 \subsection{Harmonic and spectral projectors}
 
 Suppose a coefficient realization on a chosen finite-dimensional real

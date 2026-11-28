@@ -54,4 +54,6 @@ The projector-extension theorem identifies the splitting obstruction with diagon
 
 The affine $K_0$ companion compares residue families with perfect complexes on the collision scheme and tracks both clopen projectors. Run `lake -d research/AffineK0 build` from the repository root. For the perfect derived group of the ring alone, run `lake -d research/AffineK0 build AffineK0.RingDerived`. The companion pins AxiomMath/Stacks at the same Lean and Mathlib revisions as the main library. [Comparison](research/AffineK0/AffineK0/Comparison.lean), [dependency lock](research/AffineK0/lake-manifest.json), [verification status](SEMANTIC-PARITY.md).
 
+The supported Hodge comparison identifies the normalized degree-zero class with the diagonal idempotent of the finite étale collision scheme. Run `lake build GaloisObstructionTheory.Hodge.Realization.Hodge.CollisionDegreeZero` for the affine test-model proof. [Comparison square](GaloisObstructionTheory/Hodge/Realization/Hodge/CollisionDegreeZero.lean), [direct upstream comparison and Hodge handoff](research/HodgeDiagonal/README.md).
+
 See [build provenance and attribution](BUILD-PROVENANCE.md).
