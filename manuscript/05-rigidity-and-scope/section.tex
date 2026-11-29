@@ -39,6 +39,42 @@ $\dim_K R^\circ=[L:K]([L:K]-1)$, and $R^\circ=0$ exactly when $L=K$.
 The generic projector of \eqref{eq:intrinsic-decomposition} exists for
 every such extension.
 
+\paragraph{Restriction of torus characters.}
+Let $H\subseteq T$ be a subtorus and let $W\subset M=X^*(T)$ be the
+distinct geometric weights of a representation $V$ of $T$. Write
+$r\colon M\to X^*(H)$ for restriction and $\Lambda=\ker r$. The
+difference map gives a pullback of sets
+\begin{diagramreading}{A pair of weights restricts to the same character of the
+subtorus exactly when its difference belongs to the kernel of restriction.}
+\begin{equation}
+\begin{array}{ccc}
+ W\times_{X^*(H)} W & \hookrightarrow & W^2\\
+ \big\downarrow{\scriptstyle\mathrm{diff}} & & \big\downarrow{\scriptstyle\mathrm{diff}}\\
+ \Lambda & \hookrightarrow & M .
+\end{array}
+\label{eq:cm-weight-collision}
+\end{equation}
+\end{diagramreading}
+Over a splitting field, a collision of distinct weights $\alpha,\beta$
+makes every map $V_\beta\to V_\alpha$, extended by zero on the other
+weight spaces, $H$-equivariant. A nonzero such map has nontrivial
+$T$-weight $\alpha-\beta$. Equality of the two endomorphism
+centralizers therefore excludes these collisions.
+
+For an abelian CM field $E$, Krisman takes the product $A_E$ over all
+CM types of $E$ and applies this test to $V=H^1_B(A_E,\mathbb Q)$,
+$T=\operatorname{MT}(A_E)$ and $H=G_{\mathrm{dRB}}(A_E)$.
+The determinant excludes the constant character direction from
+$\Lambda_{\mathbb Q}$. Each remaining rational simple constituent
+contains a difference of distinct weights. Multiplicity-freeness,
+Galois stability and saturation thus force any nonzero $\Lambda$ to
+give an off-diagonal pair in \eqref{eq:cm-weight-collision}.
+Full faithfulness on abelian $H^1$ gives equality of the rational
+centralizers. This equality persists over a splitting field, so
+$\Lambda=0$ and $H=T$
+\cite[Lemma~C and Theorem~4.1]{krisman-abelian-cm}
+\cite[Theorems~5.4 and~5.12]{ksv-derham-betti}.
+
 \subsection{Recovery from the marked algebra}
 
 Let $C=L\otimes_K L$ and retain $e=e_\Delta$ as a marked idempotent of the
@@ -53,10 +89,13 @@ corresponding operation for $1-e$ recovers the residual algebra
 Indeed $ec=0$ if and only if $c=(1-e)c$. The same calculation with
 $1-e$ gives the second quotient, and \eqref{eq:intrinsic-decomposition}
 identifies the two maps with the diagonal and residual projections.
-A $K$-algebra isomorphism between two collision algebras preserving the
-marked idempotents therefore induces an isomorphism of their diagonal
-fields over $K$. Recovery here uses the multiplication and the marked
-idempotent of the collision algebra.
+Thus a marked $K$-algebra isomorphism between two collision algebras
+induces a $K$-isomorphism of their diagonal fields. Conversely, a
+$K$-isomorphism $f:L\to L'$ induces $f\otimes f$ on the collision
+algebras. It intertwines multiplication, so it carries the annihilator
+of the diagonal ideal to its counterpart and preserves its unit,
+the marked idempotent. This identifies the isomorphism class of $L/K$
+with that of its marked collision algebra among such algebras.
 
 \subsection{Polynomial automorphisms and the affine boundary}
 
@@ -141,3 +180,40 @@ gives
 \[
   \operatorname{Obs}(F)=0\quad\Longrightarrow\quad\mathfrak b_F=B.
 \]
+
+\subsection{Reconstruction and the integral decomposition}
+
+Let $C=L\otimes_K L$ and $Y=\Spec C=\Delta\sqcup\mathcal C^\circ$ for
+a finite separable extension $L/K$. On a torsion-free augmented model,
+\eqref{eq:local-projector-obstruction} identifies the common extension
+locus of the projectors as the complement of the support of diagonal
+contact. For a flat collision model, Theorem~\ref{thm:contact-base-change}
+shows that the contact subscheme commutes with a given specialization
+if and only if the extended Noether different equals the different of the
+specialized algebra. The rank-three family of
+Section~\ref{sec:contact-base-change} satisfies this condition even at
+the closed fiber, where the diagonal annihilator grows.
+
+Before passing to virtual classes, taking residue fibers and forming
+their product are inverse up to natural isomorphism on complexes and
+cochain maps. The unit and counit appear in \eqref{eq:cochain-fiber-projectors}
+and \eqref{eq:reassembled-fiber}.
+In particular, the endomorphism ring of the residue line $\kappa(y)$ in
+degree zero is $\kappa(y)$, acting by scalar multiplication.
+Theorem~\ref{thm:residue-family-kzero} identifies the residue-family
+quotient with the integral group $K_0(Y)$
+of perfect complexes. For either clopen inclusion $j:U\hookrightarrow Y$,
+retaining the residue fibers on $U$ acts on $K_0(Y)$ by restriction
+followed by extension by zero, $j_*j^*$. The two actions are complementary
+coordinate projections in the Euler-rank basis. Their images give
+\[
+  K_0(Y)\simeq K_0(\Delta)\oplus K_0(\mathcal C^\circ).
+\]
+
+For a field $F$, dimension identifies $K_0(F)$ with $\mathbb Z$.
+For example, the quadratic extensions $\mathbb Q(\sqrt{2})$ and
+$\mathbb Q(\sqrt{3})$ are nonisomorphic over $\mathbb Q$. For each of
+them, $L\otimes_{\mathbb Q} L\simeq L\times L$, so both give
+$\mathbb Z^2$ with the same two coordinate projections. With the
+multiplication on the collision algebra and its marked idempotent
+$e_\Delta$, one recovers $L$ as the factor $e_\Delta C$.

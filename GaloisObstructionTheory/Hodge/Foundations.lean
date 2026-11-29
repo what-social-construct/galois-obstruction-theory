@@ -35,6 +35,7 @@ public import GaloisObstructionTheory.Hodge.Realization.Chow.ClopenProjectiveCom
 public import GaloisObstructionTheory.Hodge.Realization.Chow.CollisionChernCharacter
 public import GaloisObstructionTheory.Hodge.Realization.Chow.ReassemblyEulerCoordinates
 public import GaloisObstructionTheory.Hodge.Realization.Chow.ResidueFamilyRankEquiv
+public import GaloisObstructionTheory.Hodge.Realization.Chow.CycleEquivalenceComparison
 public import GaloisObstructionTheory.Hodge.Realization.Chow.Examples.SplitOrbitBasis
 public import GaloisObstructionTheory.Hodge.Realization.Chow.Examples.SplitOrbitPullback
 public import GaloisObstructionTheory.Hodge.Realization.Chow.FiniteEtaleChow
@@ -102,7 +103,8 @@ a bounded family to its Euler-rank cycle. On the original collision scheme
 the complexes are over the residue fields of its closed points. The map
 descends through quasi-isomorphism and cone relations and intertwines each
 of the two clopen projectors with ordinary Chow pullback and pushforward.
-A positive definite
+The comparison of two linear class maps identifies the kernel of the
+quotient map from homological to numerical classes. A positive definite
 quadratic form also detects equality of endomorphisms once its geometric
 construction and its degree identity are supplied.
 

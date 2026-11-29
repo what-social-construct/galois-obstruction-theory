@@ -144,8 +144,9 @@ canonical surjection
 \[
   S\otimes_B (A/\mathfrak D_{A/B})\twoheadrightarrow A_S/D_S.
 \]
-If $S$ is flat over $B$ and $J$ is finitely generated, this map is an
-isomorphism. Under those hypotheses $\Ann_{\mathcal R}(J)$ also commutes
+This map is an isomorphism if and only if
+$\mathfrak D_{A/B} A_S=D_S$. Equality holds if $S$ is flat over $B$
+and $J$ is finitely generated. Under those hypotheses $\Ann_{\mathcal R}(J)$ also commutes
 with base change. Finite type of $A$ over $B$ suffices for finite generation
 of $J$.
 \end{theorem}
@@ -155,8 +156,10 @@ The exact sequence $J\to\mathcal R\xrightarrow{\mu} A\to0$ remains
 right exact after tensoring with $S$. Under the canonical identification
 $S\otimes_B\mathcal R\simeq\mathcal R_S$, the image of $S\otimes_B J$ is
 $J\mathcal R_S=J_S$. The extended annihilator kills $J_S$, so its image under
-multiplication gives $\mathfrak D_{A/B}A_S\subseteq D_S$. This inclusion
-induces the stated surjection.
+multiplication gives $I\subseteq D_S$, where $I=\mathfrak D_{A/B}A_S$.
+Under the canonical identification $S\otimes_B(A/\mathfrak D_{A/B})
+\simeq A_S/I$, the specialization map is the quotient $A_S/I\to A_S/D_S$.
+Its kernel is $D_S/I$, which proves the equivalence.
 
 When $J=(j_1,\ldots,j_n)$, its annihilator is the kernel of
 $r\mapsto (rj_1,\ldots,rj_n)$ from $\mathcal R$ to $\mathcal R^n$.

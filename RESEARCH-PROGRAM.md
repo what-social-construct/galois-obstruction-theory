@@ -3,6 +3,8 @@
 
 This is the working research roadmap. [Semantic parity](SEMANTIC-PARITY.md) maps its objects to the extracted Lean library, and the [proof spine](PROOF-SPINE.md) records the order of mathematical dependencies. The proposed architecture in §24 describes the destination as the theory grows.
 
+The planned publication order places the affine witness and Hodge papers before the general Galois paper. Each companion develops its own construction and proof. The Galois paper cites those constructions, states the common criterion for comparing complementary projectors, and proves how the finite separable collision diagonal extends over models and acts in its realizations. [Affine witness comparison](https://github.com/what-social-construct/P-VS-NP/blob/4e72d51c0fcb981127d650718f235f51ec221326/manuscript/02-affine-disclosure/section.tex) · [Finite split Chow–Betti comparison](https://github.com/what-social-construct/HodgeConjecture/blob/28a519c11319c6fca2d9a2243ceb3571cbb5bab4/paper/main.tex#L3554-L3586)
+
 ## Central research objective
 
 Develop a general geometric framework for the decomposition of finite separable field extensions, studying the behavior of their canonical constituents across geometric realizations and the obstructions governing their extension, descent, and rigidity.
@@ -1041,7 +1043,24 @@ Bounds for computing those data depend on the input model.
 
 ### 15.5. Comparison and transfer
 
-Investigate when a rigidity theorem established in one realization can be transferred to another.
+#### Detecting a subtorus by collisions of weights
+
+Let $H\subseteq T$ be tori over $\mathbb Q$, let $G$ be the Galois group of a common finite Galois splitting field, and let $M=X^*(T)$ be the geometric character lattice. Restriction $r:M\to X^*(H)$ is surjective. Its kernel $\Lambda$ is saturated since the target is torsion-free, and is $G$-stable since the inclusion is defined over $\mathbb Q$. Thus $H=T$ exactly when $\Lambda=0$. For the set $W\subset M$ of distinct weights of a representation, the off-diagonal pairs in $W\times_{X^*(H)}W$ are precisely the pairs with $0\ne\alpha-\beta\in\Lambda$. [Character-restriction square in manuscript §5](manuscript/05-rigidity-and-scope/section.tex#L42)
+
+**Detection criterion.** Suppose $M_{\mathbb Q}=\mathbb Q\delta\oplus\bigoplus_i U_i$ is a sum of pairwise nonisomorphic simple $\mathbb Q[G]$-modules. Assume $\Lambda_{\mathbb Q}\cap\mathbb Q\delta=0$ and each $U_i$ contains a nonzero difference $\alpha_i-\beta_i$ of weights from $W$. If $\Lambda\ne0$, semisimplicity and multiplicity one imply that $\Lambda_{\mathbb Q}$ contains an entire $U_i$. Saturation gives $M\cap\Lambda_{\mathbb Q}=\Lambda$, so $r(\alpha_i)=r(\beta_i)$. The sum $R$ of the constituents outside $\Lambda_{\mathbb Q}$ is its unique $G$-stable complement, and $r_{\mathbb Q}$ identifies $R$ with $X^*(H)_{\mathbb Q}$. The constituent projectors act on $M_{\mathbb Q}$. An integral $G$-equivariant splitting would require a separate argument.
+
+**Why the weights matter.** Take $T=\mathbb G_m^2$ with its two coordinate weights $e_1,e_2$ and $H=\{(t,t^2)\}$. The restricted weights have exponents $1$ and $2$, so the centralizer of either torus on the coordinate representation consists of diagonal matrices. Yet $\ker r=\mathbb Z(2e_1-e_2)$. Here no nonzero difference between the two weights belongs to the kernel.
+
+**Abelian complex multiplication.** For an abelian CM field $E$, take the product $A_E$ over all its CM types. In Krisman's construction the rational character module of $T=\operatorname{MT}(A_E)$ identifies with the constant functions on $G=\operatorname{Gal}(E/\mathbb Q)$ plus $\mathbb Q[G]^-$, where complex conjugation acts as $-1$. The determinant restricts surjectively on $H=G_{\mathrm{dRB}}(A_E)$, excluding the constant direction from its kernel. Every CM-type indicator occurs as the image of an actual weight of $H^1_B(A_E,\mathbb Q)$. Lemma C produces a difference of two such indicators in each odd simple constituent. Over a splitting field a collision then supplies a nonzero map between distinct weight spaces that commutes with $H$. It has nonzero $T$-weight. Full faithfulness on abelian $H^1$ and the Hodge description give equal rational centralizers, and invariants commute with extension of scalars. This excludes the collision. The preprint deduces $G_{\mathrm{dRB}}(B)=\operatorname{MT}(B)$ for $B/\overline{\mathbb Q}$ isogenous to a product of abelian varieties with CM by fields abelian over $\mathbb Q$. [Krisman, Lemma C, Theorems A and 4.1](https://hexagonmath.org/pdf/2611.01273v1#page=7) · [Ji, Corollary 2.5](https://arxiv.org/html/2607.23171v2#S2) · [Kreutz–Shen–Vial, Theorems 5.4 and 5.12](https://arxiv.org/html/2206.08618v3#S5)
+
+**A witness in $\mathbb Q[C_6]$.** Let $G=\langle g\rangle$ have order six and put $c=g^3$. The CM types $S=\{1,g,g^5\}$ and $S'=\{g,g^2,g^3\}$ each choose one element of every pair $\{t,ct\}$. Their indicator difference and the rational projector onto the primitive sixth-root constituent are
+
+$$
+y=1_S-1_{S'}=(1-g^3)(1-g^2),\qquad
+e_6=\frac{1-g^3}{2}\left(1-\frac{1+g^2+g^4}{3}\right).
+$$
+
+The first factor of $e_6$ selects the characters odd under $c$. The second removes those trivial on $\langle g^2\rangle$. Together they select exactly the characters of order six. The factors are commuting idempotents, $cy=-y$, and $(1+g^2+g^4)y=0$ since $(1+g^2+g^4)(1-g^2)=1-g^6=0$. Thus $e_6^2=e_6$ and $e_6y=y\ne0$. If a hypothetical kernel contains this constituent rationally, the two displayed weights collide on restriction.
 
 ### 15.6. Deformation versus obstruction
 
@@ -1145,6 +1164,8 @@ Let $X$ be a smooth projective complex variety of dimension $d$. Suppose a colli
 
 The Hodge Conjecture repository owns the converse existence problem. Given a rational class $\alpha$ of type $(r,r)$ in $H^{2r}(X,\mathbb Q)$, does some $z\in\mathrm{CH}^r(X)_{\mathbb Q}$ satisfy $\operatorname{cl}(z)=\alpha$? The rational Hodge conjecture asks this for every such $X$, $r$, and $\alpha$. The upstream Lean interface distinguishes a statement for one model from a statement quantified over a family. Our comparison project pins the Hodge results used here. [Hodge class interface](https://github.com/what-social-construct/HodgeConjecture/blob/1dd1b2790bd0530d1a32cab417674dc6551fa984/HodgeConjecture/Realization/HodgeClasses.lean), [comparison project](research/HodgeComparison/lakefile.toml).
 
+For the abelian CM varieties of [§15.5](#detecting-a-subtorus-by-collisions-of-weights), equality of the two symmetry groups identifies rational de Rham–Betti classes on powers with Hodge classes, which are André-motivated. Surjectivity of $\mathrm{CH}^r(B^n)_{\mathbb Q}\to\operatorname{Hdg}^r(B^n)$ is the further cycle-class question. Taking geometric weights of a rational torus preserves the original coefficient problem. Defining de Rham–Betti classes with algebraic Betti coefficients changes it. [Krisman, Remarks 4.2 and 6.2](https://hexagonmath.org/pdf/2611.01273v1#page=8) · [Kreutz–Shen–Vial, Remark 5.15](https://arxiv.org/html/2206.08618v3#S5.SS4)
+
 ### Polarized abelian varieties
 
 Galois Obstruction Theory owns the general Rosati equality criterion and its realization hypotheses. Let $A$ be an abelian variety of dimension $g>0$ over an algebraically closed field $K$, and let $H$ be the numerical class of a symmetric ample line bundle. For a group endomorphism $x$ of $A$, put
@@ -1183,6 +1204,8 @@ Develop arithmetic inertia, local–global cohomology, descent, and quantitative
 
 ## §21. Real Galois geometry — Riemann hypothesis
 
+The companion [Frobenius and Cyclotomic Zero Divisors](frobenius-and-cyclotomic-zero-divisors.pdf) proves the determinant and divisor identities used below and traces the analytic exclusion argument at its pinned source revision.
+
 Begin with the finite separable quadratic extension
 
 $$
@@ -1209,9 +1232,17 @@ $$
 \left\{s:\operatorname{Re}(s)=\frac12\right\}.
 $$
 
-Investigate real fixed-locus rigidity and the confinement of the completed zeta zero locus.
+The involution preserves the nontrivial zeta zero divisor. Invariance alone allows a pair of zeros exchanged by the involution. Confinement to its fixed locus requires an argument that the multiplicity at every off-line point vanishes.
 
-The symmetry identifies the distinguished geometry; a further analytic rigidity theorem would be necessary to establish RH.
+In the pinned Dirichlet argument, write $Q$ for the enlarged modulus and $n_Q(s)$ for the sum over characters modulo $Q$ of the zero orders of the pole-removed functions $\widetilde L(s,\chi)$. The index-corrected covolume comparison gives a one-sided weighted prime-sum estimate for each admissible twist prime. For a candidate $\rho\ne 1$ and $1/2<\beta<\Re\rho$, the proof chooses a twist with no twisted zeros in the required range. The transform residue at $\rho$ is then $n_Q(\rho)/(\varphi(Q)\rho(1-\rho))$. Landau's lemma makes the residue zero. Since the orders are nonnegative, every character's order at $\rho$ is zero. The half-plane proof supplies the bound to the criterion. The public export applies reflection to the resulting nonvanishing theorem. [Covolume comparison](https://github.com/leanprover-community/riemann-hypothesis/blob/628d7ed149e6ba156da2725e296861b6990cadb7/src/New/Reduction/MainInequality.lean#L124-L137) · [Bound and change of modulus](https://github.com/leanprover-community/riemann-hypothesis/blob/628d7ed149e6ba156da2725e296861b6990cadb7/src/New/Reduction/OneSidedBound.lean#L198-L265) · [Residue and orders](https://github.com/leanprover-community/riemann-hypothesis/blob/628d7ed149e6ba156da2725e296861b6990cadb7/src/New/Reduction/Zeros/Criterion.lean#L36-L86) · [Public export](https://github.com/leanprover-community/riemann-hypothesis/blob/628d7ed149e6ba156da2725e296861b6990cadb7/src/Main.lean#L7-L19)
+
+There is also a classical interpretation of this integer. For $K_Q=\mathbb Q(\zeta_Q)$, cyclotomic factorization gives
+
+$$
+n_Q(s)=\operatorname{ord}_s\zeta_{K_Q}\qquad (0<\Re s<1).
+$$
+
+Indeed, the factorization uses the primitive character inducing each character modulo $Q$. Passing to the imprimitive function changes finitely many Euler factors, all nonzero for $\Re s>0$, and the principal pole correction is nonzero in the open strip. Orders therefore add. This identifies the arithmetic zero divisor detected by the estimate. Identifying its multiplicities with a supported cohomology group or a collision projector would require a further comparison. For a smooth projective curve over a finite field the determinant formula already gives such a spectral interpretation of its zeta numerator on $H^1$. The order of a root equals the algebraic multiplicity of the reciprocal Frobenius eigenvalue. [Cyclotomic factorization](https://people.reed.edu/~jerry/361/lectures/zetacyclo.pdf#page=5) · [Weil's theorem for curves](https://stacks.math.columbia.edu/tag/03W2)
 
 ## §22. Mathematical physics — future research strand
 

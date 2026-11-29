@@ -1,6 +1,8 @@
 # Galois Obstruction Theory
 
-**[Read the manuscript (PDF)](output/pdf/galois-obstruction-theory.pdf)** · [Download PDF](https://github.com/what-social-construct/galois-obstruction-theory/raw/refs/heads/main/output/pdf/galois-obstruction-theory.pdf) · [LaTeX source](manuscript/main.tex)
+**[Read the manuscript (PDF)](galois-obstruction-theory.pdf)** · [Download PDF](https://github.com/what-social-construct/galois-obstruction-theory/raw/refs/heads/main/galois-obstruction-theory.pdf) · [LaTeX source](manuscript/main.tex)
+
+[Frobenius and Cyclotomic Zero Divisors (companion PDF)](frobenius-and-cyclotomic-zero-divisors.pdf) · [LaTeX source](research/frobenius-and-cyclotomic-zero-divisors.tex)
 
 A research program in the geometry, decomposition, and rigidity of finite separable field extensions. A map $F:X\to Y$ has collision scheme $X\times_Y X$, whose pairs have equal images. For a finite separable $L/K$, the collision algebra $L\otimes_K L$ splits canonically as $L\times R^\circ$ through the multiplication map. The residual factor $R^\circ$ is the geometric complement of the diagonal. Obstructions arise when a specified decomposition, extension, or descent fails in a chosen setting.
 
@@ -24,8 +26,14 @@ The PDF has section bookmarks, a tagged realization table, MathML for formulas, 
 
 ```sh
 latexmk -cd -lualatex -halt-on-error -outdir=../.lake/manuscript manuscript/main.tex
-mkdir -p output/pdf
-cp .lake/manuscript/main.pdf output/pdf/galois-obstruction-theory.pdf
+cp .lake/manuscript/main.pdf galois-obstruction-theory.pdf
+```
+
+To rebuild the companion and place it beside the main PDF, run
+
+```sh
+latexmk -cd -lualatex -halt-on-error -outdir=../.lake/zero-divisors research/frobenius-and-cyclotomic-zero-divisors.tex
+cp .lake/zero-divisors/frobenius-and-cyclotomic-zero-divisors.pdf frobenius-and-cyclotomic-zero-divisors.pdf
 ```
 
 ## Lean library

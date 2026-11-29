@@ -217,6 +217,25 @@ theorem collisionContactSpecialization_surjective :
   (Ideal.Quotient.factor_surjective (map_collisionNoetherDifferentIdeal_le B S A)).comp
     (Algebra.TensorProduct.tensorQuotientEquiv S A S (collisionNoetherDifferentIdeal B A)).surjective
 
+/-- Contact specializes isomorphically exactly when the two Noether differents agree. -/
+theorem collisionContactSpecialization_bijective_iff :
+    Function.Bijective (collisionContactSpecialization B S A) ↔
+      (collisionNoetherDifferentIdeal B A).map
+        (Algebra.TensorProduct.includeRight : A →ₐ[B] S ⊗[B] A).toRingHom =
+          collisionNoetherDifferentIdeal S (S ⊗[B] A) := by
+  let transport := Algebra.TensorProduct.tensorQuotientEquiv (R := B) S A S
+    (collisionNoetherDifferentIdeal B A)
+  have inclusion := map_collisionNoetherDifferentIdeal_le B S A
+  change Function.Bijective ((Ideal.Quotient.factor inclusion) ∘ transport) ↔ _
+  refine (Function.Bijective.of_comp_iff (Ideal.Quotient.factor inclusion) transport.bijective).trans ?_
+  constructor
+  · intro h
+    refine le_antisymm inclusion fun x hx => Ideal.Quotient.eq_zero_iff_mem.mp (h.injective ?_)
+    rw [map_zero, Ideal.Quotient.factor_mk]
+    exact Ideal.Quotient.eq_zero_iff_mem.mpr hx
+  · intro h
+    exact (Ideal.quotientEquivAlgOfEq S h).bijective
+
 /-- For a flat base map, forming the contact quotient commutes with base change. -/
 def collisionContactBaseChangeEquiv [Module.Flat B S] (hJ : (collisionObstructionIdeal B A).FG) :
     S ⊗[B] (A ⧸ collisionNoetherDifferentIdeal B A) ≃ₐ[S]

@@ -3,9 +3,29 @@
 \label{sec:realization-comparisons}
 
 Write $Y=\mathcal C_{L/K}$, $Y^\circ=\mathcal C^\circ$, $S=\Sigma^2$,
-and $D=\Delta_\Sigma$. The maps below compare the constituents of
-Table~\ref{tab:realizations}. For additive comparisons, the equation
-$TP=P'T$ also gives $T(1-P)=(1-P')T$.
+and $D=\Delta_\Sigma$. In the linear realizations of
+Table~\ref{tab:realizations}, a single square controls both constituents.
+Let $P$ and $P'$ be idempotents on modules $M$ and $M'$ over a commutative
+ring $R$. A linear map $T:M\to M'$ carries each summand of
+$M=PM\oplus(1-P)M$ into its counterpart in $M'$ if and only if
+$TP=P'T$. Indeed, the equality on $PM$ and $(1-P)M$ says precisely that
+their images lie in $P'M'$ and $(1-P')M'$, respectively. Equivalently,
+$T$ intertwines the $R\times R$ actions
+$\rho_P(a,b)=aP+b(1-P)$ and $\rho_{P'}(a,b)=aP'+b(1-P')$.
+Evaluating at $(1,0)$ recovers the square. If $T$ is an isomorphism,
+its inverse satisfies the reverse square, so $T$ restricts to an
+isomorphism on each summand.
+
+The affine witness comparison sends a pair $(v,v')$ with equal disclosures
+to $(v,v'-v)$. On Boolean function algebras this change of coordinates
+identifies the diagonal indicator with the indicator of zero difference
+\cite{affine-witness-manuscript}. In the finite split Chow--Betti
+comparison, the cycle class sends each point to its characteristic
+function in degree zero and carries the marked projector to the
+corresponding coordinate projection \cite{hodge-correspondences-manuscript}.
+For the collision algebra of $L/K$, the marked projector in each such
+square comes from the same clopen diagonal. The constructions below
+identify its action in each realization.
 
 \subsection{Agreement loci}
 
@@ -424,6 +444,15 @@ The resulting algebra isomorphism $\omega_N$ gives the square
 \end{equation}
 \end{diagramreading}
 The projectors give the two summands $h(\Delta)$ and $h(Y^\circ)$ of $h(Y)$.
+When $K=\mathbb F_q$, Frobenius sends a pair of geometric sheets
+$(i,j)$ to $(Fi,Fj)$. Since $F$ is a permutation, $Fi=Fj$ exactly
+when $i=j$. Its action therefore commutes with both projectors
+in \eqref{eq:artin-square}.
+The resulting splitting factors the determinant of Frobenius on
+degree-zero étale cohomology, which is the denominator of the finite
+étale zeta function. The companion note compares this with the
+numerator for a curve and with character multiplicities for cyclotomic
+fields \cite{frobenius-zero-divisors}.
 
 Write the finite \'etale scheme as
 $Y=\coprod_{y\in |Y|}\Spec\kappa(y)$. Its coordinate ring is the finite
@@ -652,6 +681,53 @@ virtual residue families and that fiber rank classifies virtual projective
 modules. The affine clopen square identifies their projector actions. The scheme comparison uses
 the derived affine equivalence just cited. The repository's proof ledger
 records its build status.
+
+\subsection{Homological and numerical equivalence of cycles}
+\label{sec:cycle-equivalence-comparison}
+
+Fix a smooth projective variety $X$ over an algebraically closed field
+and a Weil cohomology with cycle class map $\mathrm{cl}$. Put
+$Z=Z^k(X)_{\mathbb Q}$ and let $\nu:Z\twoheadrightarrow N^k(X)_{\mathbb Q}$
+be the quotient by numerical equivalence. A cycle with zero cohomology
+class pairs to zero with every complementary algebraic cycle, by
+compatibility of the cycle class with products and the trace.
+Thus $\ker\mathrm{cl}\subseteq\ker\nu$. The induced surjection
+$\bar\nu$ and its kernel give the comparison
+\begin{diagramreading}{Passing from a rational cycle to its homological
+  class, then to its numerical class, gives the same result as taking the
+  numerical class directly.}
+\begin{equation}
+\begin{array}{ccc}
+  Z & \xrightarrow{[-]_{\mathrm{hom}}} & Z/\ker\mathrm{cl} \\
+  {\scriptstyle \mathrm{id}}\,\big\downarrow & \mspace{0mu} & \big\downarrow\,{\scriptstyle \bar\nu} \\
+  Z & \xrightarrow{\nu} & N^k(X)_{\mathbb Q}.
+\end{array}
+\label{eq:cycle-quotient-square}
+\end{equation}
+\end{diagramreading}
+The homological class of $z$ belongs to $\ker\bar\nu$ precisely when
+$\nu(z)=0$. Hence
+\[
+  \mathcal O_D^k(X):=\frac{\ker\nu}{\ker\mathrm{cl}}
+  \;\simeq\;\ker\bar\nu .
+\]
+Standard conjecture $D^k(X)$ for this
+cohomology says precisely that $\mathcal O_D^k(X)=0$. Equivalently, for
+every pair of cycles $z,w$, equality of their numerical classes is
+equivalent to equality of their cohomology classes. In the split finite
+\'etale case, pairing a zero-cycle with a single point reads its
+coefficient, so the quotient vanishes. For degree-zero correspondences
+on an $n$-fold, the relevant condition is $D^n(X\times X)$
+\cite[\S2.2]{hu-truong-dynamics}.
+
+Spectral comparison concerns another invariant. For a surjective
+endomorphism of a smooth irreducible projective variety, Xie proves
+equality of the spectral radii on $N^k(X)_{\mathbb R}$ and on geometric
+\'etale cohomology in degree $2k$, with $\ell$ invertible in the base
+field and a choice of complex embedding for the eigenvalues
+\cite[Theorem~1.2]{xie-spectrums}.
+Equality of radii alone cannot determine the kernel above or the sizes
+of Jordan blocks.
 
 \subsection{Forgetting the support of a point class}
 \label{sec:point-gysin}

@@ -1,0 +1,173 @@
+% !TeX program = lualatex
+\DocumentMetadata{lang=en-US,pdfversion=2.0,tagging=on,
+  tagging-setup={math/setup={mathml-AF,tex-AF},viewer/pane/mathml=false}}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,unicode-math,microtype,xcolor}
+\usepackage{hyperref}
+\definecolor{linkblue}{RGB}{24,66,109}
+\hypersetup{pdftitle={Frobenius and Cyclotomic Zero Divisors},
+  pdfsubject={Frobenius determinants, Dirichlet characters, and zero multiplicities},
+  pdfdisplaydoctitle=true,bookmarksopen=true,bookmarksnumbered=true,
+  colorlinks=true,linkcolor=linkblue,urlcolor=linkblue}
+\newcommand{\rhfile}[2]{\href{https://github.com/leanprover-community/riemann-hypothesis/blob/628d7ed149e6ba156da2725e296861b6990cadb7/#1}{#2}}
+\DeclareMathOperator{\ord}{ord}
+\newtheorem{proposition}{Proposition}
+\begin{document}
+\begin{center}
+  {\tagtool{paratag=Title}\LARGE Frobenius and Cyclotomic Zero Divisors\par}
+\end{center}
+
+\begin{abstract}
+Zero orders add under multiplication. On a curve over a finite field,
+this identifies each zeta zero with a Frobenius eigenvalue counted with
+algebraic multiplicity. For a cyclotomic number field, it identifies
+each zero order in the open critical strip with a sum over Dirichlet
+characters. We ask which constituents contribute to a zero and what
+forces their total contribution to vanish.
+\end{abstract}
+
+\section{Frobenius on a marked decomposition}
+Let \(V\) be a finite-dimensional vector space over a field, \(F\) an
+automorphism, and \(P\) an idempotent commuting with \(F\). Write
+\(D_V(T)=\det(1-TF\mid V)\). Both summands of \(V=PV\oplus(1-P)V\)
+are \(F\)-stable. Computing the determinant in a basis of the two
+summands gives
+\[
+  D_V(T)=D_{PV}(T)\,D_{(1-P)V}(T).
+\]
+Over an algebraic closure, an eigenvalue \(\alpha\) contributes the
+factor \(1-\alpha T\) with exponent its algebraic multiplicity. Thus
+the order at \(T=\alpha^{-1}\) is the dimension of the generalized
+\(\alpha\)-eigenspace, and is the sum of the orders in the two factors.
+This argument applies to arbitrary Jordan blocks.
+
+For a finite étale scheme \(Y/\mathbb F_q\), geometric Frobenius
+permutes the geometric points. An orbit of length \(d\) contributes
+\(1-T^d\) to the determinant on \(H^0_{\mathrm{\acute et}}
+(Y_{\overline{\mathbb F}_q},\mathbb Q_\ell)\), with \(\ell\nmid q\).
+The same orbit is a closed point of degree \(d\), whose Euler factor is
+\((1-T^d)^{-1}\). Hence \(Z(Y,T)=D_{H^0}(T)^{-1}\). For a collision
+scheme \(Y=\Delta\sqcup Y^\circ\) with both pieces clopen over
+\(\mathbb F_q\), the two projector actions factor this denominator.
+
+Let \(C/\mathbb F_q\) be a smooth projective geometrically connected
+curve. With geometric Frobenius on \(H^1=H^1_{\mathrm{\acute et}}
+(C_{\overline{\mathbb F}_q},\mathbb Q_\ell)\), the trace formula gives
+\[
+  Z(C,T)=\frac{D_{H^1}(T)}{(1-T)(1-qT)}.
+\]
+Weil's theorem gives \(\lvert\alpha\rvert=\sqrt q\) under every
+complex embedding. The numerator roots therefore avoid both denominator
+roots. Substitution of \(T=q^{-s}\) preserves their orders since its
+derivative is nonzero, and places them on \(\Re s=1/2\).
+\href{https://stacks.math.columbia.edu/tag/03W2}{The Stacks Project, Counting points} and
+\href{https://www.numdam.org/articles/10.1007/BF02684373/}{Deligne, La conjecture de Weil I, Theorem 1.6}.
+
+\newpage
+\section{The zero divisor of a cyclotomic field}
+Fix a positive integer \(Q\), put \(K_Q=\mathbb Q(\zeta_Q)\), and write
+\(\mathcal S=\{s\in\mathbb C:0<\Re s<1\}\). Each Dirichlet character
+\(\chi\) modulo \(Q\) is induced by a unique primitive character
+\(\chi^*\) of conductor \(f_\chi\mid Q\). Write \(\widetilde L(s,\chi)\)
+for \(L(s,\chi)\) when \(\chi\) is nonprincipal. For the principal
+character use \((s-1)L(s,\chi)\), continued across \(s=1\).
+
+\begin{proposition}
+For every \(s\in\mathcal S\), the coefficient of \([s]\) in the zero
+divisor of \(\zeta_{K_Q}\) is
+\[
+  n_Q(s)=\sum_{\chi\bmod Q}\ord_s\widetilde L(\,\cdot\,,\chi).
+\]
+\end{proposition}
+\begin{proof}
+Cyclotomic zeta factorization with primitive representatives gives
+\[
+   \zeta_{K_Q}(s)=\prod_{\chi\bmod Q} L(s,\chi^*).
+\]
+The Euler product for the induced character omits the factors at primes
+dividing \(Q\) but prime to \(f_\chi\). Restoring the correction gives
+\[
+  L(s,\chi)=L(s,\chi^*)\!
+     \prod_{\substack{p\mid Q\\p\nmid f_\chi}}
+          \bigl(1-\chi^*(p)p^{-s}\bigr).
+\]
+These identities extend from \(\Re s>1\) by meromorphic continuation.
+For \(\Re s>0\) every factor in the finite product is nonzero, since
+\(\lvert\chi^*(p)p^{-s}\rvert=p^{-\Re s}<1\). The additional principal
+factor \(s-1\) is also a unit on \(\mathcal S\). Taking orders yields
+the stated equality. All terms are nonnegative integers there.
+\end{proof}
+The field factorization and its Euler factors are given in
+\href{https://people.reed.edu/~jerry/361/lectures/zetacyclo.pdf}{The Cyclotomic Zeta Function, pp.~4--5}.
+
+\paragraph{Example.}
+For \(Q=4\) the two characters are the principal character and the
+primitive quadratic character \(\chi_{-4}\). Since \(K_4=\mathbb Q(i)\),
+\[
+  \prod_{\chi\bmod 4}\widetilde L(s,\chi)
+      =(s-1)(1-2^{-s})\,\zeta_{\mathbb Q(i)}(s).
+\]
+The two elementary factors display exactly why the zero divisors agree
+on \(\mathcal S\). A zero shared by the two character factors contributes
+the sum of their orders. The integer \(n_Q(s)\) records this total.
+The individual divisors also record which characters contribute.
+
+\newpage
+\section{How the analytic estimate excludes a zero}
+The preceding proposition identifies the integer detected by the
+one-sided analytic criterion in Alpöge's Dirichlet argument. Here
+\(Q\) is a positive multiple of \(18480\). For a prime
+\(d\equiv Q/2-1\pmod Q\), let \(\chi_d\) be the quadratic character
+modulo \(d\) and \(\Lambda\) the von Mangoldt function. The remainder is
+\[
+ R_{d,Q}(x)=
+ \sum_{\substack{n\le x\\n\equiv1\bmod Q}}
+   \Lambda(n)(1-\chi_d(n))\left(\frac1n-\frac1x\right)
+ -\frac{\log x}{\varphi(Q)}-c_{d,Q},
+\]
+where \(c_{d,Q}\) normalizes the remainder to tend to zero.
+The main inequality compares upper and lower bounds for the same
+index-corrected covolume. Cancellation of the common main term and
+control at a second cutoff give the following bound for each
+\(\varepsilon>0\) and all sufficiently large real \(x\).
+\[
+ R_{d,Q}(x)\le (128\varphi(Q)+32)x^{-1/2+\varepsilon}.
+\]
+The threshold may depend on \(Q,d,\varepsilon\).
+\rhfile{src/New/Reduction/MainInequality.lean}{Covolume comparison} and
+\rhfile{src/New/Reduction/OneSidedBound.lean}{one-sided bound}.
+
+Fix \(\rho\in\mathcal S\) with \(\Re\rho>1/2\) and choose
+\(1/2<\beta<\Re\rho\). The criterion selects a prime \(d\) in this
+progression for which all the relevant twisted functions are nonzero
+on \(\Re s\ge\beta,\ \lvert\Im s\rvert\le\lvert\Im\rho\rvert\).
+The estimate is available for this choice with
+\(\varepsilon=\beta-1/2\). The twisted orders drop out of the residue
+of the transform of \(R_{d,Q}\), leaving
+\[
+  r(\rho)=\frac{n_Q(\rho)}{\varphi(Q)\rho(1-\rho)}.
+\]
+The one-sided bound and the sign condition on real residues give
+\(r(\rho)=0\) by Landau's lemma. Its denominator is nonzero at \(\rho\),
+so \(n_Q(\rho)=0\). Every character order in Proposition~1 then
+vanishes. Equivalently, an off-line zero to the right would force the
+one-sided estimate to fail for some prime in the prescribed progression.
+To treat an original modulus \(m\), the source induces its
+character to \(Q=18480m\), obtains half-plane nonvanishing, and uses
+the functional equation to place the zeros in the open strip on the
+critical line.
+\rhfile{src/New/Reduction/Zeros/Criterion.lean}{Twist selection and Landau criterion},
+\rhfile{src/New/Main.lean}{reflection}, and
+\rhfile{src/Main.lean}{public Lean statements}.
+
+For a curve, the determinant identifies a zero order with the dimension
+of a generalized Frobenius eigenspace. For \(K_Q\), the character
+factorization identifies a zero order with the coefficient of an effective
+divisor, and the estimate forces that coefficient to vanish off the line.
+A cohomological interpretation of \(n_Q(\rho)\) analogous to the first
+identity would require a specified space and operator, together with a
+comparison identifying its multiplicities with those of the character
+factors. Producing that comparison for a supported diagonal class is a
+separate geometric question.
+\end{document}

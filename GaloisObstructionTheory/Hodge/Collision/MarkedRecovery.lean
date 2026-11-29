@@ -89,6 +89,45 @@ theorem finiteSeparableFieldEquivOfMarkedCollision_multiplication
     Ideal.quotientEquivAlg_mk,
     finiteSeparableMarkedDiagonalQuotientEquiv_mk]
 
+/-- Tensoring a field equivalence with itself preserves the diagonal mark. -/
+theorem tensorCongr_finiteSeparableDiagonalIdempotent (f : L ≃ₐ[K] L') :
+    Algebra.TensorProduct.congr f f (finiteSeparableDiagonalIdempotent K L) =
+      finiteSeparableDiagonalIdempotent K L' := by
+  let g := Algebra.TensorProduct.congr f f
+  have hμ : (collisionMultiplication K L').comp g.toAlgHom =
+      f.toAlgHom.comp (collisionMultiplication K L) := by
+    apply Algebra.TensorProduct.ext'
+    intro a b
+    simp [g, collisionMultiplication]
+  apply (finiteSeparableCollisionProductEquiv K L').injective
+  rw [finiteSeparableCollisionProductEquiv_diagonalIdempotent]
+  apply Prod.ext
+  · change collisionMultiplication K L' (g _) = 1
+    exact (DFunLike.congr_fun hμ _).trans
+      ((congrArg f (finiteSeparableDiagonalIdempotent_multiplication K L)).trans (map_one f))
+  · apply Ideal.Quotient.eq_zero_iff_mem.mpr
+    apply Submodule.mem_annihilator.mpr
+    intro y hy
+    obtain ⟨x, rfl⟩ := g.surjective y
+    change g (finiteSeparableDiagonalIdempotent K L) * g x = 0
+    change collisionMultiplication K L' (g x) = 0 at hy
+    have hx : collisionMultiplication K L x = 0 :=
+      f.injective (((DFunLike.congr_fun hμ x).symm.trans hy).trans (map_zero f).symm)
+    rw [← map_mul]
+    exact (congrArg g (Submodule.mem_annihilator.mp
+      (finiteSeparableDiagonalIdempotent_mem_annihilator K L) x hx)).trans (map_zero g)
+
+/-- Finite separable extensions are isomorphic over the base exactly when their
+collision algebras admit a base-algebra equivalence preserving the diagonal mark. -/
+theorem nonempty_fieldEquiv_iff_exists_markedCollisionEquiv :
+    Nonempty (L ≃ₐ[K] L') ↔ ∃ e : CollisionAlgebra K L ≃ₐ[K] CollisionAlgebra K L',
+      e (finiteSeparableDiagonalIdempotent K L) = finiteSeparableDiagonalIdempotent K L' := by
+  constructor
+  · rintro ⟨f⟩
+    exact ⟨Algebra.TensorProduct.congr f f, tensorCongr_finiteSeparableDiagonalIdempotent K L L' f⟩
+  · rintro ⟨e, he⟩
+    exact ⟨finiteSeparableFieldEquivOfMarkedCollision K L L' e he⟩
+
 end
 
 end HodgeConjecture
