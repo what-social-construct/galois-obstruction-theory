@@ -7,7 +7,7 @@
 \usepackage{hyperref}
 \definecolor{linkblue}{RGB}{24,66,109}
 \hypersetup{pdftitle={Frobenius and Cyclotomic Zero Divisors},
-  pdfsubject={Frobenius determinants, Dirichlet characters, and zero multiplicities},
+  pdfsubject={Frobenius determinants, Dedekind zeta functions, and character parity},
   pdfdisplaydoctitle=true,bookmarksopen=true,bookmarksnumbered=true,
   colorlinks=true,linkcolor=linkblue,urlcolor=linkblue}
 \newcommand{\rhfile}[2]{\href{https://github.com/leanprover-community/riemann-hypothesis/blob/628d7ed149e6ba156da2725e296861b6990cadb7/#1}{#2}}
@@ -23,8 +23,10 @@ Zero orders add under multiplication. On a curve over a finite field,
 this identifies each zeta zero with a Frobenius eigenvalue counted with
 algebraic multiplicity. For a cyclotomic number field, it identifies
 each zero order in the open critical strip with a sum over Dirichlet
-characters. We ask which constituents contribute to a zero and what
-forces their total contribution to vanish.
+characters. Complex conjugation separates the contribution of the
+maximal real subfield from that of the odd characters. We compare this
+factorization with nonvanishing results for totally real and CM fields
+and trace the estimate that excludes off-line Dirichlet zeros.
 \end{abstract}
 
 \section{Frobenius on a marked decomposition}
@@ -73,7 +75,7 @@ Fix a positive integer \(Q\), put \(K_Q=\mathbb Q(\zeta_Q)\), and write
 for \(L(s,\chi)\) when \(\chi\) is nonprincipal. For the principal
 character use \((s-1)L(s,\chi)\), continued across \(s=1\).
 
-\begin{proposition}
+\begin{proposition}\label{prop:cyclotomic-order}
 For every \(s\in\mathcal S\), the coefficient of \([s]\) in the zero
 divisor of \(\zeta_{K_Q}\) is
 \[
@@ -114,8 +116,66 @@ the sum of their orders. The integer \(n_Q(s)\) records this total.
 The individual divisors also record which characters contribute.
 
 \newpage
+\section{Complex conjugation and the maximal real subfield}
+Suppose \(Q>2\). In \(G=\operatorname{Gal}(K_Q/\mathbb Q)\), complex
+conjugation \(c\) corresponds to \(-1\bmod Q\). Its fixed field
+\(F=K_Q^{\langle c\rangle}=\mathbb Q(\zeta_Q+\zeta_Q^{-1})\) is totally
+real, and \(K_Q/F\) is a totally imaginary quadratic extension. The
+complementary idempotents \(e_\pm=(1\pm c)/2\) in \(\mathbb Q[G]\) act
+on the complex regular representation. On the line of a character
+\(\chi\), their eigenvalues are \((1\pm\chi(-1))/2\). They therefore
+select the even and odd characters, respectively.
+
+\begin{proposition}\label{prop:parity}
+Let \(A_Q^-(s)=\prod_{\chi(-1)=-1}L(s,\chi^*)\), with the product over
+odd characters modulo \(Q\). For \(\rho\) in the open critical strip,
+write \(n_Q^\pm(\rho)\) for the sum of the orders in
+Proposition~\ref{prop:cyclotomic-order} over characters of the indicated
+parity. Then
+\[
+  n_Q^+(\rho)=\ord_\rho\zeta_F,\qquad
+  n_Q^-(\rho)=\ord_\rho A_Q^-=\ord_\rho\zeta_{K_Q}-\ord_\rho\zeta_F .
+\]
+\end{proposition}
+\begin{proof}
+A character of \(G\) factors through \(\operatorname{Gal}(F/\mathbb Q)
+=G/\langle c\rangle\) precisely when it is even. Applying abelian zeta
+factorization to \(F\) and \(K_Q\) gives
+\[
+  \zeta_F(s)=\prod_{\chi(-1)=1}L(s,\chi^*),\qquad
+  \zeta_{K_Q}(s)=\zeta_F(s)\,A_Q^-(s).
+\]
+For every odd \(\chi\), its primitive representative \(\chi^*\) is
+nonprincipal. Thus \(A_Q^-\) is holomorphic even at a common zero of
+the two zeta functions.
+Taking orders and using the Euler-factor corrections from
+Proposition~\ref{prop:cyclotomic-order} proves both identities.
+\href{https://www.math.ucla.edu/~sharifi/notes/iwasawa-ch04.html}{Sharifi,
+\emph{Iwasawa Theory}, Proposition 4.1.21}.
+\end{proof}
+
+For \(Q=5\), the primitive representatives of the principal and quadratic characters give
+\(\zeta_{\mathbb Q(\sqrt5)}\). The two conjugate characters of order
+four give \(A_5^-\). Thus the difference of the two field zero orders
+counts exactly the zeros of those two quartic factors, with multiplicity.
+
+\paragraph{Dedekind nonvanishing.}
+Axiom Math's November 2026 preprint states that the pole-removed function
+\((s-1)\zeta_E(s)\), continued at \(s=1\), is nonzero on
+\(\Re s>1/2\) for every totally real or CM number field \(E\).
+Its Lean development takes the averaged Colmez formula and two
+Brumer--Stark results, away from \(2\) and at \(2\), as axioms.
+Applying its two field statements to \(F\) and \(K_Q\) gives
+\(n_Q^+(\rho)=n_Q^-(\rho)=0\) for \(1/2<\Re\rho<1\) by
+Proposition~\ref{prop:parity}. The field statements also apply outside
+the cyclotomic setting.
+\href{https://github.com/AxiomMath/erh-preprint/tree/529cccf451fbbf53b29e4b93b6ef904cb2327567}{Axiom preprint},
+\href{https://github.com/AxiomMath/erh-totally-real/blob/c578e9b1b80b7d649bde82eb8f0ff02d176ae301/main.lean\#L36-L65}{Lean theorems}
+and \href{https://github.com/AxiomMath/erh-totally-real/blob/c578e9b1b80b7d649bde82eb8f0ff02d176ae301/external.lean\#L19-L78}{external assumptions}.
+
+\newpage
 \section{How the analytic estimate excludes a zero}
-The preceding proposition identifies the integer detected by the
+Proposition~\ref{prop:cyclotomic-order} identifies the integer detected by the
 one-sided analytic criterion in Alpöge's Dirichlet argument. Here
 \(Q\) is a positive multiple of \(18480\). For a prime
 \(d\equiv Q/2-1\pmod Q\), let \(\chi_d\) be the quadratic character
@@ -150,7 +210,7 @@ of the transform of \(R_{d,Q}\), leaving
 \]
 The one-sided bound and the sign condition on real residues give
 \(r(\rho)=0\) by Landau's lemma. Its denominator is nonzero at \(\rho\),
-so \(n_Q(\rho)=0\). Every character order in Proposition~1 then
+so \(n_Q(\rho)=0\). Every character order in Proposition~\ref{prop:cyclotomic-order} then
 vanishes. Equivalently, an off-line zero to the right would force the
 one-sided estimate to fail for some prime in the prescribed progression.
 To treat an original modulus \(m\), the source induces its

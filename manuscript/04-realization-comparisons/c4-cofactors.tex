@@ -1,0 +1,44 @@
+\subsubsection{Cofactors of the four-cycle}
+\label{sec:c4-cofactors}
+
+Write $B=\{0,1\}$ and $Z=B^2$. The edge function of a four-cycle is
+true when both ends of some edge are true. Group the opposite vertices
+as $(a,b)=(x_0,x_2)$ and $(c,d)=(x_1,x_3)$. Each vertex of the first
+pair is adjacent to both of the second, so
+\[
+ F(a,b,c,d)=(a\lor b)\land(c\lor d).
+\]
+Fixing $(a,b)=z$ gives the cofactor $q(z)\colon Z\to B$ on the
+remaining inputs. Put $u(a,b)=a\lor b$, $h(c,d)=c\lor d$, and
+$j(t)(c,d)=t\land h(c,d)$. Then $q=j\circ u$. Evaluation at $(1,0)$
+recovers $t$ from $j(t)$ and gives the square
+\begin{diagramreading}{Fix the first pair to obtain a cofactor, then evaluate
+  it at one and zero. The resulting bit is the OR of the first pair.
+  The right vertical map identifies the two cofactors with their bit labels.}
+\begin{equation}
+\begin{array}{ccc}
+ Z & \xrightarrow{q} & \operatorname{im}q=\{0,h\}\\
+ {\scriptstyle u}\,\big\downarrow & & \big\downarrow\,{\scriptstyle\mathrm{ev}_{(1,0)}}\\
+ B & \xrightarrow{\mathrm{id}} & B .
+\end{array}
+\label{eq:cofactor-square}
+\end{equation}
+\end{diagramreading}
+In general, an injective $j$ preserves and reflects equality, so
+$q=j\circ u$ gives the same kernel pair for $q$ and $u$. Here $u$ is
+surjective, so $[z]\mapsto u(z)$ identifies the quotient by equality of
+cofactors with $B$. Its two classes are $\{00\}$ and $\{01,10,11\}$.
+Among the twelve ordered pairs of
+distinct inputs in $Z^2\setminus\Delta_Z$, six collide, all within the
+three-element fiber. The other six join the two different fibers.
+
+Computing $u$ and $h$ takes one OR gate each. A final AND gives $F$ in
+three gates. This is optimal for AND, OR and NOT circuits of fan-in at
+most two, counting every gate, including constants, with input wires
+free. Indeed each of the four variables can change the output when
+just one of its neighbors is true. An output computed using at most
+two gates can depend on at most three inputs. Thus a gate budget $s$
+suffices exactly when $s\ge3$. For comparison, the four edges and a
+minimum vertex cover of size two give the cover construction a budget
+of five. The girth hypothesis in the cover lower bound excludes this
+cycle \cite[\S\S1--2, 5--6]{pequalnp-edge}.

@@ -16,10 +16,34 @@ Evaluating at $(1,0)$ recovers the square. If $T$ is an isomorphism,
 its inverse satisfies the reverse square, so $T$ restricts to an
 isomorphism on each summand.
 
-The affine witness comparison sends a pair $(v,v')$ with equal disclosures
-to $(v,v'-v)$. On Boolean function algebras this change of coordinates
-identifies the diagonal indicator with the indicator of zero difference
-\cite{affine-witness-manuscript}. In the finite split Chow--Betti
+\paragraph{Fibers of a projector.}
+For a linear map $t:M\to N$, the pairs $C_t=\{(x,y)\in M^2:t(x)=t(y)\}$
+form a submodule of $M^2$. Taking the difference gives a linear isomorphism
+\begin{equation}
+ C_t\xrightarrow{\ \sim\ }M\times\ker t,\qquad
+ (x,y)\longmapsto(x,y-x).
+ \label{eq:linear-fiber-difference}
+\end{equation}
+Indeed, $t(x)=t(y)$ exactly when $t(y-x)=0$, and the inverse sends
+$(x,h)$ to $(x,x+h)$. For a projector $P$ the kernel equals $(1-P)M$.
+The identity $P(1-P)=0$ gives one inclusion, and $h=(1-P)h$ for every
+$h\in\ker P$ gives the other.
+Thus the fiber through $x$ is the affine coset $x+(1-P)M$. The zero
+difference gives the diagonal pair $(x,x)$, and each nonzero element
+of the complementary summand gives a distinct input with the same image.
+If $TP=P'T$, then $T(x+h)=T(x)+T(h)$ and $P'T(h)=T(Ph)=0$ for
+$h\in\ker P$. Thus $T$ carries the fiber through $x$ into the fiber
+through $T(x)$. Its own kernel measures which inputs $T$ identifies.
+In particular, an isomorphism preserves both summands under this
+hypothesis and distinguishes every input.
+
+The difference formula \eqref{eq:linear-fiber-difference} also holds on
+an affine space $W$ with translation module $U$. If $a$ is an affine map
+with linear part $t$, the unique $h\in U$ carrying $w$ to $w'$ satisfies
+$a(w')=a(w)+t(h)$. Thus equal-image pairs correspond to $W\times\ker t$,
+independently of any choice of origin.
+
+In the finite split Chow--Betti
 comparison, the cycle class sends each point to its characteristic
 function in degree zero and carries the marked projector to the
 corresponding coordinate projection \cite{hodge-correspondences-manuscript}.
@@ -57,6 +81,8 @@ $\operatorname{Eq}(a,b)$ over $Z$. Indeed, the first coordinate enforces
 the same input in both copies, and the second enforces equality of the
 two values. The same-tag components are copies of $Z$. The two ordered
 cross components form the residual collision scheme for $\Phi$.
+
+\input{04-realization-comparisons/affine-disclosure}
 
 \subsection{Schemes, coordinate rings, and sheets}
 
@@ -448,13 +474,48 @@ When $K=\mathbb F_q$, Frobenius sends a pair of geometric sheets
 $(i,j)$ to $(Fi,Fj)$. Since $F$ is a permutation, $Fi=Fj$ exactly
 when $i=j$. Its action therefore commutes with both projectors
 in \eqref{eq:artin-square}.
-The resulting splitting factors the determinant of Frobenius on
-degree-zero étale cohomology, which is the denominator of the finite
-étale zeta function. The companion note compares this with the
-numerator for a curve and with character multiplicities for cyclotomic
-fields \cite{frobenius-zero-divisors}.
+The determinant on degree-zero étale cohomology factors accordingly.
+Taking its reciprocal gives the zeta function of the finite étale scheme,
+\[
+  Z(Y,T)=Z(\Delta,T)\,Z(Y^\circ,T).
+\]
+For a smooth projective geometrically connected curve over $\mathbb F_q$,
+the Grothendieck trace formula expresses the zeta numerator as the
+Frobenius determinant on $H^1$. The Weil theorem gives the additional
+condition $|\alpha|=\sqrt q$ on each eigenvalue under every complex embedding
+\cites[Tag~\stackstag{03W2}]{stacks}[Thm.~1.6]{deligne-weil-i}.
 
-Write the finite \'etale scheme as
+For the cyclotomic field $E=\mathbb Q(\zeta_Q)$ with $Q>2$, the involution
+is complex conjugation $c$ on the regular representation of $\Gal(E/\mathbb Q)$.
+Its projectors $(1\pm c)/2$ select the even and odd Dirichlet characters.
+The even primitive factors multiply to $\zeta_{E^+}$ for $E^+=E^{\langle c\rangle}$.
+Write $A^-$ for the product of the odd primitive factors, so
+$\zeta_E=\zeta_{E^+}A^-$. At any $\rho$ in the open critical strip,
+let $\mathcal M_\rho^\times$ denote the nonzero meromorphic germs at $\rho$.
+Taking orders gives the square
+\begin{diagramreading}{Multiply the even and odd products of character factors and then take the
+  order at a point. The result equals the sum of their individual orders, including at a shared zero.}
+\begin{equation}
+\begin{array}{ccc}
+ \mathcal M_\rho^\times\times\mathcal M_\rho^\times & \xrightarrow{(u,v)\mapsto uv} & \mathcal M_\rho^\times\\
+ {\scriptstyle(\operatorname{ord}_\rho,\operatorname{ord}_\rho)}\,\big\downarrow & \mspace{0mu} &
+      \big\downarrow\,{\scriptstyle\operatorname{ord}_\rho}\\
+ \mathbb Z^2 & \xrightarrow{(a,b)\mapsto a+b} & \mathbb Z .
+\end{array}
+\label{eq:cyclotomic-order-square}
+\end{equation}
+\end{diagramreading}
+For the pair $(\zeta_{E^+},A^-)$ both orders are nonnegative.
+Knowing the field orders for $E$ and $E^+$ recovers the odd contribution
+by subtraction, even at a common zero. The arithmetic companion proves
+this parity factorization, records the hypotheses for totally real and
+CM nonvanishing, and traces the analytic estimate for Dirichlet zero
+multiplicities in the open critical strip. Identifying these orders with
+the multiplicities of a geometrically defined operator on number-field
+cohomology remains a comparison problem
+\cite[\S\S3--4]{frobenius-zero-divisors}.
+
+Returning to the collision scheme, write
 $Y=\coprod_{y\in |Y|}\Spec\kappa(y)$. Its coordinate ring is the finite
 product of the residue fields via the evaluation maps of
 \eqref{eq:residue-factor-square} \cite[Tag~\stackstag{02GL}]{stacks}.
@@ -711,12 +772,14 @@ $\nu(z)=0$. Hence
   \mathcal O_D^k(X):=\frac{\ker\nu}{\ker\mathrm{cl}}
   \;\simeq\;\ker\bar\nu .
 \]
-Standard conjecture $D^k(X)$ for this
+Grothendieck's standard conjecture $D^k(X)$ for this
 cohomology says precisely that $\mathcal O_D^k(X)=0$. Equivalently, for
 every pair of cycles $z,w$, equality of their numerical classes is
-equivalent to equality of their cohomology classes. In the split finite
-\'etale case, pairing a zero-cycle with a single point reads its
-coefficient, so the quotient vanishes. For degree-zero correspondences
+equivalent to equality of their cohomology classes. For finite \'etale
+correspondences, Theorem~\ref{thm:finite-etale-correspondence-detection}
+computes the pairing over the original field. In general, proving vanishing
+requires a geometric argument for the chosen variety and codimension.
+For degree-zero correspondences
 on an $n$-fold, the relevant condition is $D^n(X\times X)$
 \cite[\S2.2]{hu-truong-dynamics}.
 
@@ -779,6 +842,8 @@ support, take the two finite points $0$ and $1$. They satisfy
 Thus there is no function $D:H^2(X;\mathbb Q)\to\mathcal P(X)$ with
 $D(\mathrm{forget}_a(\tau_a))=\{a\}$ for every finite $a$. On the common
 class of $0$ and $1$, such a function would have to return both singletons.
+
+\input{04-realization-comparisons/square-fiber-rigidity}
 
 \subsection{The supported Hodge diagonal in degree zero}
 \label{sec:supported-hodge-diagonal}
@@ -876,7 +941,8 @@ coboundary cosets.
 
 There is also a comparison between two finite real cellular presentations
 $F$ and $G$. Write $Q_F$ and $Q_G$ for orthogonal projection onto their
-degree-one harmonic spaces. A degreewise cochain isometry $U$ intertwines
+degree-one harmonic spaces. A cochain isomorphism $U$ that is an isometry
+in every degree intertwines
 the Laplacians and maps the first harmonic space onto the second.
 The projection identity of Paper 1 \cite{homotopical-paper-one} and
 its complement give
@@ -950,3 +1016,10 @@ The same square holds for the associated split finite \'etale schemes.
 The two constituent sizes are independent of $x$. Keeping the inclusion
 $H_x\subseteq\Gamma$ in the marked coordinates recovers $x$ from the
 unique element of $H_x$ with second coordinate $1$.
+
+\subsection{Three comparison calculations}
+\label{sec:comparison-calculations}
+
+\input{04-realization-comparisons/c4-cofactors}
+\input{04-realization-comparisons/abundance-reconstruction}
+\input{04-realization-comparisons/cubic-trace}

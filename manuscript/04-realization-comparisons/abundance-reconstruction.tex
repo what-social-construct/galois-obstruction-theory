@@ -1,0 +1,70 @@
+\subsubsection{Recovering integer coefficients from separated modes}
+\label{sec:abundance-reconstruction}
+
+Suppose $N=pq$ is a product of distinct primes and the observation
+$\sigma(N)$ is supplied, where $\sigma$ sums the positive divisors.
+Then $p+q=\sigma(N)-N-1$. For $N=35$ and $\sigma(N)=48$, this gives
+$t^2-12t+35=(t-5)(t-7)$.
+
+For $N\geq2$, Shunia constructs an integer $z$ from each threshold
+test $\sigma(x)\geq h$ so that the test succeeds exactly when
+$\sigma(z)>2z$. This takes at most one abundance query.
+Binary search recovers $\sigma(N^{J+s})$ for $0\leq s<2M$, with
+$M=\lceil\log_2N\rceil$ and $J=48(1+M)^2$.
+Each $x=N^{J+s}$ has $O(M^3)$ bits. Since $\sigma(x)\leq x^2$,
+binary search takes $O(M^3)$ comparisons per power. Shunia's
+comparison construction uses an oracle input of $O((\log x)^2)$ bits.
+A gap between unitary divisors lets the algorithm retain a set of
+reciprocal prime-power modes in the normalized observations. A
+Vandermonde factorization of the retained Hankel matrix bounds the effect
+of the omitted modes on a linear recurrence. At the order selected by
+this gap, rounding recovers the
+integer coefficients and reversing the recurrence polynomial gives
+the retained prime powers as roots. Their contributions can be removed
+from the stored divisor sums before repeating the calculation.
+The complete reduction uses $O(M^4)$ adaptive abundance queries on
+integers of $O(M^6)$ bits and polynomial bit time outside the oracle
+\cite[Theorems~1.1--1.2, Lemmas~3.2--3.4 and Algorithms~1--3]{shunia-abundance}.
+
+For a calculation with known modes, let $v_i(j)=\lambda_i^j$ for $j\geq0$
+and finitely many distinct rational $\lambda_i$. On their rational
+span the shift $(Sm)(j)=m(j+1)$ has complementary projectors
+$P_i=\prod_{k\ne i}(S-\lambda_k I)/(\lambda_i-\lambda_k)$.
+Evaluating on $v_k$ gives $P_i v_k=\delta_{ik}v_k$.
+If two modes coincide, every sample sees only the sum of their
+amplitudes, and the corresponding interpolation denominator vanishes.
+For $(\lambda_1,\lambda_2)=(1/2,1/3)$ the samples at $j=0,1$ of
+$a_1v_1+a_2v_2$ form $Va$, where
+\[
+ V=\begin{pmatrix}1&1\\1/2&1/3\end{pmatrix},
+ \qquad V^{-1}=\begin{pmatrix}-2&6\\3&-6\end{pmatrix}.
+\]
+Indeed $P_1=6S-2I$ and $P_2=3I-6S$. Evaluating each projected sequence
+at $j=0$ gives the corresponding row of $V^{-1}$ applied to the samples.
+Fix an integer height bound $H\geq1$ and let $A_H=[-H,H]^2\cap\mathbb Z^2$.
+Let $B_\epsilon=\{\eta\in\mathbb Q^2:\|\eta\|_\infty\leq\epsilon\}$
+with $0\leq\epsilon<1/18$. The decoded quantities here are the two
+integer amplitudes. Since $\|V^{-1}\|_\infty=9$, each coordinate of
+$V^{-1}(Va+\eta)$ is within $9\epsilon<1/2$ of its integer value.
+Thus the following square commutes.
+\begin{diagramreading}{Sampling a pair of integer amplitudes with bounded
+error and decoding the samples recovers the original pair.}
+\begin{equation}
+ \begin{array}{ccc}
+ A_H\times B_\epsilon & \xrightarrow{\ (a,\eta)\mapsto Va+\eta\ } &
+ VA_H+B_\epsilon \\
+ \big\downarrow{\scriptstyle\mathrm{pr}_1} & &
+ \big\downarrow{\scriptstyle y\mapsto\mathrm{round}(V^{-1}y)} \\
+ A_H & \xrightarrow{\ \mathrm{id}\ } & A_H .
+ \end{array}
+ \label{eq:mode-recovery}
+\end{equation}
+\end{diagramreading}
+Taking $H=2$ and $a=(2,-1)$ gives exact samples $(1,2/3)$. Observing
+$(1,17/24)$ introduces error $1/24$ and gives $(9/4,-5/4)$ before
+rounding. In general the same calculation recovers any integer
+amplitudes when the inverse sampling matrix has norm $K$ and
+$K\epsilon<1/2$. For the two fixed modes above, if the amplitudes and
+the numerators and denominators of the errors have at most $b$ bits,
+sampling and decoding each take $O(b^2)$ bit operations by schoolbook
+arithmetic.

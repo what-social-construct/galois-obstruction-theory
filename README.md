@@ -4,6 +4,8 @@
 
 [Frobenius and Cyclotomic Zero Divisors (companion PDF)](frobenius-and-cyclotomic-zero-divisors.pdf) · [LaTeX source](research/frobenius-and-cyclotomic-zero-divisors.tex)
 
+The arithmetic companion compares Frobenius determinants and cyclotomic zero orders. Its written parity comparison and the Lean results available in the arithmetic fork are listed in the [source ledger](SOURCE-LEDGER.md#related-perspective).
+
 A research program in the geometry, decomposition, and rigidity of finite separable field extensions. A map $F:X\to Y$ has collision scheme $X\times_Y X$, whose pairs have equal images. For a finite separable $L/K$, the collision algebra $L\otimes_K L$ splits canonically as $L\times R^\circ$ through the multiplication map. The residual factor $R^\circ$ is the geometric complement of the diagonal. Obstructions arise when a specified decomposition, extension, or descent fails in a chosen setting.
 
 [Research program](RESEARCH-PROGRAM.md) · [Proof spine](PROOF-SPINE.md) · [Source ledger](SOURCE-LEDGER.md) · [Semantic parity](SEMANTIC-PARITY.md) · [Contributing](CONTRIBUTING.md)
@@ -13,6 +15,12 @@ The logic sequel uses the collision pullback to test descent through quotients a
 ## Foundational manuscript
 
 The [LaTeX draft](manuscript/main.tex) compiles §§1–5, including Table 1, the projector-extension theorem, the height-one inertia comparison, the realization squares, and the diagonal rigidity criterion.
+
+The foundation proves the decomposition, its model-level extension and rigidity criteria, and comparisons constructed for its two clopen components. Table 1 distinguishes canonical descriptions, realizations of this same marked object, and examples with their own originating maps. The affine fiber formula for a linear observation belongs to the general theory.
+
+The major applications have their own papers. Here each cited result is stated with the hypotheses and map that connect it to the foundation. Hodge supplies the supported square-fiber theorem, P-VS-NP the witness disclosure theorem, and homotopical encrypt the cellular harmonic comparison. For Keller maps, Jacobian supplies the birational input and Galois proves the deduction from collision vanishing. The arithmetic companion treats the finite-field and cyclotomic comparisons and identifies the external analytic inputs. [Companion manuscripts and proof ownership](SOURCE-LEDGER.md#companion-manuscripts-and-proof-ownership)
+
+The three worked comparisons in §4.10 cover a four-cycle cofactor quotient, recovery of integer amplitudes from two noisy samples, and the trace projector of a cubic cover. The [source ledger](SOURCE-LEDGER.md#three-comparison-calculations) and [proof status table](SEMANTIC-PARITY.md#comparison-cases-in-table-1) link each calculation to its sources and Lean declarations.
 
 | Manuscript section | Lean sources | Research milestones |
 | --- | --- | --- |
@@ -56,7 +64,7 @@ The Jacobian construction supplies the first implementation examples. The image-
 
 In the Hodge finite split example the marked residual ideal has explicit Chow and Betti realizations, and the cycle map compares them. [Finite split comparison](GaloisObstructionTheory/Hodge/Realization/Betti/Examples/SplitGaloisMarkedComparison.lean).
 
-The main library also computes both Artin projectors in ordinary split Chow coordinates and the diagonal contact of the quadratic cover. The companion package checks the Hodge library’s structurally graded Chow maps and the supported Gysin calculation on the complex projective line. Run `lake -d research/HodgeComparison build` from the repository root to build that comparison. [Artin projectors](GaloisObstructionTheory/Hodge/Realization/Chow/ArtinOrdinaryChow.lean), [Hodge comparison package](research/HodgeComparison/lakefile.toml).
+For a finite separable extension, the [Artin comparison](GaloisObstructionTheory/Hodge/Realization/Chow/CollisionArtinComparison.lean) computes composition and both projector matrices on geometric sheets. The [closed-point test](GaloisObstructionTheory/Hodge/Realization/Chow/CollisionCorrespondenceDetection.lean) detects equality by intersection degrees over the original field. The library also computes the diagonal contact of the quadratic cover. The companion package checks the Hodge library’s structurally graded Chow maps and the supported Gysin calculation on the complex projective line. Run `lake -d research/HodgeComparison build` from the repository root to build that comparison. [Ordinary split Chow classes](GaloisObstructionTheory/Hodge/Realization/Chow/ArtinOrdinaryChow.lean), [Hodge comparison package](research/HodgeComparison/lakefile.toml).
 
 The projector-extension theorem identifies the splitting obstruction with diagonal contact, both on the model and after localization at a diagonal prime. For a finite flat Galois prime tower, the relative inertia index includes the inseparable residue degree and detects the local obstruction. The double-coset product identifies the generic factors as fixed fields and the identity coordinate as multiplication through the marked embedding. [Projector extension](GaloisObstructionTheory/Hodge/Boundary/ProjectorExtension.lean), [localization](GaloisObstructionTheory/Hodge/Boundary/ProjectorExtensionLocalization.lean), [relative inertia](GaloisObstructionTheory/Hodge/Boundary/RelativeInertiaResidueDegree.lean), [double-coset product](GaloisObstructionTheory/Jacobian/General/Galois/CollisionDoubleCosetProduct.lean).
 

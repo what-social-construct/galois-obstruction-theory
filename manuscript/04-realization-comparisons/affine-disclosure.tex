@@ -1,0 +1,46 @@
+\subsubsection{Affine witness collisions}
+\label{sec:affine-disclosure}
+
+Let \(Q\colon M\to N\) and \(D\colon M\to Z\) be linear maps of
+modules over a ring. Fix \(c\in N\), write \(W=Q^{-1}(c)\), and put
+\(H=\ker Q\cap\ker D\). When nonempty, \(W\) has translation module
+\(\ker Q\), and the linear part of \(D|_W\) is \(D|_{\ker Q}\).
+Two witnesses \(v,w\in W\) have the same
+disclosure precisely when \(w-v\in H\). This gives a square of sets
+\begin{diagramreading}{Taking the difference of two witnesses identifies
+  equal disclosures with directions in both kernels. Forgetting equality
+  of disclosures includes those directions in the kernel of Q.}
+\begin{equation}
+  \begin{array}{ccc}
+    W\times_Z W & \xrightarrow{\ \sim\ } & W\times H\\
+    \big\downarrow & \mspace{0mu} & \big\downarrow\\
+    W\times W & \xrightarrow{\ \sim\ } & W\times\ker Q .
+  \end{array}
+  \label{eq:affine-disclosure-square}
+\end{equation}
+\end{diagramreading}
+Both horizontal maps send \((v,w)\) to \((v,w-v)\), with inverse
+\((v,h)\mapsto(v,v+h)\). The vertical maps are inclusions. The
+diagonal corresponds to \(W\times\{0\}\) and its set-theoretic
+complement to \(W\times(H\setminus\{0\})\). Thus pullback of functions
+carries the zero-direction indicator to the diagonal indicator.
+The equivalences also hold when \(W\) is empty. Selecting a witness with
+a prescribed cost bound requires the encoding and computational model
+studied in the affine witness paper \cite{affine-witness-manuscript}.
+
+A readout equation from the same companion gives a ring example in
+which two restrictions must agree on an intersection. Let \(R\) be a
+commutative ring, \(d\in R\), and \(\bar R=R/(d)\). Restriction to
+\(\lambda=0\) and reduction modulo \(d\) give
+\[
+  R[\lambda]/(d\lambda)
+     \ \simeq\ R\times_{\bar R}\bar R[\lambda],
+  \qquad [f]\longmapsto(f(0),\bar f).
+\]
+The comparison takes values in the fiber product because the two
+restrictions agree in \(\bar R\) at \(\lambda=0\). The companion proves
+that every compatible pair occurs and that all pairs are compatible
+exactly when \(d\) is a unit. See its
+\href{https://github.com/what-social-construct/P-VS-NP/blob/418e4e22a5a0b1b5a7ed1d894cfd54630f662ad4/lean/PvsNP/AffineDisclosure.lean}{disclosure square}
+and the
+\href{https://github.com/what-social-construct/P-VS-NP/blob/418e4e22a5a0b1b5a7ed1d894cfd54630f662ad4/lean/PvsNP/ReadoutGluing.lean}{Lean proof of the gluing criterion}.

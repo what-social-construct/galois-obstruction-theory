@@ -15,8 +15,9 @@ $\mathcal C_F^\circ=\mathcal C_F\setminus\Delta_F$ for the open complement.
 On geometric points, $\Delta_F$ records equal inputs, $\mathcal C_F^\circ$
 records distinct inputs with equal images, and the complement of
 $\mathcal C_F$ in the ambient pair space records unequal images. For
-$X=\Spec A$ and $Y=\Spec B$, the map dual to $\delta_F$ is multiplication
-$A\otimes_B A\to A$ \cite[Tag~\stackstag{01KI}]{stacks}.
+$X=\Spec A$ and $Y=\Spec B$, the collision scheme is
+$\Spec(A\otimes_B A)$, and the map dual to $\delta_F$ is multiplication
+$A\otimes_B A\to A$ \cite[Tags~\stackstag{01JQ} and~\stackstag{01KI}]{stacks}.
 
 Let $L/K$ be a finite separable extension and write
 $f\colon X=\Spec L\to\Spec K$ for the structure map. In this case the
@@ -38,11 +39,15 @@ $e_\Delta$. This yields canonical decompositions
   \label{eq:intrinsic-decomposition}
 \end{equation}
 where $\mathcal C^\circ=\Spec R^\circ$. The two factors have complementary
-idempotents $e_\Delta$ and $1-e_\Delta$.
+idempotents $e_\Delta$ and $1-e_\Delta$. Every row marked $f$ in
+Table~\ref{tab:realizations} starts from this affine scheme with its
+distinguished diagonal. Each realization identifies the images of these
+two constituents. When a projector is defined on another object,
+identifying it with the action of $e_\Delta$ requires a comparison theorem.
 
 \begin{table}[H]
   \centering
-  \caption{Collision decompositions and their realizations}
+  \caption{The intrinsic decomposition, its realizations, and comparison examples}
   \label{tab:realizations}
   \small
   \renewcommand{\arraystretch}{1.25}
@@ -50,13 +55,15 @@ idempotents $e_\Delta$ and $1-e_\Delta$.
   \tagpdfsetup{table/header-rows={1},table/header-columns={1}}
   \begin{tabularx}{\linewidth}{@{}L{.20\linewidth}L{.065\linewidth}L{.175\linewidth}L{.205\linewidth}>{\raggedright\arraybackslash}X L{.08\linewidth}@{}}
     \toprule
-    \textbf{Realization} & \textbf{Map} & \textbf{Distinguished} & \textbf{Residual} & \textbf{Mechanism} & \textbf{Square} \\
+    \textbf{Description} & \textbf{Map} & \textbf{Distinguished} & \textbf{Complement} & \textbf{Mechanism} & \textbf{Square} \\
     \midrule
+    \multicolumn{6}{@{}l}{\itshape Canonical descriptions of the finite separable collision scheme} \\
     Scheme-theoretic & $f$ & $\Delta$ & $\mathcal C^\circ$ & Disjoint union & \eqref{eq:scheme-square} \\
     Algebraic & $f$ & $L$ & $R^\circ$ & Direct product & \eqref{eq:algebra-square} \\
     Galois-theoretic & $f$ & Diagonal orbit & Off-diagonal orbits & Orbits & \eqref{eq:sheet-square} \\
     Idempotent & $f$ & $e_\Delta$ & $1-e_\Delta$ & Projectors & \eqref{eq:idempotent-square} \\
     \midrule
+    \multicolumn{6}{@{}l}{\itshape Realizations of the same diagonal and residual, with their stated hypotheses} \\
     Sheaf-theoretic & $f$ & $\mathscr F_\Delta$ & $\mathscr F_\circ$ & Clopen restriction & \eqref{eq:sheaf-square} \\
     Representation & $f$ & $V_\Delta$ & $V_\circ$ & Invariant summands & \eqref{eq:representation-square} \\
     Cohomological & $f$ & $H^\bullet_\Delta$ & $H^\bullet_\circ$ & Graded sum & \eqref{eq:cohomology-square} \\
@@ -67,17 +74,70 @@ idempotents $e_\Delta$ and $1-e_\Delta$.
     Harmonic & $f$ & $\mathcal H_\Delta$ & $\mathcal H_\circ$ & Orthogonal split & \eqref{eq:harmonic-square} \\
     Spectral & $f$ & $P_\Delta$ & $1-P_\Delta$ & Spectral projection & \eqref{eq:spectral-square} \\
     \midrule
+    \multicolumn{6}{@{}l}{\itshape Applications and comparisons with their own originating maps} \\
+    Witness disclosure & $D|_W$ & $W\times\{0\}$ & $W\times(H\setminus\{0\})$ & Witness difference & \eqref{eq:affine-disclosure-square} \\
+    Square fiber & $d^*$ & $\mathbb Q(1,1)$ & $\mathbb Q(1,-1)$ & Deck action & \eqref{eq:square-fiber-deck} \\
+    Cyclotomic field & $c$ & Even characters & Odd characters & Zeta factorization & \eqref{eq:cyclotomic-order-square} \\
     Discrete logarithm & $\phi_x$ & $\Gamma\times\{0\}$ & $\Gamma\times(H_x\setminus\{0\})$ & Difference map & \eqref{eq:dlp-square} \\
+    Four-cycle cofactor & $q$ & $\Delta_Z$ & Six off-diagonal pairs & Cofactor evaluation & \eqref{eq:cofactor-square} \\
+    Two-mode sampling & $V$ & First mode & Second mode & Inversion and rounding & \eqref{eq:mode-recovery} \\
+    Cubic trace & $e$ & $R\cdot 1$ & $\ker\operatorname{Tr}$ & Normalized trace & \eqref{eq:cubic-trace-square} \\
     \bottomrule
   \end{tabularx}
   \par\smallskip
-  \raggedright The first four rows are canonical descriptions of the generic
-  decomposition. The other rows for $f$ use specified coefficients or
-  constructions. The characteristic-class row uses $Y=\mathcal C_{L/K}$
-  and $c_Y([E])=\ch_0(E)\cap[Y]$. The supported Hodge row uses degree zero in characteristic zero. The map $\phi_x$ is a finite-set example of the same
-  collision construction. Section~\ref{sec:realization-comparisons}
-  gives the comparison maps and their hypotheses.
+  \raggedright For $f$, the complement column records $\mathcal C^\circ$ or
+  its image in the realization. The characteristic class is
+  $c_Y([E])=\ch_0(E)\cap[Y]$ on $Y=\mathcal C_{L/K}$. Supported Hodge
+  uses degree zero in characteristic zero. The harmonic row assumes a realization
+  carrying $e_\Delta$ to a self-adjoint cochain projector. The spectral row also requires disjoint
+  block spectra. In the witness row $H=\ker Q\cap\ker D$. There, as for
+  $\phi_x$ and $q$, the complement consists of unequal inputs with equal
+  images. In the other examples it is the indicated complementary summand.
 \end{table}
+
+\paragraph{Extension and diagonal contact.}
+The finite \'etale splitting \eqref{eq:intrinsic-decomposition} gives a
+projector over the generic point. Where does it extend on a chosen model?
+For a torsion-free augmented model $\mathcal R\twoheadrightarrow A$ with
+kernel $J$, Theorem~\ref{thm:projector-contact-comparison} identifies the
+$\mathcal R$-module $\mathcal R[e_\Delta]/\mathcal R$ with $\mathcal R/(J+\Ann_{\mathcal R}J)$.
+The latter is the coordinate ring of the intersection of the closures
+of the generic diagonal and residual. For a flat collision model $\mathcal R=A\otimes_B A$, its
+description as $A/\mathfrak D_{A/B}$ identifies the obstruction with a
+quotient by the classical Noether different \cite[Tag~\stackstag{0BVK}]{stacks}.
+Theorem~\ref{thm:height-one-relative-inertia} detects its support by relative
+inertia at height-one points of the base in the normalization model.
+
+For $t=x^2$ the two branches $y=\pm x$ meet at $x=0$. Their contact
+ring $\mathbb C[x]/(2x)$ has length one. The fiber ring $\mathbb C[x]/(x^2)$
+has length two, giving the coefficient of the Chow and supported cohomology
+pullbacks $f^*[0]=2[0]$ and $f^*\tau_0=2\tau_0$
+(\S\ref{sec:complex-square-branch} and \S\ref{sec:point-gysin}).
+
+For a realization on modules, preservation of both summands amounts to
+$TP=P'T$. Theorem~\ref{thm:residue-family-kzero} proves this identity for
+the map from residue families to $K_0$ and the action of either clopen
+inclusion. Theorem~\ref{thm:finite-etale-correspondence-detection} gives a
+reconstruction result: the full action on sheets determines each rational
+correspondence on the collision scheme.
+
+\Needspace{6\baselineskip}
+\paragraph{Companion results.}
+The Hodge paper constructs the supported pullback for the projective-line
+square map, and the affine witness paper constructs the equal-disclosure
+relation. In \eqref{eq:square-fiber-deck} the general fiber calculation
+\eqref{eq:linear-fiber-difference} gives the weights with a fixed total,
+and deck invariance selects the geometric weights. In
+\eqref{eq:affine-disclosure-square} the difference lies in the common
+kernel of the two specified linear maps
+\cite{hodge-correspondences-manuscript,affine-witness-manuscript}.
+The polynomial case gives a different relationship. The affine-to-generic
+square \eqref{eq:affine-residual-projection} identifies the Jacobian
+first-colon quotient with the intrinsic residual after base change under
+its stated hypotheses. The arithmetic companion gives the character
+factorization used in \eqref{eq:cyclotomic-order-square}. Its even and
+odd factors come from complex conjugation on a cyclotomic field
+\cite{frobenius-zero-divisors}.
 
 \Needspace{11\baselineskip}
 \subsection{Pairs of sheets and fixed fields}

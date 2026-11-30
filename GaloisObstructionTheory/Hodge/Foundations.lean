@@ -16,6 +16,7 @@ public import GaloisObstructionTheory.Hodge.Collision.DiagonalRigidity
 public import GaloisObstructionTheory.Hodge.Collision.FiniteSeparableDecomposition
 public import GaloisObstructionTheory.Hodge.Collision.IdempotentComparison
 public import GaloisObstructionTheory.Hodge.Collision.MarkedRecovery
+public import GaloisObstructionTheory.Hodge.Collision.ProjectorReadout
 public import GaloisObstructionTheory.Hodge.Collision.ResidueComplexReassembly
 public import GaloisObstructionTheory.Hodge.Collision.ResidualPointCriterion
 public import GaloisObstructionTheory.Hodge.Correspondence.OrbitPoints
@@ -28,6 +29,7 @@ public import GaloisObstructionTheory.Hodge.Realization.Betti.RelativeCochains
 public import GaloisObstructionTheory.Hodge.Realization.Chow.ArtinChowComposition
 public import GaloisObstructionTheory.Hodge.Realization.Chow.ArtinChowDiagonal
 public import GaloisObstructionTheory.Hodge.Realization.Chow.ArtinChowProjector
+public import GaloisObstructionTheory.Hodge.Realization.Chow.CollisionCorrespondenceDetection
 public import GaloisObstructionTheory.Hodge.Realization.Chow.ArtinOrdinaryChow
 public import GaloisObstructionTheory.Hodge.Realization.Chow.BoundedModuleFibers
 public import GaloisObstructionTheory.Hodge.Realization.Chow.BoundedProjectiveReassembly

@@ -4,6 +4,8 @@ The Galois manuscript uses the supported degree-zero class of the diagonal of a 
 
 ## Proposed handoff to HodgeConjecture
 
+**Status.** The verification request has been sent to HodgeConjecture. An upstream reply with checked declarations and a revision, or the first missing lemma, is pending.
+
 For a formally unramified affine algebra $A/k$, evaluation at the universal point on the zero-tangent test identifies the additive group of degree-zero classes with $A$. For an omitted affine clopen represented by $q:A\to D$, evaluation of supported classes has image $\ker q$. On the diagonal in dimension zero the local symbol has scalar one. These statements concern the exterior-coefficient functor on square-zero tests.
 
 HodgeConjecture already identifies degree-zero affine *de Rham* cohomology with closed functions and, in the formally unramified case, with $A$. Its `map_coe` describes pullback on coordinates. In the same checkout `SingularSupports.extension_forget` treats rational Betti coefficients. [Affine de Rham declarations at 1dd1b27](https://github.com/what-social-construct/HodgeConjecture/blob/1dd1b2790bd0530d1a32cab417674dc6551fa984/HodgeConjecture/Realization/DeRham/AffineDegreeZero.lean#L88-L131), [supported Betti declaration](https://github.com/what-social-construct/HodgeConjecture/blob/1dd1b2790bd0530d1a32cab417674dc6551fa984/HodgeConjecture/Realization/Betti/SingularSupports.lean#L88-L104).

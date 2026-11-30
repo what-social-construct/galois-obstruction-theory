@@ -1,0 +1,73 @@
+\subsubsection{A marked cubic and its trace projector}
+\label{sec:cubic-trace}
+
+Over $Y=\mathbb A^3_{\mathbb C}$ with coordinates $u_1,u_2,u_3$, consider
+the binary cubic
+\[
+ p_u(\mu,\eta)=u_3\mu^3-2\mu^2\eta+u_2\mu\eta^2-2u_1\eta^3 .
+\]
+Let $\bar X\subset Y\times\mathbb P^1$ mark any root, and let
+$X\subset\bar X$ mark a simple root. For the cubic Keller map
+announced by Alpöge, the marked-root description identifies
+$\mathbb A^3$ with $X$ \cite[Prop.~4.1]{cubic-jacobian-counterexample}.
+In source coordinates $(x,y,z)$ the marked root is $(1+xy:x)$,
+and $f:X\to Y$ forgets it. With $K=\mathbb C(Y)$ and $L=\mathbb C(X)$,
+$[L:K]=3$. Over $U=Y\setminus V(\operatorname{disc}p_u)$ the cover
+is finite étale, with monodromy $S_3$. The collision space
+$X_U\times_U X_U$ has three diagonal pairs and six ordered off-diagonal
+pairs in each geometric fiber. A cubic with a double
+and a simple root has one point in $X$ above it. A triple root gives
+an empty fiber there. This drop in degree rules out finiteness of the
+étale map $f$ near the discriminant
+\cite[Theorems~7.2 and~7.5]{keller-twisted-nambu}.
+
+For any finite locally free algebra $A$ of rank three over a ring $R$
+in which $3$ is a unit, define $e(a)=\operatorname{Tr}_{A/R}(a)1/3$.
+The trace of $1$ is $3$, so $e^2=e$ and
+$A=R\cdot1\oplus\ker\operatorname{Tr}_{A/R}$ as modules. Over three
+split sheets $e$ has every matrix entry equal to $1/3$. It commutes
+with every sheet permutation. The trace-zero plane realizes the
+quotient by the constants. For example $(1,-1,0)$ lies in that plane
+over $\mathbb C$, while its square has trace $2$. Thus this summand can
+fail to be an ideal even on split sheets. The idempotent lives in
+$\operatorname{End}_R(A)$, whereas the collision diagonal idempotent
+of the cover lives in $A\otimes_R A$ on the finite étale open.
+
+Take $A$ to be the algebra of $\bar X$ over an affine open $\Spec R$
+of $Y$. It is locally free of rank three even on the discriminant.
+Indeed, choose a point of $\mathbb P^1(\mathbb C)$ outside the roots
+of a given fiber and take it as infinity. Nearby the leading
+coefficient is a unit, so the equation becomes a monic cubic on the
+affine chart.
+
+\Needspace{7\baselineskip}
+For any $R$-algebra $R'$, let $A'$ be the algebra of the pulled-back
+cover and $e'$ its trace projector. The square commutes because
+extension of scalars preserves the trace of each multiplication matrix
+\cite[Tag~\stackstag{0BVH}]{stacks}.
+\begin{diagramreading}{The canonical identification of the base-changed cubic
+algebra with the algebra of the pulled-back cover intertwines their normalized
+trace projectors, including on a discriminant fiber.}
+\begin{equation}
+ \begin{array}{ccc}
+ A\otimes_R R' & \xrightarrow{\ \sim\ } & A'\\
+ \big\downarrow{\scriptstyle e\otimes 1} & & \big\downarrow{\scriptstyle e'}\\
+ A\otimes_R R' & \xrightarrow{\ \sim\ } & A' .
+ \end{array}
+ \label{eq:cubic-trace-square}
+\end{equation}
+\end{diagramreading}
+Restriction to $U$ recovers the projector on $(f_*\mathcal O_X)|_U$.
+
+The choice of boundary model changes the extension problem. Along
+$u=(s,0,0)$ the cubic is $-2\eta(\mu^2+s\eta^2)$. Its simple root
+at infinity gives a section with $x=0$ for all $s$. For $s\ne0$ the
+other two roots have affine coordinates $m^2=-s$, with
+$x=2/\partial_m p_u(m,1)=-1/(2m)$
+\cite[Lemma~7.3, Eq.~(6)]{keller-twisted-nambu}. Their two values of $x^2$
+both equal $-1/(4s)$, so the average of $x^2$ on the three sheets is
+$-1/(6s)$. If $e$ extended on $f_*\mathcal O_X$ near $u=0$,
+its value on the regular function $x^2$ would restrict to a regular
+function on the section at infinity. The pole at $s=0$ excludes such an
+extension. The algebra of $\bar X$ retains the double root in that
+fiber and carries the projector of \eqref{eq:cubic-trace-square}.

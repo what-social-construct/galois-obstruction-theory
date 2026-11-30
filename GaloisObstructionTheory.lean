@@ -4,3 +4,6 @@ public import GaloisObstructionTheory.Jacobian.Foundations
 public import GaloisObstructionTheory.Jacobian.Boundary
 public import GaloisObstructionTheory.Hodge.Foundations
 public import GaloisObstructionTheory.Homotopical.Core
+public import GaloisObstructionTheory.CaseStudies.Cofactor
+public import GaloisObstructionTheory.CaseStudies.ModeRecovery
+public import GaloisObstructionTheory.CaseStudies.CubicTrace

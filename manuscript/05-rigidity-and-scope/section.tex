@@ -105,6 +105,12 @@ algebra $B\subseteq A$. In the polynomial pair ring let $I_R$ and
 $I_\Delta$ be the collision and diagonal ideals. Put
 $\operatorname{Obs}(F)=I_\Delta/I_R$.
 
+The Jacobian collision development proves the birational Keller implication
+using the source-intersection identity $A\cap\operatorname{Frac}(B)=B$
+\cite{jacobian-collision-geometry}. The implication supplied here takes
+vanishing of the affine collision kernel to birationality through the
+generic diagonal.
+
 \begin{theorem}[Polynomial automorphism criterion]
 \label{thm:affine-automorphism-criterion}
 A polynomial left inverse implies $I_R=I_\Delta$. If $F$ is Keller, it
@@ -217,3 +223,39 @@ them, $L\otimes_{\mathbb Q} L\simeq L\times L$, so both give
 $\mathbb Z^2$ with the same two coordinate projections. With the
 multiplication on the collision algebra and its marked idempotent
 $e_\Delta$, one recovers $L$ as the factor $e_\Delta C$.
+
+\paragraph{Algebraic correspondences and their realizations.}
+The sheet action and the intersection pairing each recover the partial
+diagonal $p_\Delta$. The assertion holds for every rational correspondence.
+
+\begin{theorem}[Detection of finite \'etale correspondences]
+\label{thm:finite-etale-correspondence-detection}
+Put $W=Y\times_KY$. For $a,b\in\CH_0(W)_{\mathbb Q}$, the following
+are equivalent: $a=b$, their actions on $\mathbb Q[\Sigma^2]$ agree, and
+$\deg_K((a-b)\cdot[w])=0$ for every closed point $w$ of $W$.
+\end{theorem}
+\begin{proof}
+The sheet action is faithful by \eqref{eq:artin-square}. Write
+$a-b=\sum_w c_w[w]$ in the closed-point basis. Each $w$ is a clopen
+component, so $[w]^2=[w]$ and distinct components have product zero.
+Pushing forward to $\Spec K$ gives
+\[
+  \deg_K((a-b)\cdot[w])=[\kappa(w):K]\,c_w .
+\]
+Each residue degree is a positive integer, so these tests recover all
+coefficients over $\mathbb Q$.
+\end{proof}
+
+For a smooth projective $n$-fold $X$ over an algebraically closed field,
+fix a Weil cohomology $H$. Let $a,b$ be rational algebraic correspondences
+of degree zero on $X$. Which intersection numbers determine whether
+$a$ and $b$ act identically on $H^\bullet(X)$? By the K\"unneth formula
+and Poincar\'e duality, equality of their actions in every degree is
+equivalent to $\mathrm{cl}(a-b)=0$ on $X\times X$. Grothendieck's
+standard conjecture $D^n(X\times X)$ says that this equality can be
+tested by the vanishing of $\deg((a-b)\cdot z)$ for every
+$z\in\CH^n(X\times X)_{\mathbb Q}$, as in \eqref{eq:cycle-quotient-square}.
+Constructing an algebraic correspondence that realizes a prescribed
+projector is a further question. Grothendieck posed it for the
+projections onto cohomological degrees in his approach to the Weil
+conjectures \cite[\S2 and Conclusions]{grothendieck-standard}.

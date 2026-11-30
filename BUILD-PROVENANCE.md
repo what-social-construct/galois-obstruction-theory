@@ -104,7 +104,7 @@ The pinned MIT notice is identical to the notice linked below.
 
 ### P-vs-NP source exports
 
-The Galois repository owns [orbit matrices](GaloisObstructionTheory/Hodge/LinearAlgebra/OrbitMatrices.lean), the shared [permutation commutant criterion](GaloisObstructionTheory/Hodge/LinearAlgebra/InvariantMatrixAlgebra.lean) and the [quotient-annihilator/colon identity](GaloisObstructionTheory/Hodge/Collision/OffDiagonal.lean). Both checkouts use Lean 4.35.0 and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. Galois is private. The public P-vs-NP application can build from its pinned source exports.
+The Galois repository owns [orbit matrices](GaloisObstructionTheory/Hodge/LinearAlgebra/OrbitMatrices.lean), the shared [permutation commutant criterion](GaloisObstructionTheory/Hodge/LinearAlgebra/InvariantMatrixAlgebra.lean) and the [quotient-annihilator/colon identity](GaloisObstructionTheory/Hodge/Collision/OffDiagonal.lean). Both checkouts use Lean 4.35.0 and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. P-VS-NP builds from the three pinned source exports listed in its [reviewed manifest](https://github.com/what-social-construct/P-VS-NP/blob/418e4e22a5a0b1b5a7ed1d894cfd54630f662ad4/lean/galois-exports.json).
 
 Downstream commit `d50c187959117f342fdfb0ccdeffb716a526cc49` introduced the forwarding `PvsNP.GaloisOrbitMatrices` import and the export manifest at Galois revision `4f8a63cd946ab4a99d4fffe2bd42c1043f5c7d4a`. Its verifier matched all three exports to Git objects at that revision. The orbit module is a whole-file export with SHA-256 `07349c8b74bdba9a3d305561e79d79719c5aaa1a8fa959bba096a6a0d1347619`. The other entries select the commutant and quotient-annihilator proofs. An isolated build elaborated all three exported modules, the three downstream modules `PvsNP.GaloisOrbitMatrices`, `PvsNP.FiniteSymmetry` and `PvsNP.ReadoutResidual`, and the direct consumer `PvsNP.OrientationContact`. [Pinned downstream manifest](https://github.com/what-social-construct/P-VS-NP/blob/d50c187959117f342fdfb0ccdeffb716a526cc49/lean/galois-exports.json), [export verifier](https://github.com/what-social-construct/P-VS-NP/blob/d50c187959117f342fdfb0ccdeffb716a526cc49/python/galois_exports.py).
 
@@ -167,6 +167,35 @@ The main release build completed 4,461 Lake jobs with all 352 project modules re
 Galois owns the module `GaloisObstructionTheory.Hodge.LinearAlgebra.PolarizedDegreeComparison`. Its sole import is `Mathlib.LinearAlgebra.QuadraticForm.Basic`. The complete Lean source has SHA-256 `1f3e47c52d53a4b02fca819996b14a39dfe03e6fd1d7461ff53bba0383ef331b`. Downstream checks applied all three declarations with $c=2g$ and $g>0$ over both $\mathbb Q$ and $\mathbb R$. Each declaration depends only on `propext`, `Classical.choice`, and `Quot.sound`. [Lean source](GaloisObstructionTheory/Hodge/LinearAlgebra/PolarizedDegreeComparison.lean), [geometric hypotheses and proof status](RESEARCH-PROGRAM.md#polarized-abelian-varieties), [downstream handoff](https://github.com/what-social-construct/P-VS-NP/blob/05571eb96020927455f3eb3641d27e572a1e132c/SOURCE-LEDGER.md#handoff-to-galois-collision).
 
 ## Standalone verification
+
+The 2026-11-30 review build includes the three scalar-extension projection
+squares, the Artin comparison for the collision scheme, and the closed-point
+intersection test of Theorem 5.3. To check those statements at the pinned
+revision, run
+
+```sh
+lake build GaloisObstructionTheory.Hodge.Realization.Chow.CollisionCorrespondenceDetection
+```
+
+The target checks that geometric convolution, the diagonal unit, both clopen
+projector formulas, and the intersection criterion have no dependency on
+`sorryAx`. The [semantic parity table](SEMANTIC-PARITY.md#comparison-of-cycle-equivalence-relations)
+records their hypotheses and declaration names. The affine scheme
+$K_0$ companion has its own [verification record](#affine-scheme-grothendieck-group-verification).
+
+The full incremental `lake build` completed 4,472 jobs. An audit through
+the public import `GaloisObstructionTheory` checked 16
+declarations, from the two tensor-product evaluations and the three projection
+squares through the correspondence equivalences and the closed-point tests.
+Every reported axiom was one of `propext`, `Classical.choice`, or `Quot.sound`.
+
+The three [§4.10 case-study modules](GaloisObstructionTheory/CaseStudies) built together, and `lake env lean GaloisObstructionTheory.lean` verified their public imports. The focused build uses the following targets.
+
+```sh
+lake build GaloisObstructionTheory.CaseStudies.Cofactor GaloisObstructionTheory.CaseStudies.ModeRecovery GaloisObstructionTheory.CaseStudies.CubicTrace
+```
+
+The axiom check on cofactor equality and both counts, bounded-error decoding and its worked example, and the cubic idempotence and complement theorems reported only `propext`, `Classical.choice`, and `Quot.sound`. The [parity table](SEMANTIC-PARITY.md#comparison-cases-in-table-1) records the external circuit and arithmetic results and the written boundary calculation.
 
 The workspace uses Lean 4.35.0 and Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. The extraction audit verified all nine package revisions in the lock file. At the cochain-comparison checkpoint the aggregate `lake build` completed 4,428 jobs with all 335 project modules reachable from `GaloisObstructionTheory`, including the root module. [Toolchain](lean-toolchain), [dependency lock](lake-manifest.json).
 

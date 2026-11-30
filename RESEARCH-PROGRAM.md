@@ -1204,7 +1204,7 @@ Develop arithmetic inertia, local–global cohomology, descent, and quantitative
 
 ## §21. Real Galois geometry — Riemann hypothesis
 
-The companion [Frobenius and Cyclotomic Zero Divisors](frobenius-and-cyclotomic-zero-divisors.pdf) proves the determinant and divisor identities used below and traces the analytic exclusion argument at its pinned source revision.
+The companion proves the determinant and divisor identities used below. In §3, complex conjugation splits the cyclotomic zero divisor into the contribution of the maximal real subfield and the contribution of the odd Dirichlet characters. This identifies the multiplicities to which Axiom Math’s totally real and CM nonvanishing theorems apply. Section 4 traces the one-sided estimate for Dirichlet characters. [Frobenius and Cyclotomic Zero Divisors](frobenius-and-cyclotomic-zero-divisors.pdf) · [Sources and proof status](SOURCE-LEDGER.md#related-perspective)
 
 Begin with the finite separable quadratic extension
 

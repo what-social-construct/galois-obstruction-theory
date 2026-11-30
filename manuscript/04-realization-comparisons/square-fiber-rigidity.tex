@@ -1,0 +1,38 @@
+\subsubsection{Recovering the two coefficients of a regular square fiber}
+\label{sec:square-fiber-rigidity}
+
+Let $X=\mathbf P^1(\mathbb C)$, let $g(z)=z^2$, and fix
+$p\in\mathbb C^\times$. Choose $r$ with $r^2=p$ and order the fiber
+$S=\{r,-r\}$ accordingly. Excision identifies $H^2_S(X)$ with
+$\mathbb Q^2$ in the basis of positive point Thom classes. In the
+point-class basis of $H^2(X;\mathbb Q)$, forgetting support sums the two
+coefficients. The holomorphic deck involution $d(z)=-z$ exchanges the
+two Thom classes and acts trivially on absolute cohomology, giving the square
+\begin{diagramreading}{In the ordered regular fiber the deck involution swaps the two
+  coefficients. Forgetting support sums them, so their sum is unchanged by the swap.}
+\begin{equation}
+\begin{array}{ccc}
+ H^2_S(X)\simeq\mathbb Q^2 & \xrightarrow{\ (a,b)\mapsto a+b\ } & H^2(X;\mathbb Q)\simeq\mathbb Q\\
+ {\scriptstyle d^*}\,\big\downarrow & \mspace{0mu} & \big\downarrow\,{\scriptstyle\mathrm{id}}\\
+ H^2_S(X)\simeq\mathbb Q^2 & \xrightarrow{\ (a,b)\mapsto a+b\ } & H^2(X;\mathbb Q)\simeq\mathbb Q .
+\end{array}
+\label{eq:square-fiber-deck}
+\end{equation}
+\end{diagramreading}
+The fixed line is $\mathbb Q(1,1)$. Its complementary eigenspace
+$\mathbb Q(1,-1)$ is the kernel of the forgetful map. By
+\eqref{eq:linear-fiber-difference}, all weights with a given total
+differ by a multiple of $(1,-1)$.
+The supported pullback $g^*\tau_p$ is fixed by $d^*$ since $g\circ d=g$.
+Its coordinates therefore satisfy $a=b$. Its absolute class has
+coefficient $a+b=2$ by \eqref{eq:forget-support-square} and the degree
+of $g$. Thus $(a,b)=(1,1)$. The class $(2,0)$ has the same absolute image,
+and the deck involution sends it to $(0,2)$.
+
+These weights also occur in the flat pullback of the point cycle
+$[p]$. Each regular root has local length one. Over $0$ and $\infty$,
+the respective affine and reciprocal coordinates give a single point
+of local length two. The Hodge companion proves for every fiber that
+its local Thom coefficients equal these scheme lengths, and that
+forgetting the supported pullback gives the Betti class of the
+ordinary Chow pullback \cite{hodge-correspondences-manuscript}.
