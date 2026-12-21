@@ -1,143 +1,64 @@
 \section{The intrinsic decomposition}
 \label{sec:intrinsic-decomposition}
 
-Let $F\colon X\to Y$ be a morphism of schemes over $S_0$. The collision
-scheme $\mathcal C_F=X\times_Y X$ is the locus of pairs with equal images
-under $F$. For a test scheme $T$ over $S_0$, its $T$-points are pairs of
-maps $x_1,x_2\colon T\to X$ with $F\circ x_1=F\circ x_2$. Equivalently,
-$\mathcal C_F$ is the pullback of $\Delta_{Y/S_0}$ along
-$F\times F\colon X\times_{S_0}X\to Y\times_{S_0}Y$
-\cite[Tag~\stackstag{01KR}]{stacks}.
+Let $F\colon X\to Y$ be a morphism of schemes over $S_0$. Two
+diagonals enter the construction. Pulling back the diagonal of $Y$
+gives the collision scheme $\mathcal C_F=X\times_Y X$ of pairs with
+equal images. The diagonal of $X$ factors through it by the relative
+diagonal $\delta_F$, which selects the equal inputs. The square on the
+right is Cartesian \cite[Tag~\stackstag{01KR}]{stacks}.
+\begin{diagramreading}{The right square pulls back the diagonal of Y along F times F.
+The resulting collision scheme parametrizes pairs with equal images.
+The map from X on the left sends each input to the pair consisting
+of that input twice. This gives the diagonal of X in the product
+and the image under F in Y.}
+\begin{equation}
+\begin{array}{ccccc}
+ X & \xrightarrow{\quad\delta_F\quad} & \mathcal C_F & \xrightarrow{\quad\iota_F\quad} & X\times_{S_0}X \\
+ \mspace{0mu} & \mspace{0mu} & {\scriptstyle c_F}\,\big\downarrow
+   & \mspace{0mu} & \big\downarrow\,{\scriptstyle F\times F} \\
+ \mspace{0mu} & \mspace{0mu} & Y & \xrightarrow{\;\Delta_{Y/S_0}\;} & Y\times_{S_0}Y
+\end{array}
+\qquad
+\begin{aligned}
+ \iota_F\circ\delta_F &= \Delta_{X/S_0}, \\
+ c_F\circ\delta_F &= F.
+\end{aligned}
+\label{eq:collision-pullback}
+\end{equation}
+\end{diagramreading}
+On a test scheme $T$ over $S_0$, a collision is a pair of maps
+$x_1,x_2\colon T\to X$ with $F\circ x_1=F\circ x_2$. The map $c_F$
+records their common image, and $\delta_F$ sends $x$ to $(x,x)$.
 
-The relative diagonal $\delta_F\colon X\to\mathcal C_F$ selects the equal
-pairs. For separated $F$ its image $\Delta_F$ is closed, and we write
-$\mathcal C_F^\circ=\mathcal C_F\setminus\Delta_F$ for the open complement.
-On geometric points, $\Delta_F$ records equal inputs, $\mathcal C_F^\circ$
-records distinct inputs with equal images, and the complement of
-$\mathcal C_F$ in the ambient pair space records unequal images. For
-$X=\Spec A$ and $Y=\Spec B$, the collision scheme is
-$\Spec(A\otimes_B A)$, and the map dual to $\delta_F$ is multiplication
+For separated $F$, the image $\Delta_F$ of $\delta_F$ is closed.
+Its open complement $\mathcal C_F^\circ$ in $\mathcal C_F$ is the
+\emph{residual}. On geometric points it consists of distinct inputs
+with equal images. Pairs with different images lie outside $\mathcal C_F$.
+For $X=\Spec A$ and $Y=\Spec B$, the collision scheme is
+$\Spec(A\otimes_B A)$ and $\delta_F$ is dual to multiplication
 $A\otimes_B A\to A$ \cite[Tags~\stackstag{01JQ} and~\stackstag{01KI}]{stacks}.
 
-Let $L/K$ be a finite separable extension and write
-$f\colon X=\Spec L\to\Spec K$ for the structure map. In this case the
-collision scheme is
-\[
-  \mathcal C_{L/K}=X\times_{\Spec K}X=\Spec C,
-  \qquad C=L\otimes_K L.
-\]
-Here the diagonal is open and closed. Via the first
-tensor factor, $C$ is a finite \'etale $L$-algebra, hence a product of fields
-\cite[Tag~\stackstag{00U3}]{stacks}. Multiplication $\mu\colon C\to L$
-selects a factor isomorphic to $L$ as an $L$-algebra.
-For $J_\Delta=\ker\mu$, that factor is the ideal $\Ann_C(J_\Delta)$ with unit
-$e_\Delta$. This yields canonical decompositions
+\Needspace{10\baselineskip}
+\paragraph{The finite separable case.}
+Let $L/K$ be a finite separable extension and take
+$f\colon X=\Spec L\to\Spec K$. Now $\mathcal C_{L/K}=\Spec C$ with
+$C=L\otimes_K L$, and the diagonal is both open and closed.
+Via the first tensor factor, $C$ is a finite \'etale $L$-algebra, hence a
+product of fields \cite[Tag~\stackstag{00U3}]{stacks}. Multiplication
+$\mu\colon C\to L$ selects a factor isomorphic to $L$. If
+$J_\Delta=\ker\mu$, this factor is the ideal $\Ann_C(J_\Delta)$ with
+unit $e_\Delta$. Put $R^\circ=C/\Ann_C(J_\Delta)$ and
+$\mathcal C^\circ=\Spec R^\circ$. The same splitting then reads
 \begin{equation}
-  C\simeq L\times R^\circ,\qquad R^\circ=C/\Ann_C(J_\Delta),
-  \qquad
   \mathcal C_{L/K}=\Delta\sqcup\mathcal C^\circ,
+  \qquad C\simeq L\times R^\circ,
+  \qquad e_\Delta=(1,0),\quad 1-e_\Delta=(0,1).
   \label{eq:intrinsic-decomposition}
 \end{equation}
-where $\mathcal C^\circ=\Spec R^\circ$. The two factors have complementary
-idempotents $e_\Delta$ and $1-e_\Delta$. Every row marked $f$ in
-Table~\ref{tab:realizations} starts from this affine scheme with its
-distinguished diagonal. Each realization identifies the images of these
-two constituents. When a projector is defined on another object,
-identifying it with the action of $e_\Delta$ requires a comparison theorem.
-
-\begin{table}[H]
-  \centering
-  \caption{The intrinsic decomposition, its realizations, and comparison examples}
-  \label{tab:realizations}
-  \small
-  \renewcommand{\arraystretch}{1.25}
-  \setlength{\tabcolsep}{4pt}
-  \tagpdfsetup{table/header-rows={1},table/header-columns={1}}
-  \begin{tabularx}{\linewidth}{@{}L{.20\linewidth}L{.065\linewidth}L{.175\linewidth}L{.205\linewidth}>{\raggedright\arraybackslash}X L{.08\linewidth}@{}}
-    \toprule
-    \textbf{Description} & \textbf{Map} & \textbf{Distinguished} & \textbf{Complement} & \textbf{Mechanism} & \textbf{Square} \\
-    \midrule
-    \multicolumn{6}{@{}l}{\itshape Canonical descriptions of the finite separable collision scheme} \\
-    Scheme-theoretic & $f$ & $\Delta$ & $\mathcal C^\circ$ & Disjoint union & \eqref{eq:scheme-square} \\
-    Algebraic & $f$ & $L$ & $R^\circ$ & Direct product & \eqref{eq:algebra-square} \\
-    Galois-theoretic & $f$ & Diagonal orbit & Off-diagonal orbits & Orbits & \eqref{eq:sheet-square} \\
-    Idempotent & $f$ & $e_\Delta$ & $1-e_\Delta$ & Projectors & \eqref{eq:idempotent-square} \\
-    \midrule
-    \multicolumn{6}{@{}l}{\itshape Realizations of the same diagonal and residual, with their stated hypotheses} \\
-    Sheaf-theoretic & $f$ & $\mathscr F_\Delta$ & $\mathscr F_\circ$ & Clopen restriction & \eqref{eq:sheaf-square} \\
-    Representation & $f$ & $V_\Delta$ & $V_\circ$ & Invariant summands & \eqref{eq:representation-square} \\
-    Cohomological & $f$ & $H^\bullet_\Delta$ & $H^\bullet_\circ$ & Graded sum & \eqref{eq:cohomology-square} \\
-    Chow-theoretic & $f$ & $p_\Delta$ & $1-p_\Delta$ & Correspondences & \eqref{eq:chow-betti-square} \\
-    Artin motivic & $f$ & $h(\Delta)$ & $h(\mathcal C^\circ)$ & Direct sum & \eqref{eq:artin-square} \\
-    Characteristic class & $f$ & $c_Y([E_\Delta])$ & $c_Y([E_\circ])$ & Euler rank & \eqref{eq:characteristic-square} \\
-    Supported Hodge & $f$ & $h_\Delta$ & $1-h_\Delta$ & Forget support & \eqref{eq:supported-hodge-square} \\
-    Harmonic & $f$ & $\mathcal H_\Delta$ & $\mathcal H_\circ$ & Orthogonal split & \eqref{eq:harmonic-square} \\
-    Spectral & $f$ & $P_\Delta$ & $1-P_\Delta$ & Spectral projection & \eqref{eq:spectral-square} \\
-    \midrule
-    \multicolumn{6}{@{}l}{\itshape Applications and comparisons with their own originating maps} \\
-    Witness disclosure & $D|_W$ & $W\times\{0\}$ & $W\times(H\setminus\{0\})$ & Witness difference & \eqref{eq:affine-disclosure-square} \\
-    Square fiber & $d^*$ & $\mathbb Q(1,1)$ & $\mathbb Q(1,-1)$ & Deck action & \eqref{eq:square-fiber-deck} \\
-    Cyclotomic field & $c$ & Even characters & Odd characters & Zeta factorization & \eqref{eq:cyclotomic-order-square} \\
-    Discrete logarithm & $\phi_x$ & $\Gamma\times\{0\}$ & $\Gamma\times(H_x\setminus\{0\})$ & Difference map & \eqref{eq:dlp-square} \\
-    Four-cycle cofactor & $q$ & $\Delta_Z$ & Six off-diagonal pairs & Cofactor evaluation & \eqref{eq:cofactor-square} \\
-    Two-mode sampling & $V$ & First mode & Second mode & Inversion and rounding & \eqref{eq:mode-recovery} \\
-    Cubic trace & $e$ & $R\cdot 1$ & $\ker\operatorname{Tr}$ & Normalized trace & \eqref{eq:cubic-trace-square} \\
-    \bottomrule
-  \end{tabularx}
-  \par\smallskip
-  \raggedright For $f$, the complement column records $\mathcal C^\circ$ or
-  its image in the realization. The characteristic class is
-  $c_Y([E])=\ch_0(E)\cap[Y]$ on $Y=\mathcal C_{L/K}$. Supported Hodge
-  uses degree zero in characteristic zero. The harmonic row assumes a realization
-  carrying $e_\Delta$ to a self-adjoint cochain projector. The spectral row also requires disjoint
-  block spectra. In the witness row $H=\ker Q\cap\ker D$. There, as for
-  $\phi_x$ and $q$, the complement consists of unequal inputs with equal
-  images. In the other examples it is the indicated complementary summand.
-\end{table}
-
-\paragraph{Extension and diagonal contact.}
-The finite \'etale splitting \eqref{eq:intrinsic-decomposition} gives a
-projector over the generic point. Where does it extend on a chosen model?
-For a torsion-free augmented model $\mathcal R\twoheadrightarrow A$ with
-kernel $J$, Theorem~\ref{thm:projector-contact-comparison} identifies the
-$\mathcal R$-module $\mathcal R[e_\Delta]/\mathcal R$ with $\mathcal R/(J+\Ann_{\mathcal R}J)$.
-The latter is the coordinate ring of the intersection of the closures
-of the generic diagonal and residual. For a flat collision model $\mathcal R=A\otimes_B A$, its
-description as $A/\mathfrak D_{A/B}$ identifies the obstruction with a
-quotient by the classical Noether different \cite[Tag~\stackstag{0BVK}]{stacks}.
-Theorem~\ref{thm:height-one-relative-inertia} detects its support by relative
-inertia at height-one points of the base in the normalization model.
-
-For $t=x^2$ the two branches $y=\pm x$ meet at $x=0$. Their contact
-ring $\mathbb C[x]/(2x)$ has length one. The fiber ring $\mathbb C[x]/(x^2)$
-has length two, giving the coefficient of the Chow and supported cohomology
-pullbacks $f^*[0]=2[0]$ and $f^*\tau_0=2\tau_0$
-(\S\ref{sec:complex-square-branch} and \S\ref{sec:point-gysin}).
-
-For a realization on modules, preservation of both summands amounts to
-$TP=P'T$. Theorem~\ref{thm:residue-family-kzero} proves this identity for
-the map from residue families to $K_0$ and the action of either clopen
-inclusion. Theorem~\ref{thm:finite-etale-correspondence-detection} gives a
-reconstruction result: the full action on sheets determines each rational
-correspondence on the collision scheme.
-
-\Needspace{6\baselineskip}
-\paragraph{Companion results.}
-The Hodge paper constructs the supported pullback for the projective-line
-square map, and the affine witness paper constructs the equal-disclosure
-relation. In \eqref{eq:square-fiber-deck} the general fiber calculation
-\eqref{eq:linear-fiber-difference} gives the weights with a fixed total,
-and deck invariance selects the geometric weights. In
-\eqref{eq:affine-disclosure-square} the difference lies in the common
-kernel of the two specified linear maps
-\cite{hodge-correspondences-manuscript,affine-witness-manuscript}.
-The polynomial case gives a different relationship. The affine-to-generic
-square \eqref{eq:affine-residual-projection} identifies the Jacobian
-first-colon quotient with the intrinsic residual after base change under
-its stated hypotheses. The arithmetic companion gives the character
-factorization used in \eqref{eq:cyclotomic-order-square}. Its even and
-odd factors come from complex conjugation on a cyclotomic field
-\cite{frobenius-zero-divisors}.
+The two projections of the algebra restrict functions to the two
+clopen pieces. Equations~\eqref{eq:scheme-square} and
+\eqref{eq:algebra-square} describe base change and the diagonal quotient.
 
 \Needspace{11\baselineskip}
 \subsection{Pairs of sheets and fixed fields}
@@ -165,8 +86,10 @@ The horizontal maps are isomorphisms. Indeed, the separable splitting
 $N\otimes_K L\simeq\prod_{i\in\Sigma}N$ gives the evaluations before taking
 $G$-invariants. On $N\otimes_K C$ the invariants recover $C$, as is seen by
 writing coefficients in a $K$-basis of $C$. The square sends $e_\Delta$ to
-the characteristic function of $\Delta_\Sigma$ and gives the orbit
-description in Table~\ref{tab:realizations}.
+the characteristic function of $\Delta_\Sigma$.
+Equal pairs form a single $G$-orbit. The remaining orbits account for
+the factors of $R^\circ$. In these coordinates multiplication by
+$e_\Delta$ keeps exactly the equal pairs \eqref{eq:idempotent-square}.
 
 Each $G$-orbit of pairs has a representative $(\iota,g\iota)$, where
 $\iota\colon L\hookrightarrow N$ is the chosen inclusion. Two such representatives
@@ -222,16 +145,50 @@ the whole finite \'etale algebra. In a tower $K\subseteq L\subseteq M$, the
 pullback of $e_\Delta$ from $L$ tests equality of restrictions to $L$. The
 diagonal for $M$ tests equality of the embeddings of $M$ themselves.
 
-\subsection{The extension problem}
+\subsection{Extension, comparison, and rigidity}
+\label{sec:diagonal-questions}
 
-The generic decomposition raises a model-level question. Given a domain
-$B$ with fraction field $K$ and a torsion-free $B$-algebra $\mathcal R$ whose
-generic fiber is $C$, does $e_\Delta$ lie in $\mathcal R$? The extension
-problem concerns the class of $e_\Delta$ in the $B$-module
-$\mathcal R[e_\Delta]/\mathcal R$. A nonzero residual factor is compatible
-with extension. The subsequent sections study this quotient on augmented
-models, compare it with diagonal contact and ramification, and ask when
-local inertia detects the failure of extension.
-Section~\ref{sec:realization-comparisons} gives the comparison criterion
-for a pair of complementary projectors and identifies the maps that
-satisfy it in the linear realizations of Table~\ref{tab:realizations}.
+We use the splitting \eqref{eq:intrinsic-decomposition} to distinguish
+three questions about the marked diagonal. In each case we specify
+what must vanish.
+
+\paragraph{Extension.}
+Does $e_\Delta$ belong to a chosen torsion-free model $\mathcal R$
+of $C$? For an augmented model $\mathcal R\twoheadrightarrow A$ with
+kernel $J$, Theorem~\ref{thm:projector-contact-comparison} identifies
+the obstruction module
+\[
+  \mathcal R[e_\Delta]/\mathcal R
+    \simeq \mathcal R/(J+\Ann_{\mathcal R}J).
+\]
+The quotient on the right is the coordinate ring of the intersection
+of the closures of the diagonal and residual. For a flat collision
+model $\mathcal R=A\otimes_B A$ it is $A/\mathfrak D_{A/B}$, where
+$\mathfrak D_{A/B}$ is the Noether different
+\cite[Tag~\stackstag{0BVK}]{stacks}. Theorem~\ref{thm:height-one-relative-inertia}
+detects its support by relative inertia at height one in the normalization.
+
+For $t=x^2$ the branches $y=\pm x$ meet at $x=0$. Their contact ring
+$\mathbb C[x]/(2x)$ has length one. The fiber ring $\mathbb C[x]/(x^2)$
+has length two, giving the coefficient in $f^*[0]=2[0]$ and
+$f^*\tau_0=2\tau_0$ (\S\ref{sec:complex-square-branch}
+and \S\ref{sec:point-gysin}).
+
+\paragraph{Comparison.}
+Which maps preserve the diagonal and the residual? For a linear map
+this amounts to the vanishing of its two off-diagonal components,
+as in \eqref{eq:projector-comparison}. Table~\ref{tab:realizations}
+locates the comparison in each realization. A splitting attached to
+a different map requires its own argument before we can identify
+its projector with the action of $e_\Delta$.
+
+\paragraph{Rigidity.}
+When does the residual itself vanish? For the square cover above,
+inverting $x$ separates the branches. The projector extends there,
+but the branch $y=-x$ remains as the residual.
+For $L/K$ of degree $d$, the unequal pairs of sheets number $d(d-1)$,
+so $R^\circ=0$ exactly when $L=K$. Section~\ref{sec:rigidity-and-scope}
+proves the diagonal criterion for separated \'etale maps and asks
+which data recover the marked algebra. Theorem~\ref{thm:finite-etale-correspondence-detection}
+shows that the full action on sheets determines each rational
+correspondence on the collision scheme.

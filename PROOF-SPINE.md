@@ -61,6 +61,8 @@ For the affine square cover, write the base-changed collision algebra as $R[y]/(
 
 ## 4. Realization comparisons
 
+For idempotents $P,P'$ and a linear map $T:M\to M'$, the square $TP=P'T$ commutes exactly when $(1-P')TP=0$ and $P'T(1-P)=0$. The two equations give $TP=P'TP=P'T$. Conversely, commuting with the projectors kills both off-diagonal components by idempotence. Table 1 in [§4](manuscript/04-realization-comparisons/section.tex) links each realization to its comparison. Each proof specifies the map and the hypotheses under which it preserves the two summands.
+
 For a linear observation $t:M\to N$, the self-pullback is the module of pairs with equal output. Taking the first input and the difference identifies it with $M\times\ker t$. For a realized diagonal projector $P$, the fiber through $x$ is $x+(1-P)M$. A comparison intertwining $P$ and $P'$ carries this fiber into the corresponding fiber in the second realization. [Linear proof](GaloisObstructionTheory/Hodge/Collision/ProjectorReadout.lean) · [Projector comparison](GaloisObstructionTheory/Hodge/Realization/Chow/IdempotentRepresentation.lean)
 
 The equalizer of two maps with a common domain is the pullback of the target diagonal. The pullback of their graphs is the same equalizer. It is the ordered cross collision when the source is given two tags. This specifies the common domain and target before asking where two composites agree. [Tagged agreement](GaloisObstructionTheory/Hodge/Collision/Agreement.lean), [manuscript §4](manuscript/04-realization-comparisons/section.tex).
@@ -125,7 +127,7 @@ On the finite real cellular complex the harmonic representative of a degree-one 
 
 The finite-set DLP example applies the collision construction to its evaluation map. The marked kernel inclusion, which the comparison retains, determines the logarithm.
 
-In §4.10 evaluation at $(1,0)$ gives the cofactor map a complete bit label. For the two-mode inverse problem, the inverse sampling matrix has infinity norm nine, so coordinate errors below $1/18$ give integer recovery. For a cubic algebra, $\operatorname{Tr}(1)=3$ gives the scalar projector when $3$ is a unit. Finite local freeness supplies base change on the full cubic incidence. On the open model of simple roots, restricting the average of $x^2$ to a section yields a pole. [Maps, declarations and proof status](SEMANTIC-PARITY.md#comparison-cases-in-table-1)
+In §4.10 evaluation at $(1,0)$ gives the cofactor map a complete bit label. For the two-mode inverse problem, the inverse sampling matrix has infinity norm nine, so coordinate errors below $1/18$ give integer recovery. For a cubic algebra, $\operatorname{Tr}(1)=3$ gives the scalar projector when $3$ is a unit. Finite local freeness supplies base change on the full cubic incidence. On the open model of simple roots, restricting the average of $x^2$ to a section yields a pole. [Maps, declarations and proof status](SEMANTIC-PARITY.md#three-comparison-calculations)
 
 ### Rosati equality for polarized endomorphisms
 

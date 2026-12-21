@@ -14,13 +14,15 @@ The logic sequel uses the collision pullback to test descent through quotients a
 
 ## Foundational manuscript
 
-The [LaTeX draft](manuscript/main.tex) compiles §§1–5, including Table 1, the projector-extension theorem, the height-one inertia comparison, the realization squares, and the diagonal rigidity criterion.
+The [LaTeX draft](manuscript/main.tex) compiles §§1–5, including the general collision diagram, the projector-extension theorem, the height-one inertia comparison, the realization squares, and the diagonal rigidity criterion.
 
-The foundation proves the decomposition, its model-level extension and rigidity criteria, and comparisons constructed for its two clopen components. Table 1 distinguishes canonical descriptions, realizations of this same marked object, and examples with their own originating maps. The affine fiber formula for a linear observation belongs to the general theory.
+[Section 1](manuscript/01-intrinsic-decomposition/section.tex) starts with a pullback diagram. The target diagonal imposes equal images, and the relative diagonal marks equal inputs. For a finite separable extension these give the collision scheme and its distinguished clopen piece. The paper asks when the projector extends to a model, which comparisons preserve the splitting, and when the residual vanishes.
+
+[Section 4](manuscript/04-realization-comparisons/section.tex) gives the comparison square. Table 1 links each realization to the section and equation that identify the diagonal. Each section introduces its own summands and hypotheses. The examples develop their decompositions alongside the maps that define them.
 
 The major applications have their own papers. Here each cited result is stated with the hypotheses and map that connect it to the foundation. Hodge supplies the supported square-fiber theorem, P-VS-NP the witness disclosure theorem, and homotopical encrypt the cellular harmonic comparison. For Keller maps, Jacobian supplies the birational input and Galois proves the deduction from collision vanishing. The arithmetic companion treats the finite-field and cyclotomic comparisons and identifies the external analytic inputs. [Companion manuscripts and proof ownership](SOURCE-LEDGER.md#companion-manuscripts-and-proof-ownership)
 
-The three worked comparisons in §4.10 cover a four-cycle cofactor quotient, recovery of integer amplitudes from two noisy samples, and the trace projector of a cubic cover. The [source ledger](SOURCE-LEDGER.md#three-comparison-calculations) and [proof status table](SEMANTIC-PARITY.md#comparison-cases-in-table-1) link each calculation to its sources and Lean declarations.
+The three worked comparisons in §4.10 cover a four-cycle cofactor quotient, recovery of integer amplitudes from two noisy samples, and the trace projector of a cubic cover. The [source ledger](SOURCE-LEDGER.md#three-comparison-calculations) and [proof status table](SEMANTIC-PARITY.md#three-comparison-calculations) link each calculation to its sources and Lean declarations.
 
 | Manuscript section | Lean sources | Research milestones |
 | --- | --- | --- |
@@ -30,7 +32,7 @@ The three worked comparisons in §4.10 cover a four-cycle cofactor quotient, rec
 | [§4. Realization comparisons](manuscript/04-realization-comparisons/section.tex) | [Sheaves and stalks](GaloisObstructionTheory/Hodge/SheafCohomology), [Chow and Betti](GaloisObstructionTheory/Hodge/Realization), [cellular cochains](GaloisObstructionTheory/Homotopical/Sheaf) | 6–8 |
 | [§5. Diagonal rigidity and marked reconstruction](manuscript/05-rigidity-and-scope/section.tex) | [Diagonal rigidity](GaloisObstructionTheory/Hodge/Collision/DiagonalRigidity.lean), [marked reconstruction](GaloisObstructionTheory/Hodge/Collision/MarkedRecovery.lean), [affine automorphism criterion](GaloisObstructionTheory/Jacobian/General/Keller/BirationalAutomorphism.lean), [affine boundary](GaloisObstructionTheory/Jacobian/General/Keller/ConjugateInvariantObstruction.lean) | 9 |
 
-The PDF has section bookmarks, a tagged realization table, MathML for formulas, and English descriptions of the commutative diagrams. To rebuild it with TeX Live 2026, LuaLaTeX, and Biber, run the following commands from the repository root.
+The PDF has section bookmarks, a tagged table of realizations, MathML for formulas, and English descriptions of the commutative diagrams. To rebuild it with TeX Live 2026, LuaLaTeX, and Biber, run the following commands from the repository root.
 
 ```sh
 latexmk -cd -lualatex -halt-on-error -outdir=../.lake/manuscript manuscript/main.tex

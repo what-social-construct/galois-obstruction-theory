@@ -188,6 +188,7 @@ gives
 \]
 
 \subsection{Reconstruction and the integral decomposition}
+\label{sec:integral-reconstruction}
 
 Let $C=L\otimes_K L$ and $Y=\Spec C=\Delta\sqcup\mathcal C^\circ$ for
 a finite separable extension $L/K$. On a torsion-free augmented model,
@@ -246,6 +247,26 @@ Each residue degree is a positive integer, so these tests recover all
 coefficients over $\mathbb Q$.
 \end{proof}
 
+The geometric cohomology of $Y$ is concentrated in degree zero. The
+full diagonal $[\Delta_Y]=p_\Delta+p_\circ$ in $Y\times_K Y$ therefore
+acts as the sole nonzero cohomological degree projector. Its two
+summands project within $H^0(Y_{\bar K})$ onto the functions supported
+on the diagonal sheets and on the residual sheets, respectively.
+
+For a smooth projective variety $X$, Grothendieck's standard conjecture
+$C(X)$ asks whether each projection onto $H^i(X)$ for a fixed Weil
+cohomology is induced by an algebraic correspondence with rational
+coefficients \cite[\S2]{grothendieck-standard}. Over $\mathbb F_q$,
+let $X$ be smooth, projective and geometrically irreducible and take
+geometric $\ell$-adic cohomology with $\ell\nmid q$. Frobenius
+eigenvalues in degree $i$ have complex absolute value $q^{i/2}$.
+The characteristic polynomials in distinct degrees are thus coprime
+over $\mathbb Q$. Katz and Messing use a rational polynomial in
+Frobenius that acts as the identity in degree $i$ and as zero in every
+other degree. The corresponding linear combination of graphs of
+Frobenius iterates realizes the projector on cohomology
+\cite[Theorem~2(1)]{katz-messing}.
+
 For a smooth projective $n$-fold $X$ over an algebraically closed field,
 fix a Weil cohomology $H$. Let $a,b$ be rational algebraic correspondences
 of degree zero on $X$. Which intersection numbers determine whether
@@ -255,7 +276,6 @@ equivalent to $\mathrm{cl}(a-b)=0$ on $X\times X$. Grothendieck's
 standard conjecture $D^n(X\times X)$ says that this equality can be
 tested by the vanishing of $\deg((a-b)\cdot z)$ for every
 $z\in\CH^n(X\times X)_{\mathbb Q}$, as in \eqref{eq:cycle-quotient-square}.
-Constructing an algebraic correspondence that realizes a prescribed
-projector is a further question. Grothendieck posed it for the
-projections onto cohomological degrees in his approach to the Weil
-conjectures \cite[\S2 and Conclusions]{grothendieck-standard}.
+This criterion detects equality modulo homological equivalence. In the
+finite \'etale case the closed-point tests recover equality in the
+rational Chow group itself.

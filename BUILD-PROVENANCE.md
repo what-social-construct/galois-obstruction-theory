@@ -195,7 +195,7 @@ The three [§4.10 case-study modules](GaloisObstructionTheory/CaseStudies) built
 lake build GaloisObstructionTheory.CaseStudies.Cofactor GaloisObstructionTheory.CaseStudies.ModeRecovery GaloisObstructionTheory.CaseStudies.CubicTrace
 ```
 
-The axiom check on cofactor equality and both counts, bounded-error decoding and its worked example, and the cubic idempotence and complement theorems reported only `propext`, `Classical.choice`, and `Quot.sound`. The [parity table](SEMANTIC-PARITY.md#comparison-cases-in-table-1) records the external circuit and arithmetic results and the written boundary calculation.
+The axiom check on cofactor equality and both counts, bounded-error decoding and its worked example, and the cubic idempotence and complement theorems reported only `propext`, `Classical.choice`, and `Quot.sound`. The [parity table](SEMANTIC-PARITY.md#three-comparison-calculations) records the external circuit and arithmetic results and the written boundary calculation.
 
 The workspace uses Lean 4.35.0 and Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. The extraction audit verified all nine package revisions in the lock file. At the cochain-comparison checkpoint the aggregate `lake build` completed 4,428 jobs with all 335 project modules reachable from `GaloisObstructionTheory`, including the root module. [Toolchain](lean-toolchain), [dependency lock](lake-manifest.json).
 

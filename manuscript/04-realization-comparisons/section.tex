@@ -1,21 +1,81 @@
-\Needspace{10\baselineskip}
+\Needspace{15\baselineskip}
 \section{Realization comparisons}
 \label{sec:realization-comparisons}
 
-Write $Y=\mathcal C_{L/K}$, $Y^\circ=\mathcal C^\circ$, $S=\Sigma^2$,
-and $D=\Delta_\Sigma$. In the linear realizations of
-Table~\ref{tab:realizations}, a single square controls both constituents.
-Let $P$ and $P'$ be idempotents on modules $M$ and $M'$ over a commutative
-ring $R$. A linear map $T:M\to M'$ carries each summand of
-$M=PM\oplus(1-P)M$ into its counterpart in $M'$ if and only if
-$TP=P'T$. Indeed, the equality on $PM$ and $(1-P)M$ says precisely that
-their images lie in $P'M'$ and $(1-P')M'$, respectively. Equivalently,
-$T$ intertwines the $R\times R$ actions
-$\rho_P(a,b)=aP+b(1-P)$ and $\rho_{P'}(a,b)=aP'+b(1-P')$.
-Evaluating at $(1,0)$ recovers the square. If $T$ is an isomorphism,
-its inverse satisfies the reverse square, so $T$ restricts to an
-isomorphism on each summand.
+Fix $Y=\mathcal C_{L/K}=\Delta\sqcup Y^\circ$ and write
+$S=\Sigma^2$, $D=\Delta_\Sigma$. On sheets, the diagonal projector
+keeps the coordinates in $D$ and kills those in $S\setminus D$.
+How can we recognize this same projector after a change of realization?
 
+Let $P$ and $P'$ be idempotents on modules $M$ and $M'$ over a
+commutative ring $R$. An $R$-linear map $T\colon M\to M'$ preserves the
+splittings $M=PM\oplus(1-P)M$ and $M'=P'M'\oplus(1-P')M'$ if and only
+if the following square commutes.
+\begin{diagramreading}{The horizontal map T intertwines the two vertical projectors
+exactly when both off-diagonal components vanish. The image of each
+summand then lies in its corresponding summand.}
+\begin{equation}
+\begin{array}{ccc}
+ M & \xrightarrow{\quad T\quad} & M' \\
+ {\scriptstyle P}\,\big\downarrow & \mspace{0mu} & \big\downarrow\,{\scriptstyle P'} \\
+ M & \xrightarrow{\quad T\quad} & M'
+\end{array}
+\qquad
+ TP=P'T
+ \quad\Longleftrightarrow\quad
+ \begin{cases}
+   (1-P')TP=0,\\
+   P'T(1-P)=0.
+ \end{cases}
+\label{eq:projector-comparison}
+\end{equation}
+\end{diagramreading}
+The first equation on the right says $T(PM)\subseteq P'M'$, and the
+second says $T((1-P)M)\subseteq(1-P')M'$. Together they give
+$TP=P'TP=P'T$. Conversely, if $TP=P'T$, idempotence makes both
+off-diagonal components zero. When $T$ is invertible, its inverse
+satisfies the reverse square, so $T$ identifies the corresponding
+summands.
+
+Equivalently, $T$ intertwines the $R\times R$ actions
+$\rho_P(a,b)=aP+b(1-P)$ and $\rho_{P'}(a,b)=aP'+b(1-P')$.
+Evaluating at $(1,0)$ recovers the square.
+
+Table~\ref{tab:realizations} follows the diagonal through the
+comparisons below. The last two comparisons require extra hypotheses.
+In particular, a projector can preserve harmonic representatives
+even when eigenvalues alone cannot distinguish its two summands.
+
+\begin{table}[H]
+  \centering
+  \caption{Where the diagonal appears in each realization}
+  \label{tab:realizations}
+  \small
+  \renewcommand{\arraystretch}{1.44}
+  \setlength{\tabcolsep}{3pt}
+  \tagpdfsetup{table/header-rows={1},table/header-columns={1}}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+    \toprule
+    \textbf{Realization} & \textbf{How to recognize the diagonal} & \textbf{Section} & \textbf{Eq.} \\
+    \midrule
+    Étale sheaves & Restrict and extend by zero & \ref{sec:sheaf-comparisons} & \eqref{eq:sheaf-square} \\
+    Permutation modules & Keep equal pairs of embeddings & \ref{sec:sheaf-comparisons} & \eqref{eq:representation-square} \\
+    Étale cohomology & Pass the stalk projector to cohomology & \ref{sec:sheaf-comparisons} & \eqref{eq:cohomology-square} \\
+    \addlinespace
+    Chow correspondences & Retain the diagonal point coefficients & \ref{sec:cycle-comparisons} & \eqref{eq:chow-betti-square} \\
+    Artin motives & Compute the partial diagonal on sheets & \ref{sec:cycle-comparisons} & \eqref{eq:artin-square} \\
+    Cochain complexes & Retain the diagonal fibers in each degree & \ref{sec:cycle-comparisons} & \eqref{eq:cochain-fiber-projectors} \\
+    Characteristic classes & Read the Euler ranks at diagonal points & \ref{sec:cycle-comparisons} & \eqref{eq:characteristic-square} \\
+    Integral $K_0$ & Reassemble the retained residue fibers & \ref{sec:cycle-comparisons} & \eqref{eq:residue-family-kzero-clopen} \\
+    \addlinespace
+    Supported Hodge class & Evaluate the normalized class in degree zero & \ref{sec:supported-hodge-diagonal} & \eqref{eq:supported-hodge-square} \\
+    Harmonic spaces & Restrict a self-adjoint cochain projector & \ref{sec:harmonic-comparisons} & \eqref{eq:harmonic-square} \\
+    Spectral projectors & Select eigenspaces when spectra are disjoint & \ref{sec:harmonic-comparisons} & \eqref{eq:spectral-square} \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\Needspace{12\baselineskip}
 \paragraph{Fibers of a projector.}
 For a linear map $t:M\to N$, the pairs $C_t=\{(x,y)\in M^2:t(x)=t(y)\}$
 form a submodule of $M^2$. Taking the difference gives a linear isomorphism
@@ -43,17 +103,17 @@ with linear part $t$, the unique $h\in U$ carrying $w$ to $w'$ satisfies
 $a(w')=a(w)+t(h)$. Thus equal-image pairs correspond to $W\times\ker t$,
 independently of any choice of origin.
 
-In the finite split Chow--Betti
-comparison, the cycle class sends each point to its characteristic
-function in degree zero and carries the marked projector to the
-corresponding coordinate projection \cite{hodge-correspondences-manuscript}.
-For the collision algebra of $L/K$, the marked projector in each such
-square comes from the same clopen diagonal. The constructions below
-identify its action in each realization.
+The same formula applies to two different questions below. For a
+witness it describes the changes that preserve disclosure
+\eqref{eq:affine-disclosure-square}. For a square fiber it describes
+the changes of weights that preserve their total
+\eqref{eq:square-fiber-deck}.
 
 \subsection{Agreement loci}
 
-For two morphisms $a,b\colon Z\to W$ over $S_0$, their agreement locus
+The pullback in \eqref{eq:collision-pullback} tests agreement of
+$F\circ\operatorname{pr}_1$ and $F\circ\operatorname{pr}_2$ on $X\times_{S_0}X$.
+For any two morphisms $a,b\colon Z\to W$ over $S_0$, their agreement locus
 $\operatorname{Eq}(a,b)$ is defined by the Cartesian square
 \begin{diagramreading}{The agreement locus of two maps is the pullback of the diagonal. On this
   locus, taking their ordered pair equals repeating their common value in
@@ -120,7 +180,7 @@ intertwines the diagonal quotient and the first projection
 \end{equation}
 \end{diagramreading}
 The second projection gives the corresponding square for $q^\circ$.
-For the Galois-theoretic row, \eqref{eq:sheet-square} compares
+On sheets, \eqref{eq:sheet-square} compares
 multiplication with restriction to $D$. Its evaluation map $\varepsilon$
 sends $e_\Delta$ to $\mathbf 1_D$. It therefore intertwines the two
 multiplication projectors in the category of $K$-vector spaces
@@ -138,6 +198,7 @@ multiplication projectors in the category of $K$-vector spaces
 \end{diagramreading}
 
 \subsection{Sheaves, representations, and cohomology}
+\label{sec:sheaf-comparisons}
 
 Let $j_\Delta$ and $j_\circ$ be the two clopen inclusions into $Y$.
 For an \'etale sheaf $\mathscr F$ of modules over a commutative
@@ -168,6 +229,7 @@ the product of its sections on the two pullbacks. In this product
 $P_{\mathscr F}$ keeps the first coordinate and sends the second to zero.
 
 \Needspace{7\baselineskip}
+\paragraph{Permutation modules.}
 Let $p:Y\to\Spec K$ be the structure map and let $\bar\eta$ be the
 geometric point given by an algebraic closure $\Omega$ of $K$ containing $N$.
 Write $M_{\mathscr F}=(p_*\mathscr F)_{\bar\eta}$ and denote by
@@ -183,8 +245,14 @@ constant coefficient identification at a lift preserves its value under
 this transport. Thus the action on a coordinate function $v$ is
 $(\sigma v)(s)=v(\sigma^{-1}s)$ \cite[Tag~\stackstag{03QW}]{stacks}.
 All these embeddings factor through the normal closure, so this action
-factors through $G$. The comparison $b$ sends the basis vector at a
-sheet to its characteristic function and gives the equivariant square
+factors through $G$. The set $D$ of equal pairs is $G$-stable. Thus
+the permutation module splits over any coefficient ring $\Lambda$ as
+\[
+  \Lambda[S]=\Lambda[D]\oplus\Lambda[S\setminus D].
+\]
+Let $P_S$ keep the first summand and kill the second. The comparison
+$b$ sends the basis vector at a sheet to its characteristic function
+and gives the equivariant square
 \begin{diagramreading}{The sheet basis maps to the indicator functions in the geometric stalk of
   the constant sheaf after finite pushforward. Projecting before or after
   this identification keeps exactly the coordinates indexed by equal pairs
@@ -198,9 +266,10 @@ sheet to its characteristic function and gives the equivariant square
 \label{eq:representation-square}
 \end{equation}
 \end{diagramreading}
-Both projectors keep the coordinates in $D$. This gives the permutation
-module splitting in every coefficient characteristic.
+On each sheet the two paths give its characteristic function if the
+pair is equal and zero otherwise.
 
+\paragraph{Étale and Galois cohomology.}
 For general $\mathscr F$ as above, put $G_K=\Gal(\Omega/K)$. Restriction
 identifies this group with $\Gal(K^{\mathrm{sep}}/K)$ with the Krull topology.
 Give $M_{\mathscr F}=(p_*\mathscr F)_{\bar\eta}$ the discrete topology.
@@ -330,6 +399,7 @@ In orbit coordinates this retains the coordinate indexed by the
 diagonal orbit.
 
 \subsection{Chow correspondences, Artin motives, and characteristic classes}
+\label{sec:cycle-comparisons}
 
 The two partial diagonals in $Y\times_K Y$ give complementary
 correspondence idempotents $p_\Delta$ and $1-p_\Delta$. Their actions on
@@ -354,7 +424,8 @@ its characteristic function, so
 \label{eq:chow-betti-square}
 \end{equation}
 \end{diagramreading}
-Both vertical maps keep exactly the point coordinates in $\Delta'$.
+Both vertical maps keep exactly the point coordinates in $\Delta'$
+\cite{hodge-correspondences-manuscript}.
 
 More generally, for $X_T=\coprod_{t\in T}\Spec N$ over a field $N$ and
 a finite label set $T$, every integral support is a point of dimension
@@ -367,6 +438,7 @@ correspondence scheme the ordinary Chow class and its labelled
 presentation have the same point coefficients
 \cite{hodge-projective-line-comparisons}.
 
+\paragraph{Artin motives and sheet matrices.}
 For the Artin motive $h(Y)$, use rational Chow correspondences acting
 covariantly on zero-cycles. Its endomorphism algebra is
 $\mathcal A=\CH_0(Y\times_K Y)_{\mathbb Q}$. The finite \'etale pair
@@ -485,6 +557,7 @@ Frobenius determinant on $H^1$. The Weil theorem gives the additional
 condition $|\alpha|=\sqrt q$ on each eigenvalue under every complex embedding
 \cites[Tag~\stackstag{03W2}]{stacks}[Thm.~1.6]{deligne-weil-i}.
 
+\paragraph{The cyclotomic comparison.}
 For the cyclotomic field $E=\mathbb Q(\zeta_Q)$ with $Q>2$, the involution
 is complex conjugation $c$ on the regular representation of $\Gal(E/\mathbb Q)$.
 Its projectors $(1\pm c)/2$ select the even and odd Dirichlet characters.
@@ -515,6 +588,7 @@ the multiplicities of a geometrically defined operator on number-field
 cohomology remains a comparison problem
 \cite[\S\S3--4]{frobenius-zero-divisors}.
 
+\paragraph{Residue fibers of modules and complexes.}
 Returning to the collision scheme, write
 $Y=\coprod_{y\in |Y|}\Spec\kappa(y)$. Its coordinate ring is the finite
 product of the residue fields via the evaluation maps of
@@ -548,8 +622,8 @@ $E_y^i=\kappa(y)\otimes_C E^i$ and $d_y^i=\mathrm{id}_{\kappa(y)}\otimes d^i$.
 Taking $f=d^i$ in \eqref{eq:module-fiber-square} shows that the maps
 $\eta_{E^i}$ assemble to a cochain isomorphism $\eta_E$. In the product
 below each $E_y^\bullet$ is viewed as a complex of $C$-modules by
-restriction of scalars. For either clopen summand $S$, let $e_S$ be its
-idempotent. Let $P_S$ retain the coordinates in $S$ and set the others
+restriction of scalars. For either clopen summand $U$, let $e_U$ be its
+idempotent. Let $P_U$ retain the coordinates in $U$ and set the others
 to zero. Then
 \begin{diagramreading}{Identify a cochain complex over the collision algebra with the product of
   its residue-field complexes. For either open and closed component,
@@ -558,16 +632,25 @@ to zero. Then
 \begin{equation}
 \begin{array}{ccc}
   E^\bullet & \xrightarrow{\eta_E} & \displaystyle\prod_y E_y^\bullet \\
-  {\scriptstyle e_S\cdot(-)}\,\big\downarrow & \mspace{0mu} & \big\downarrow\,{\scriptstyle P_S} \\
+  {\scriptstyle e_U\cdot(-)}\,\big\downarrow & \mspace{0mu} & \big\downarrow\,{\scriptstyle P_U} \\
   E^\bullet & \xrightarrow{\eta_E} & \displaystyle\prod_y E_y^\bullet .
 \end{array}
 \label{eq:cochain-fiber-projectors}
 \end{equation}
 \end{diagramreading}
 Indeed, in degree $i$ and coordinate $y$ both composites send $m$
-to $\varepsilon_y(e_S)(1\otimes m)$, with $\varepsilon_y(e_S)=1$
-on $S$ and $0$ on its complement. Applying \eqref{eq:module-fiber-square}
+to $\varepsilon_y(e_U)(1\otimes m)$, with $\varepsilon_y(e_U)=1$
+on $U$ and $0$ on its complement. Applying \eqref{eq:module-fiber-square}
 to the components of a cochain map gives naturality of $\eta_E$.
+
+For the collision scheme, write
+\[
+  E^\bullet=E_\Delta^\bullet\oplus E_\circ^\bullet,
+  \qquad E_\Delta^\bullet=e_\Delta E^\bullet,\qquad
+  E_\circ^\bullet=(1-e_\Delta)E^\bullet .
+\]
+Under $\eta_E$ the two summands consist of the fibers over $\Delta$
+and $Y^\circ$, respectively.
 
 If $E^\bullet$ has finitely generated terms and vanishes outside a finite
 set of degrees, each $E_y^\bullet$ vanishes outside the same set and is
@@ -615,6 +698,7 @@ generated projective $C$-modules. In each degree $i$ this gives a
 retraction $C^{n_i}\to R(F)^i$ with a $C$-linear section. The affine comparison
 identifies the Grothendieck group of these perfect complexes with
 $K_0(Y)$ \cite[Tags~\stackstag{0FDG} and~\stackstag{0FDH}]{stacks}.
+\paragraph{Euler ranks and the integral Grothendieck group.}
 The fiber rank formula and the degree-zero Chern character
 \cite[Tags~\stackstag{0BDJ} and~\stackstag{0ESY}]{stacks} give
 \[
@@ -655,7 +739,8 @@ includes those points with residue degree one. Hence
 \label{eq:characteristic-square}
 \end{equation}
 \end{diagramreading}
-The complementary clopen gives $c_Y([E])=c_Y([E_\Delta])+c_Y([E_\circ])$.
+Applying the two clopen projections gives
+$c_Y([E])=c_Y([E_\Delta])+c_Y([E_\circ])$.
 A localized characteristic class on a model requires a specified
 complex and support.
 
@@ -721,6 +806,10 @@ in $U$, proving \eqref{eq:residue-family-kzero-clopen}. For the finite
 separable collision algebra the choices $e=e_\Delta$ and $e=1-e_\Delta$
 give the diagonal and residual squares, respectively.
 \end{proof}
+
+Extension by zero identifies the two images in $K_0(Y)$ with
+$K_0(\Delta)$ and $K_0(Y^\circ)$. We return to the information
+retained by this decomposition in \S\ref{sec:integral-reconstruction}.
 
 For $Y=\Spec(L\otimes_K L)$, the Lean proof uses the group generated by
 families $(E_y)_{y\in |Y|}$ over the actual residue fields, modulo
@@ -910,6 +999,7 @@ this idempotent can select a proper clopen subset of $\Spec B$.
 \end{proof}
 
 \subsection{Harmonic and spectral projectors}
+\label{sec:harmonic-comparisons}
 
 Suppose a coefficient realization on a chosen finite-dimensional real
 inner product cochain complex $(W^\bullet,d)$ supplies a self-adjoint
@@ -963,7 +1053,7 @@ determine the harmonic kernel as a subspace of the specified $\mathbb R^2$.
 Exchanging the two coordinates is a cochain isometry and carries the first
 kernel onto the second.
 
-For the spectral row, let $E_\lambda$ be the eigenspaces of $\mathcal L_k$,
+For the spectral comparison, let $E_\lambda$ be the eigenspaces of $\mathcal L_k$,
 put $E=\bigoplus_\lambda E_\lambda$, and let $\Psi_k:W^k\to E$ give
 the orthogonal eigenspace decomposition. Let $S_\Delta$ and $S_\circ$ be the
 spectra on $\operatorname{im}P_k$ and $\ker P_k$, and let $M_\Delta$
