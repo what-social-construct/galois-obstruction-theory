@@ -1,0 +1,111 @@
+\Needspace{13\baselineskip}
+\subsection{Jet support and rationality in the BSD point argument}
+\label{sec:bsd-point}
+
+What does it take to pass from a unique point of support to a rational point?
+In Chapter~15 of OpenAI's preprint on the Birch and Swinnerton-Dyer
+rank conjecture \cite{openai-bsd-rank}, a thickening of the diagonal
+in $E\times E$ singles out a point on an elliptic curve $E/\mathbb Q$.
+To test rationality we compare each coordinate under pairs of embeddings
+of its field. This gives the finite \'etale diagonal of
+\eqref{eq:intrinsic-decomposition}.
+
+\paragraph{A single point of support.}
+At scale $K$ the packet $\mathcal J_P(r)$ of dual jets is, in ordinary
+coordinates, the image of the dual of restriction to $rK[P]$.
+Shortening is dual to multiplication by a section. Write
+$\mathcal J_\Delta(e)$ for the kernel of shortening by $eK\Delta$
+\cite[Definitions~15.2--15.4, pp.~870--871]{openai-bsd-rank}.
+Here $\Delta$ is a divisor. The clopen splitting enters only when
+we pass to a coordinate field.
+
+Take nonzero cuts $U,V$ (generic subobjects) of widths $w_1,w_2>10e$
+aligned at rational thickness $e>0$, so $U\otimes V\subseteq\mathcal J_\Delta(e)$.
+For finitely many distinct algebraic points $P$ take rational $r_P>0$
+with $\sum_P r_P\le e$. Put $A_P=\mathcal J_P(r_P)$ and $B_P=\mathcal J_P(2e)$.
+Suppose $U\subseteq\bigoplus_P A_P$ and let $M$ be the full second
+object. The point test \cite[Lemma~15.5, (15.2), pp.~872--873]{openai-bsd-rank} gives
+\begin{equation}
+  \left(\left(\bigoplus_P A_P\right)\otimes M\right)
+     \cap\mathcal J_\Delta(e)
+  \ \subseteq\ \sum_P A_P\otimes B_P .
+  \label{eq:bsd-jet-support}
+\end{equation}
+Only packets at the same point are paired. For the projection $\pi_P$
+onto $A_P$ and the quotient $q_P\colon M\to M/B_P$, the map
+$\pi_P\otimes q_P$ kills the right side. Thus
+\[
+  (\pi_P|_U)\otimes(q_P|_V)=0.
+\]
+The ranks of the two images multiply. Thus $\pi_P(U)\ne 0$ forces
+$V\subseteq B_P$. Two nonzero projections at $P\ne Q$ would give
+$V\subseteq B_P\cap B_Q=0$ since $4e<w_2$. Exactly one projection
+survives. The argument uses the entire tensor product and requires
+no decomposition of $U$ into cuts at the individual points
+\cite[Example~15.6]{openai-bsd-rank}.
+
+In the preprint, Lemma~15.11 aligns the cuts $B_N$ with a fixed cut $T_n$
+for large $N$. Lemma~15.14 takes $U$ to be the first nonzero kernel in a
+sequence of shortenings of $B_N$ and $V=T_n$. This gives a unique
+$P_*\in E(\overline{\mathbb Q})$ with $T_n\subseteq\mathcal J_{P_*}(2e_n)$.
+Reversing the cuts gives $B_N\subseteq\mathcal J_{P_*}(4e_n)$ for all
+large $N$ \cite[pp.~877, 880--881]{openai-bsd-rank}. Thus $N$ can vary
+with the prime while $P_*$ stays fixed. Galois conjugation can move
+$T_n$ along with $P_*$, so uniqueness alone gives no descent to $\mathbb Q$.
+
+\paragraph{The diagonal of a coordinate field.}
+The origin is rational. Otherwise write $P_*=(x_*,y_*)$ in a
+Weierstrass model over $\mathbb Q$. For either coordinate
+$\alpha\in\{x_*,y_*\}$ put $F_\alpha=\mathbb Q(\alpha)$ and
+$d_\alpha=[F_\alpha:\mathbb Q]$. Apply \eqref{eq:intrinsic-decomposition}
+to $F_\alpha/\mathbb Q$ and write
+\[
+ C_\alpha=F_\alpha\otimes_{\mathbb Q}F_\alpha
+     \simeq F_\alpha\times R_\alpha^\circ .
+\]
+Let $D_\alpha$ act on $C_\alpha$ by multiplication by
+$\alpha\otimes 1-1\otimes\alpha$. If $e_\alpha$ is the diagonal
+idempotent, then
+\begin{equation}
+  \ker D_\alpha=e_\alpha C_\alpha,\qquad
+  \operatorname{im}D_\alpha=(1-e_\alpha)C_\alpha,\qquad
+  \operatorname{rank}_{\mathbb Q}D_\alpha=d_\alpha(d_\alpha-1).
+  \label{eq:bsd-coordinate-difference}
+\end{equation}
+Indeed, in the sheet coordinates of \eqref{eq:sheet-square} the
+multiplier at $(i,j)$ is $i(\alpha)-j(\alpha)$. Since $\alpha$
+generates $F_\alpha$, this vanishes exactly when $i=j$. On the
+remaining pairs its reciprocal is equivariant, so it is a unit on
+the residual. Counting these pairs gives the rank. By
+Theorem~\ref{thm:diagonal-rigidity},
+\begin{equation}
+  P_*\in E(\mathbb Q)
+    \quad\Longleftrightarrow\quad
+  R_{x_*}^\circ=R_{y_*}^\circ=0
+    \quad\Longleftrightarrow\quad
+  D_{x_*}=D_{y_*}=0 .
+  \label{eq:bsd-coordinate-rigidity}
+\end{equation}
+Both coordinates matter. At $(0,\pm\sqrt 2)$ on $y^2=x^3-x+2$,
+the $x$-coordinate gives rank zero and the $y$-coordinate gives rank two.
+
+\paragraph{The arithmetic input.}
+Outside finitely many primes $q$, the field $F_\alpha$ is unramified
+at $q$ and $\bar\alpha$ generates the residue field at each $v\mid q$.
+If $\bar\alpha\notin\mathbb F_q$, the multiplier in Lemma~15.15 is a
+unit on the jets at $P_*$. Only degree-one places can therefore
+contribute to the kernel, each with weight $1/d_\alpha$.
+Lemma~15.12 gives a kernel fraction of at least $0.98$, so
+\[
+  \#\{v\mid q : [(F_\alpha)_v:\mathbb Q_q]=1\}
+       \ \geq\ 0.98\,d_\alpha
+\]
+for each coordinate and every sufficiently large prime $q$
+\cite[pp.~878--879, 881--882]{openai-bsd-rank}. If $d_\alpha>1$,
+each such $q$ would give two distinct prime ideals of norm $q$.
+Lemma~15.15 counts at least $cX\sum_{q_0<q\le X}1/q$ ideals of norm
+at most $X$ for fixed $c>0$ and $q_0$. The prime sum diverges,
+contradicting the upper bound $O_{F_\alpha}(X)$. Thus both degrees
+are one. In \eqref{eq:bsd-jet-support} the off-diagonal maps vanish
+on the aligned cuts. In \eqref{eq:bsd-coordinate-rigidity} the entire
+residual of each coordinate field vanishes.
