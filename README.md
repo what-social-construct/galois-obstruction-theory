@@ -8,7 +8,7 @@ The arithmetic companion compares Frobenius determinants and cyclotomic zero ord
 
 A research program in the geometry, decomposition, and rigidity of finite separable field extensions. A map $F:X\to Y$ has collision scheme $X\times_Y X$, whose pairs have equal images. For a finite separable $L/K$, the collision algebra $L\otimes_K L$ splits canonically as $L\times R^\circ$ through the multiplication map. The residual factor $R^\circ$ is the geometric complement of the diagonal. Obstructions arise when a specified decomposition, extension, or descent fails in a chosen setting.
 
-[Research program](RESEARCH-PROGRAM.md) · [Proof spine](PROOF-SPINE.md) · [Source ledger](SOURCE-LEDGER.md) · [Semantic parity](SEMANTIC-PARITY.md) · [Contributing](CONTRIBUTING.md)
+[Research program](RESEARCH-PROGRAM.md) · [Proof spine](PROOF-SPINE.md) · [Cross-repository proof plan](PROOF-PLAN.md) · [Source ledger](SOURCE-LEDGER.md) · [Semantic parity](SEMANTIC-PARITY.md) · [Contributing](CONTRIBUTING.md)
 
 The logic sequel uses the collision pullback to test descent through quotients and expresses the diagonal lemma as an agreement locus. [Sequel notes](research/sequel/README.md).
 
@@ -18,9 +18,15 @@ The [LaTeX draft](manuscript/main.tex) compiles §§1–5, including the general
 
 [Section 1](manuscript/01-intrinsic-decomposition/section.tex) starts with a pullback diagram. The target diagonal imposes equal images, and the relative diagonal marks equal inputs. For a finite separable extension these give the collision scheme and its distinguished clopen piece. The paper asks when the projector extends to a model, which comparisons preserve the splitting, and when the residual vanishes.
 
-[Section 4](manuscript/04-realization-comparisons/section.tex) gives the comparison square. Table 1 links each realization to the section and equation that identify the diagonal. Each section introduces its own summands and hypotheses. The examples develop their decompositions alongside the maps that define them.
+The [index of numbered results](SEMANTIC-PARITY.md#numbered-results) identifies the argument, cited inputs and Lean coverage for each realization, theorem and proposition.
+
+[Section 4](manuscript/04-realization-comparisons/section.tex) gives the general comparison square. Table 1 links each realization to its numbered statement and its square. Each entry gives the objects and hypotheses, then the square, diagonal, residual and proof. Read across for the comparison and down for the two projectors. The example $L=\mathbb Q(\sqrt 2)$ follows the same four sheets from the algebra in §4.2 to the Laplacian in §4.8. Changing the differential shows why a projector can preserve harmonic representatives even when eigenvalues fail to distinguish its image.
+
+[Section 5.3](manuscript/05-rigidity-and-scope/planar-finiteness.tex) gives five equivalent tests for affine finiteness of a complex planar Keller map and identifies the finite étale rigidity input for vanishing. The [proof and citation plan](PROOF-PLAN.md#where-to-cite-the-full-proofs) records which results are proved here and where to cite the companion proofs.
 
 [Section 5.5](manuscript/05-rigidity-and-scope/bsd-point.tex) compares two steps in the point argument of the [Birch and Swinnerton-Dyer rank preprint](https://github.com/openai/math/blob/82134501e62799757b9ca899d24403885c3dd1bf/preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026/paper.pdf). Alignment of jets singles out one algebraic point. A separate local-degree argument forces its coordinates to be rational. The coordinate difference in Table 1 realizes the diagonal of each coordinate field. The [proof notes](PROOF-SPINE.md#jet-support-and-coordinate-fields) separate the cited inputs from the calculation in this paper.
+
+[Section 5.6](manuscript/05-rigidity-and-scope/section.tex) returns to the integral model $\mathbb Z[\sqrt 2]$. Inverting $2$ removes diagonal contact while the generic residual survives. Table 2 distinguishes the five vanishing tests for extension, comparison, rigidity, jet support and rationality.
 
 The major applications have their own papers. Here each cited result is stated with the hypotheses and map that connect it to the foundation. Hodge supplies the supported square-fiber theorem, P-VS-NP the witness disclosure theorem, and homotopical encrypt the cellular harmonic comparison. For Keller maps, Jacobian supplies the birational input and Galois proves the deduction from collision vanishing. The arithmetic companion treats the finite-field and cyclotomic comparisons and identifies the external analytic inputs. [Companion manuscripts and proof ownership](SOURCE-LEDGER.md#companion-manuscripts-and-proof-ownership)
 
@@ -34,10 +40,12 @@ The three worked comparisons in §4.10 cover a four-cycle cofactor quotient, rec
 | [§4. Realization comparisons](manuscript/04-realization-comparisons/section.tex) | [Sheaves and stalks](GaloisObstructionTheory/Hodge/SheafCohomology), [Chow and Betti](GaloisObstructionTheory/Hodge/Realization), [cellular cochains](GaloisObstructionTheory/Homotopical/Sheaf) | 6–8 |
 | [§5. Diagonal rigidity and marked reconstruction](manuscript/05-rigidity-and-scope/section.tex) | [Diagonal rigidity](GaloisObstructionTheory/Hodge/Collision/DiagonalRigidity.lean), [marked reconstruction](GaloisObstructionTheory/Hodge/Collision/MarkedRecovery.lean), [affine automorphism criterion](GaloisObstructionTheory/Jacobian/General/Keller/BirationalAutomorphism.lean), [affine boundary](GaloisObstructionTheory/Jacobian/General/Keller/ConjugateInvariantObstruction.lean) | 9 |
 
-The PDF has section bookmarks, a tagged table of realizations, MathML for formulas, and English descriptions of the commutative diagrams. To rebuild it with TeX Live 2026, LuaLaTeX, and Biber, run the following commands from the repository root.
+The PDF has section bookmarks, tagged tables of realizations and vanishing tests, MathML for formulas, and English descriptions of the commutative diagrams. To rebuild it with TeX Live 2026, LuaLaTeX, and Biber, run the following commands from the repository root.
 
 ```sh
+python3 manuscript/check_realizations.py
 latexmk -cd -lualatex -halt-on-error -outdir=../.lake/manuscript manuscript/main.tex
+python3 manuscript/check_realizations.py --aux .lake/manuscript/main.aux
 cp .lake/manuscript/main.pdf galois-obstruction-theory.pdf
 ```
 
@@ -74,6 +82,6 @@ The projector-extension theorem identifies the splitting obstruction with diagon
 
 The affine $K_0$ companion compares residue families with perfect complexes on the collision scheme and tracks both clopen projectors. Run `lake -d research/AffineK0 build` from the repository root. For the perfect derived group of the ring alone, run `lake -d research/AffineK0 build AffineK0.RingDerived`. The companion pins AxiomMath/Stacks at the same Lean and Mathlib revisions as the main library. [Comparison](research/AffineK0/AffineK0/Comparison.lean), [dependency lock](research/AffineK0/lake-manifest.json), [verification status](SEMANTIC-PARITY.md).
 
-The supported Hodge comparison identifies the normalized degree-zero class with the diagonal idempotent of the finite étale collision scheme. Run `lake build GaloisObstructionTheory.Hodge.Realization.Hodge.CollisionDegreeZero` for the affine test-model proof. [Comparison square](GaloisObstructionTheory/Hodge/Realization/Hodge/CollisionDegreeZero.lean), [direct upstream comparison and Hodge handoff](research/HodgeDiagonal/README.md).
+The supported Hodge comparison identifies the normalized degree-zero class with the diagonal idempotent of the finite étale collision scheme. Run `lake build GaloisObstructionTheory.Hodge.Realization.Hodge.CollisionDegreeZero` for the affine test-model proof. [Comparison square](GaloisObstructionTheory/Hodge/Realization/Hodge/CollisionDegreeZero.lean), [verified generic Hodge results and remaining collision specialization](research/HodgeDiagonal/README.md).
 
 See [build provenance and attribution](BUILD-PROVENANCE.md).

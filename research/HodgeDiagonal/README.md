@@ -2,23 +2,31 @@
 
 The Galois manuscript uses the supported degree-zero class of the diagonal of a finite separable field extension. Its square-zero model and collision specialization build in the main package. Run `lake build GaloisObstructionTheory.Hodge.Realization.Hodge.CollisionDegreeZero` from the repository root. [Affine evaluation](../../GaloisObstructionTheory/Hodge/Realization/Hodge/AffineDegreeZero.lean), [collision square and normalization](../../GaloisObstructionTheory/Hodge/Realization/Hodge/CollisionDegreeZero.lean).
 
-## Proposed handoff to HodgeConjecture
+## Verified generic exports
 
-**Status.** The verification request has been sent to HodgeConjecture. An upstream reply with checked declarations and a revision, or the first missing lemma, is pending.
+HodgeConjecture completed the three requested comparisons for the upstream Ext functor `New.Variety.HodgeH`. Its [build record](https://github.com/what-social-construct/HodgeConjecture/blob/72773bc9f7443e36602e85ec9643975fc927e22c/research/HodgeHAdapters/BUILD_RECORD.md) and [verification report](https://github.com/what-social-construct/HodgeConjecture/blob/72773bc9f7443e36602e85ec9643975fc927e22c/research/HodgeHAdapters/verification-report.json) cover [the independent package at 83cc782](https://github.com/what-social-construct/HodgeConjecture/tree/83cc782df431af0b0e2ea95c817d3076ebfc7ae0/research/HodgeHAdapters). Its namespace is `HodgeConjecture.HodgeAdapters`. The main Galois library uses `HodgeConjecture.HodgeDiagonal`.
 
-For a formally unramified affine algebra $A/k$, evaluation at the universal point on the zero-tangent test identifies the additive group of degree-zero classes with $A$. For an omitted affine clopen represented by $q:A\to D$, evaluation of supported classes has image $\ker q$. On the diagonal in dimension zero the local symbol has scalar one. These statements concern the exterior-coefficient functor on square-zero tests.
+| Result | Checked exports | Hypotheses |
+| --- | --- | --- |
+| Affine evaluation | `affineHodgeZeroEquiv`, `evaluate_affine`, `affineHodgeZeroEquiv_natural` | Formally unramified algebras over a field. The equivalence is additive. |
+| Forgetting support | `representedRelativeHodgeZeroEquivKer`, `representedRelativeHodgeZeroEquivKer_val` | A represented omitted subfunctor and a compatible representation square for the map of formally unramified algebras. |
+| Normalization | `evaluateRelative_symbolClass_zero`, `evaluateRelative_diagonal_eq_one` | The empty symbol evaluates to one over any field. The diagonal theorem uses characteristic zero and supplied chart data. |
 
-HodgeConjecture already identifies degree-zero affine *de Rham* cohomology with closed functions and, in the formally unramified case, with $A$. Its `map_coe` describes pullback on coordinates. In the same checkout `SingularSupports.extension_forget` treats rational Betti coefficients. [Affine de Rham declarations at 1dd1b27](https://github.com/what-social-construct/HodgeConjecture/blob/1dd1b2790bd0530d1a32cab417674dc6551fa984/HodgeConjecture/Realization/DeRham/AffineDegreeZero.lean#L88-L131), [supported Betti declaration](https://github.com/what-social-construct/HodgeConjecture/blob/1dd1b2790bd0530d1a32cab417674dc6551fa984/HodgeConjecture/Realization/Betti/SingularSupports.lean#L88-L104).
+## Collision specialization in Galois
 
-The local exports `AffineDegreeZero.affineEquiv`, `affineEquiv_natural`, `supportedEquiv` and `supportedEquiv_val` compute the two groups and the square on the free finite-rank test model. Galois specializes them in `CollisionDegreeZero.forget_square_hom`, `existsUnique_normalized` and `diagonalClass_add_residualClass`. All these names are under `HodgeConjecture.HodgeDiagonal`.
+The next step is to reuse these exports in this companion. The following dependency is planned for the companion alone. The current [manifest](lake-manifest.json) still uses the original GRH sources directly.
 
-The proposed Hodge export should apply the affine and supported comparisons to the pinned `New.Variety.HodgeH` functor. The handoff has three parts.
+```toml
+[[require]]
+name = "hodge-h-adapters"
+git = "https://github.com/what-social-construct/HodgeConjecture.git"
+rev = "83cc782df431af0b0e2ea95c817d3076ebfc7ae0"
+subDir = "research/HodgeHAdapters"
+```
 
-1. An additive equivalence `HodgeH (freeAb.obj (reprBy A)) 0 ≃+ A` given by evaluation, natural in $A$.
-2. Its supported version for a represented clopen, with forgetting support corresponding to inclusion of the kernel of $q$.
-3. A proof that the empty Grothendieck symbol on a diagonal chart evaluates to one. This identifies the local normalization of `New.Variety.exists_diagonal_class` in characteristic zero.
-
-Provide the checked declaration names, the dependency revision and the commit containing the exports. Galois owns the residual quotient, the field-pair uniqueness argument, and the identification of the normalized class and its complement with $e_\Delta$ and $1-e_\Delta$. The generic comparison requires no field-pair or collision data.
+1. Import `HodgeHAdapters` and replace the duplicate generic arguments behind [absolute evaluation](HodgeDiagonal/CollisionEquivalence.lean) and [supported evaluation](HodgeDiagonal/SupportedEquivalence.lean). Verify the representation of the complement using `residualPointsIso_inclusion`. Surjectivity of the quotient alone does not give this identification.
+2. Check [the field atlas](HodgeDiagonal/FieldAtlas.lean) and [the collision application](HodgeDiagonal/Collision.lean). Use the normalized value on equal pairs and support on unequal pairs to recover $e_\Delta$ by injectivity of sheet evaluation. Subtract from the unit for the residual class.
+3. Run the build below and audit `collisionAbsoluteHodgeZeroEquiv`, `collisionSupportedHodgeZeroEquiv`, `collision_forget_square`, `collisionSymbol_forget_eq_diagonalIdempotent` and `exists_collisionSymbol` with `#print axioms`. Record the dependency revisions, successful import and axiom lists, or the first unresolved declaration. This is the outstanding verification for §4.7.
 
 ## Direct upstream comparison
 
@@ -27,5 +35,3 @@ This separate package pins `lsernau/grh-lean` at `72fead102f663d5c7a407964a13dc0
 ```sh
 lake -d research/HodgeDiagonal build
 ```
-
-The general adapters cover point evaluation, affine representability, restriction to the omitted open, and symbol normalization. The application constructs the zero-dimensional chart of the extension and compares functions by evaluating pairs of embeddings. [Evaluation](HodgeDiagonal/Evaluation.lean), [affine equivalence](HodgeDiagonal/AffineEvaluation.lean), [relative kernel](HodgeDiagonal/RelativeEvaluation.lean), [local symbol](HodgeDiagonal/NormalizedSymbol.lean), [collision application](HodgeDiagonal/Collision.lean).

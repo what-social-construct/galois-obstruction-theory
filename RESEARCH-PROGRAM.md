@@ -787,7 +787,7 @@ Investigate harmonic realizations of cohomological obstruction classes.
 
 ### 11.6. Compatibility of decompositions
 
-Determine when the Galois decomposition induces a compatible harmonic decomposition.
+In [§4.8](manuscript/04-realization-comparisons/section.tex) the two-term complex on the real sheets of $\mathbb Q(\sqrt2)$ has a Laplacian $8(I-P)$ for the coordinate difference differential. With zero differential the same projector acts on harmonic representatives and both blocks have eigenvalue zero. The [remaining formalization](PROOF-PLAN.md#next-proofs-in-galois) concerns spectral recovery and the choice of a compatible cochain action in other models.
 
 For idempotents $P_X$ and $P_Y$ in an additive category, a comparison
 $T\colon X\to Y$ satisfying $TP_X=P_YT$ also satisfies
@@ -861,12 +861,12 @@ Start with the Artin motive of $Y=\mathcal C_{L/K}$. Over a marked normal
 closure $N$, let $S=Y(N)=\Sigma^2$. A closed point of $Y\times_K Y$ gives
 the matrix of its $G$-orbit in $S\times S$. This identifies rational
 zero-cycles on $Y\times_K Y$ with the invariant matrices in
-$\operatorname{End}_{\mathbb Q[G]}(\mathbb Q[S])$. The comparison must send
+$\operatorname{End}_{\mathbb Q[G]}(\mathbb Q[S])$. The [proved Artin comparison](GaloisObstructionTheory/Hodge/Realization/Chow/CollisionArtinComparison.lean) sends
 push–pull composition to matrix multiplication and the two partial
 diagonals to the coordinate projectors for $\Delta_\Sigma$ and its
 complement. Rational zero-cycles on $Y$ alone give the invariant vectors
 in $\mathbb Q[S]$. The existing finite split Chow–Betti comparison provides
-the split calculation for this descent step.
+the split calculation for this descent step. The [remaining additive Chow comparison](PROOF-PLAN.md#next-proofs-in-galois) concerns the two clopen components over the base field.
 [Laga–Shnidman, §4.7, Lemma 4.3](https://doi.org/10.1515/crelle-2024-0102),
 [split computation](GaloisObstructionTheory/Hodge/Realization/Betti/Examples/SplitGaloisMarkedComparison.lean).
 

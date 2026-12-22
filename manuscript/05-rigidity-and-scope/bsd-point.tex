@@ -53,30 +53,49 @@ large $N$ \cite[pp.~877, 880--881]{openai-bsd-rank}. Thus $N$ can vary
 with the prime while $P_*$ stays fixed. Galois conjugation can move
 $T_n$ along with $P_*$, so uniqueness alone gives no descent to $\mathbb Q$.
 
-\paragraph{The diagonal of a coordinate field.}
-The origin is rational. Otherwise write $P_*=(x_*,y_*)$ in a
-Weierstrass model over $\mathbb Q$. For either coordinate
-$\alpha\in\{x_*,y_*\}$ put $F_\alpha=\mathbb Q(\alpha)$ and
-$d_\alpha=[F_\alpha:\mathbb Q]$. Apply \eqref{eq:intrinsic-decomposition}
-to $F_\alpha/\mathbb Q$ and write
-\[
- C_\alpha=F_\alpha\otimes_{\mathbb Q}F_\alpha
-     \simeq F_\alpha\times R_\alpha^\circ .
-\]
-Let $D_\alpha$ act on $C_\alpha$ by multiplication by
-$\alpha\otimes 1-1\otimes\alpha$. If $e_\alpha$ is the diagonal
-idempotent, then
+\Needspace{17\baselineskip}
+\begin{realization}[Coordinate fields (BSD)]
+\label{real:coordinate}
+For any field $K$ let $F_\alpha=K(\alpha)$ be finite separable
+of degree $d_\alpha$. On $C_\alpha=F_\alpha\otimes_K F_\alpha$ let
+$D_\alpha$ multiply by $\alpha\otimes1-1\otimes\alpha$.
+Compare $C_\alpha$ with $F_\alpha\times R_\alpha^\circ$ by the
+product map $\theta_\alpha$ of \eqref{eq:intrinsic-decomposition}.
+Projection $P_\alpha$ onto $\ker D_\alpha$ along $\operatorname{im}D_\alpha$
+is well defined and corresponds to the first-factor projector.
+\begin{diagramreading}{For a generator of a finite separable extension, projection onto
+  the kernel of the coordinate difference along its image keeps exactly
+  the first factor of the collision algebra.}
 \begin{equation}
-  \ker D_\alpha=e_\alpha C_\alpha,\qquad
-  \operatorname{im}D_\alpha=(1-e_\alpha)C_\alpha,\qquad
-  \operatorname{rank}_{\mathbb Q}D_\alpha=d_\alpha(d_\alpha-1).
-  \label{eq:bsd-coordinate-difference}
+  \ProjectorSquare{C_\alpha}{F_\alpha\times R_\alpha^\circ}
+    {\theta_\alpha}{P_\alpha}{\mathrm{id}\oplus 0}
+\label{eq:bsd-coordinate-difference}
 \end{equation}
-Indeed, in the sheet coordinates of \eqref{eq:sheet-square} the
-multiplier at $(i,j)$ is $i(\alpha)-j(\alpha)$. Since $\alpha$
-generates $F_\alpha$, this vanishes exactly when $i=j$. On the
-remaining pairs its reciprocal is equivariant, so it is a unit on
-the residual. Counting these pairs gives the rank. By
+\end{diagramreading}
+\Constituents
+  {$\ker D_\alpha=e_\alpha C_\alpha$ maps to $F_\alpha\times0$, where $e_\alpha$ is the diagonal idempotent.}
+  {$\operatorname{im}D_\alpha=(1-e_\alpha)C_\alpha$ maps to $0\times R_\alpha^\circ$.
+  Its dimension is $d_\alpha(d_\alpha-1)$.}
+\end{realization}
+
+\begin{proof}
+At a pair of embeddings $(i,j)$ the multiplier in
+\eqref{eq:sheet-square} is $i(\alpha)-j(\alpha)$. Since $\alpha$
+generates $F_\alpha$, it vanishes exactly on equal pairs.
+Its reciprocal on unequal pairs, extended by zero on equal pairs,
+is equivariant. Their product is $1-e_\alpha$.
+Thus $D_\alpha$ is zero on the first factor and invertible on the
+second. In particular $P_\alpha$ is multiplication by $e_\alpha$.
+Counting unequal ordered pairs after scalar extension gives
+$\operatorname{rank}_K D_\alpha=d_\alpha(d_\alpha-1)$.
+For $d_\alpha=1$ this gives $D_\alpha=0$ and $P_\alpha=1$.
+\end{proof}
+
+\paragraph{Application to the point.}
+The origin is rational. Otherwise write $P_*=(x_*,y_*)$ in a
+Weierstrass model over $\mathbb Q$. Apply Realization~\ref{real:coordinate}
+with $K=\mathbb Q$ to each $\alpha\in\{x_*,y_*\}$. A coordinate is
+rational exactly when its field has degree one. By
 Theorem~\ref{thm:diagonal-rigidity},
 \begin{equation}
   P_*\in E(\mathbb Q)
@@ -87,7 +106,8 @@ Theorem~\ref{thm:diagonal-rigidity},
   \label{eq:bsd-coordinate-rigidity}
 \end{equation}
 Both coordinates matter. At $(0,\pm\sqrt 2)$ on $y^2=x^3-x+2$,
-the $x$-coordinate gives rank zero and the $y$-coordinate gives rank two.
+the $x$-coordinate gives rank zero. The $y$-coordinate gives the
+rank-two operator of \S\ref{sec:harmonic-comparisons} up to sign.
 
 \paragraph{The arithmetic input.}
 Outside finitely many primes $q$, the field $F_\alpha$ is unramified

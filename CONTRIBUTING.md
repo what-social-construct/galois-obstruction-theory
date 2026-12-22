@@ -19,7 +19,18 @@ lake build
 
 Update [SEMANTIC-PARITY.md](SEMANTIC-PARITY.md) when a contribution introduces a realization or changes a comparison. Group rows by the originating object and list the realization in the first column. Record the manuscript notation, semantic role, Lean declaration or owner, and hypotheses. Track formalization and comparison status independently.
 
-When revising the [collision diagram](manuscript/01-intrinsic-decomposition/section.tex) or the [realization guide and its comparisons](manuscript/04-realization-comparisons/section.tex), update the corresponding semantic parity rows in the same change. Keep Table 1 as a guide to the diagonal, with links to the section and equation for each realization. Define each splitting alongside its comparison map and hypotheses.
+When revising the [collision diagram](manuscript/01-intrinsic-decomposition/section.tex) or the [realization guide and its comparisons](manuscript/04-realization-comparisons/section.tex), update the corresponding semantic parity rows in the same change.
+
+### Adding a realization
+
+1. Start a numbered `realization` with a title and a `real:` label. Introduce the source, target, comparison, projectors and hypotheses locally.
+2. Give the square in a `diagramreading` with a numbered equation and an `eq:` label. Use `\ProjectorSquare{source}{target}{comparison}{source projector}{target projector}`. Comparisons run horizontally and projectors vertically.
+3. Use `\Constituents{diagonal}{residual}` to identify the two images and then the two kernels. Close the statement and follow it with the proof. Keep auxiliary naturality or support diagrams in the argument that needs them.
+4. Add the matching title to Table 1 in reading order, with a short description of the diagonal and links to the statement and square. Run `python3 manuscript/check_realizations.py` from the repository root and rebuild the PDF.
+
+### Recording evidence
+
+Update the [numbered results index](SEMANTIC-PARITY.md#numbered-results) alongside the detailed rows. Keep the realizations in Table 1 order and the theorems and propositions in manuscript order. After compiling, run `python3 manuscript/check_realizations.py --aux .lake/manuscript/main.aux` to check titles, numbers and proof placement. Review the scope of the cited results and Lean declarations separately.
 
 - **Formalization** identifies local Lean proofs, imported Lean theorems, explicit hypotheses, cited mathematical results, and open obligations.
 - **Comparison** records the exact map, equivalence, or implication proved between realizations. Record any additional assumptions and mark a comparison open when its proof is pending.

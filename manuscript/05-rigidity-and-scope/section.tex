@@ -98,6 +98,7 @@ the marked idempotent. This identifies the isomorphism class of $L/K$
 with that of its marked collision algebra among such algebras.
 
 \subsection{Polynomial automorphisms and the affine boundary}
+\label{sec:affine-boundary}
 
 Let $F\colon\mathbb A_k^n\to\mathbb A_k^n$ be a polynomial map over
 a field $k$, with source ring $A=k[x_1,\ldots,x_n]$ and coordinate-image
@@ -187,6 +188,8 @@ gives
   \operatorname{Obs}(F)=0\quad\Longrightarrow\quad\mathfrak b_F=B.
 \]
 
+\input{05-rigidity-and-scope/planar-finiteness}
+
 \subsection{Reconstruction and the integral decomposition}
 \label{sec:integral-reconstruction}
 
@@ -207,7 +210,7 @@ cochain maps. The unit and counit appear in \eqref{eq:cochain-fiber-projectors}
 and \eqref{eq:reassembled-fiber}.
 In particular, the endomorphism ring of the residue line $\kappa(y)$ in
 degree zero is $\kappa(y)$, acting by scalar multiplication.
-Theorem~\ref{thm:residue-family-kzero} identifies the residue-family
+Realization~\ref{real:kzero} identifies the residue-family
 quotient with the integral group $K_0(Y)$
 of perfect complexes. For either clopen inclusion $j:U\hookrightarrow Y$,
 retaining the residue fibers on $U$ acts on $K_0(Y)$ by restriction
@@ -220,8 +223,10 @@ coordinate projections in the Euler-rank basis. Their images give
 For a field $F$, dimension identifies $K_0(F)$ with $\mathbb Z$.
 For example, the quadratic extensions $\mathbb Q(\sqrt{2})$ and
 $\mathbb Q(\sqrt{3})$ are nonisomorphic over $\mathbb Q$. For each of
-them, $L\otimes_{\mathbb Q} L\simeq L\times L$, so both give
-$\mathbb Z^2$ with the same two coordinate projections. With the
+them, $L\otimes_{\mathbb Q} L\simeq L\times L$. The four sheets of
+\S\ref{sec:scheme-comparisons} form two Galois orbits, one of equal
+pairs and one of unequal pairs. Each orbit gives one closed point,
+so both fields give $\mathbb Z^2$ with the same two coordinate projections. With the
 multiplication on the collision algebra and its marked idempotent
 $e_\Delta$, one recovers $L$ as the factor $e_\Delta C$.
 
@@ -281,3 +286,52 @@ finite \'etale case the closed-point tests recover equality in the
 rational Chow group itself.
 
 \input{05-rigidity-and-scope/bsd-point}
+
+\Needspace{21\baselineskip}
+\subsection{What vanishes?}
+\label{sec:vanishing-tests}
+
+Return to the three questions of \S\ref{sec:diagonal-questions}.
+For $\alpha=\sqrt2$ take $A=\mathbb Z[\alpha]$ and the integral model
+\[
+  \mathcal R=A\otimes_{\mathbb Z}A
+     \simeq A[t]/\bigl((t-\alpha)(t+\alpha)\bigr),
+  \qquad t=1\otimes\alpha.
+\]
+The diagonal sends $t$ to $\alpha$. Its kernel $J=(t-\alpha)$ has
+annihilator $(t+\alpha)$ by cancellation in $A[t]$. Thus
+\eqref{eq:projector-contact-comparison} gives
+$\mathfrak O_{\mathrm{split}}\simeq A/(2\alpha)$.
+After inverting $2$ the contact vanishes and the projector extends.
+On the four real sheets it agrees with harmonic projection for the
+differential $D_\alpha$ of \S\ref{sec:harmonic-comparisons}.
+The residual nevertheless remains a copy of $\mathbb Q(\sqrt2)$
+on the generic fiber.
+
+\begin{table}[H]
+  \centering
+  \caption{Vanishing tests under the hypotheses of the cited results}
+  \label{tab:vanishing-tests}
+  \small
+  \renewcommand{\arraystretch}{1.45}
+  \setlength{\tabcolsep}{3pt}
+  \tagpdfsetup{table/header-rows={1},table/header-columns={1}}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+    \toprule
+    \textbf{Question} & \textbf{Vanishing condition} & \textbf{Conclusion} \\
+    \midrule
+    Extension \eqref{eq:projector-contact-comparison} & $\mathfrak O_{\mathrm{split}}=0$ & $e_\Delta$ extends to the model \\
+    Comparison \eqref{eq:projector-comparison} & $(1-P')TP=P'T(1-P)=0$ & $T$ respects both summands \\
+    Rigidity (Thm.~\ref{thm:diagonal-rigidity}) & $R^\circ=0$ & $L=K$ \\
+    \addlinespace
+    Jet support \eqref{eq:bsd-jet-support} & $(\pi_P|_U)\otimes(q_P|_V)=0$ for all $P$ & One support point survives \\
+    Rationality \eqref{eq:bsd-coordinate-rigidity} & $R^\circ_{x_*}=R^\circ_{y_*}=0$ & $P_*\in E(\mathbb Q)$ \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+The last two rows of Table~\ref{tab:vanishing-tests} concern the same
+point. Alignment singles it out by killing the incompatible projections
+of $U\otimes V$. Rationality asks whether any conjugate of that point
+can differ from it. The arithmetic argument rules out every unequal
+pair of embeddings of either coordinate field.

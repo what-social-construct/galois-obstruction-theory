@@ -41,6 +41,22 @@
   {}
 \ExplSyntaxOff
 \newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}{Proposition}[subsection]
+\theoremstyle{definition}
+\newtheorem{realization}{Realization}[subsection]
+\theoremstyle{plain}
+% Source, target, comparison, source projector, target projector.
+% Keep the reading and equation label with the individual realization.
+\newcommand{\ProjectorSquare}[5]{%
+  \begin{array}{ccc}
+    #1 & \xrightarrow{\quad #3\quad} & #2 \\
+    {\scriptstyle #4}\,\big\downarrow & \mspace{0mu} &
+       \big\downarrow\,{\scriptstyle #5} \\
+    #1 & \xrightarrow{\quad #3\quad} & #2
+  \end{array}}
+\newcommand{\Constituents}[2]{%
+  \par\noindent\textit{Diagonal.}\enspace #1%
+  \par\noindent\textit{Residual.}\enspace #2}
 
 \newcommand{\papertitle}{Galois Obstruction Theory}
 \newcommand{\stackstag}[1]{\href{https://stacks.math.columbia.edu/tag/#1}{#1}}
