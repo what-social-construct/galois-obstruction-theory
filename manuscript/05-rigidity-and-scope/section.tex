@@ -144,15 +144,16 @@ automorphism.
 For the affine-to-generic residual comparison, let $P$ be the polynomial
 pair ring, $C=P/I_R$, and $J=I_\Delta C$. The first-colon quotient
 $Q=P/(I_R:I_\Delta)$ is $C/\operatorname{Ann}_C J$. Put
-$K=\operatorname{Frac}(B)$ and $L=\operatorname{Frac}(A)$. Suppose the
-generic-source map $K\otimes_B A\to L$ is an isomorphism and $L/K$ is
-finite separable. The coordinate differences finitely generate $J$.
+$K=\operatorname{Frac}(B)$ and $L=\operatorname{Frac}(A)$ and suppose
+$L/K$ is finite separable. As in the preceding proof, $(B\setminus\{0\})^{-1}A$
+is a finite-dimensional domain over $K$ with fraction field $L$. Hence
+$K\otimes_B A\simeq L$. The coordinate differences finitely generate $J$.
 Flat base change to $K$ therefore extends its annihilator to the
 annihilator of the generic diagonal ideal \cite[Tag~\stackstag{0BVM}]{stacks}.
 Under the canonical product \eqref{eq:intrinsic-decomposition} the
 base-changed quotient map is the residual projection:
-\begin{diagramreading}{Assume the generic source algebra is its fraction field and the field
-  extension is finite separable. After scalar extension to the base fraction
+\begin{diagramreading}{Assume the source fraction field is finite separable
+  over the target fraction field. After scalar extension to the base fraction
   field, taking the first-colon quotient of the affine collision algebra
   equals projecting its generic product decomposition onto the residual
   factor.}
@@ -166,8 +167,11 @@ base-changed quotient map is the residual projection:
 \end{equation}
 \end{diagramreading}
 where $q:C\to Q$ is the quotient. If $J=Cq_0$ for an idempotent $q_0$ in
-$C$, then $\ker(q)=C(1-q_0)$ already on the affine model, and base change
-preserves these complementary generators.
+$C$, then $\ker(q)=C(1-q_0)$ and $Q\simeq Cq_0$ with unit $q_0$.
+Since $C/J=A$, this gives $C\simeq A\times Q$ over the left $A$ and
+base change preserves the two factors. Thus $Q$ is finite over $A$ exactly
+when $C$ is. In $C=A\otimes_B A$ the right coordinates generate $C$ over
+the left $A$, so this is also equivalent to their integrality over $A$.
 
 Let $F$ be Keller and let $N/K$ be a marked separable normal closure of
 $\operatorname{Frac}(A)/K$, where $K=\operatorname{Frac}(B)$ and

@@ -36,22 +36,59 @@ the fourth condition. The right coordinates generate $C$ over $A$,
 so their integrality is equivalent to finiteness of $C$ over $A$.
 The product $C\simeq A\times Q$ identifies this with the fifth condition.
 
-Finally, evaluate the two monic relations in the fourth condition
+To recover the first condition, evaluate the two monic relations in the fourth condition
 under $a\otimes b\mapsto a\,g(b)$ for each $g\in G$. Every conjugate
 of every source coordinate is integral over $A$, hence so is $E$.
 As $A$ is integrally closed in $L$, this puts $E\cap K$ in $A\cap K=B$.
 The reverse inclusion is automatic.
 \end{proof}
 
+\paragraph{The finite locus.}
+Write $c_{ij}=[T^j]\chi_i\in K$ for the nonleading coefficients.
+Since $A$ is normal and Noetherian, a coefficient belongs to $A$ exactly
+when it belongs to $A_{\mathfrak q}$ for every height-one source prime
+$\mathfrak q$. Collision Ideals verifies this test and the finiteness
+equivalence above in Lean \cite{planar-collision-audit}.
+
+In the polynomial ring $B$ let $b$ be the squarefree product of the prime
+factors of all reduced denominators of the $c_{ij}$, with empty product $1$.
+The boundary calculation in Collision Ideals \cite{planar-collision-audit}
+gives
+\[
+  \Spec(E^G)=D(b)\subseteq\Spec B,\qquad E^G=B[1/b]=B[c_{ij}].
+\]
+Indeed, the sheet product puts $c_{ij}\in E^G$. At each point of the
+invariant open its local ring equals the target local ring, so all reduced
+denominators are units there. Conversely the conjugate coordinates satisfy
+their monic equations over $B[1/b]$. This ring is normal in $K$, hence
+contains $E^G$, placing $D(b)$ inside the invariant open. The equal opens
+have equal rings of sections. Every conjugate coordinate is also integral
+over $B[c_{ij}]$, so $1/b\in E^G$ is integral there. Multiplying its
+monic equation of degree $m$ by $b^{m-1}$ gives $1/b\in B[c_{ij}]$.
+
+The same monic equations make $A[1/b]$ finite over $B[1/b]$.
+Wherever $A$ is finite over the target, its conjugate coordinates are
+integral over the local target ring. Their symmetric coefficients belong
+to that ring by normality. Thus $D(b)$ is the maximal target open of
+finiteness, as in Jelonek's coordinate-equation description of the
+nonproperness locus \cite[Propositions~6--7]{jelonek-nonproperness}.
+
 \paragraph{The rigidity input.}
 Under these equivalent conditions the finite \'etale cover
 $\Spec E\to\Spec E^G$ of \cite[Corollary~4.3]{planar-secant-projectors}
 has base $\Spec B=\mathbb A^2_{\mathbb C}$. Its source is connected
 since $E\subset N$ is a domain. Its function field is $N$ by generation
-by the conjugates. If one uses finite \'etale rigidity for this cover,
-meaning that it has degree one, then $N=K$, hence $L=K$ and
+by the conjugates. The normalization in $N$ restricts to this cover
+over the invariant open. When $E^G=B$, that comparison already gives
+\'etaleness of the full normalization. Finite \'etale rigidity of the
+complex plane now gives degree one, so $N=K$, hence $L=K$ and
 $\operatorname{Obs}(F)=0$ by the argument of
-Theorem~\ref{thm:affine-automorphism-criterion}.
-The remaining question for a given map is regularity on the whole
-source. The generic decomposition \eqref{eq:affine-residual-projection}
-alone gives no such regularity test at the boundary.
+Theorem~\ref{thm:affine-automorphism-criterion}. The direct proof uses
+rigidity at this last step and requires no branch-purity hypothesis
+\cite{planar-collision-audit}. Universal planar vanishing still requires
+a proof that $b$ is a unit for every complex planar Keller map.
+
+The base matters here. In characteristic two, $(x,y)\mapsto(x^2+x,y)$
+is a finite \'etale Keller map of degree two. Its collision algebra is
+$A[t]/(t^2+t)\simeq A\times A$, where $t=x_{\rm right}-x_{\rm left}$.
+The fixed algebra is $B$ and the diagonal kernel is $0\times A$.
