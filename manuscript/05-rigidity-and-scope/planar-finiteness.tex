@@ -4,9 +4,12 @@ Now take $k=\mathbb C$ and $n=2$. Keep the Keller hypothesis and
 the marked normal closure above, so $A\subset L\subseteq N$.
 The planar secant projector gives $C=A\otimes_B A\simeq A\times Q$
 over the left copy of $A$, with $Q$ the affine off-diagonal algebra
-\cite[Theorem~3.2]{planar-secant-projectors}. For $i=1,2$ let
+\cite[Theorem~3.2]{planar-secant-projectors}.
+For $i=1,2$ let
 $\chi_i$ be the characteristic polynomial over the left $L$ of
-multiplication by $1\otimes x_i$ on $L\otimes_K L$.
+multiplication by $1\otimes x_i$ on $L\otimes_K L$. We give the
+five equivalent tests of \cite[Proposition~7.2]{planar-secant-projectors}
+in the notation of this section.
 
 \begin{proposition}[Affine finiteness and the fixed algebra]
 \label{prop:planar-finiteness}
@@ -43,16 +46,29 @@ As $A$ is integrally closed in $L$, this puts $E\cap K$ in $A\cap K=B$.
 The reverse inclusion is automatic.
 \end{proof}
 
+\paragraph{Testing one component at a time.}
+Choose $L=K(\alpha)$ and factor $h_\alpha=m_{\alpha,K}(T)/(T-\alpha)$
+over $L$, where $m_{\alpha,K}$ is the minimal polynomial of $\alpha$.
+By \eqref{eq:affine-residual-projection}, the factors of the generic
+residual are the fields $L[T]/(f)$ for the distinct monic irreducible
+factors $f$ of $h_\alpha$. The kernels
+$\mathfrak p_f=\ker(Q\to L[T]/(f))$ are exactly the minimal primes of
+$Q$ and have zero intersection \cite[Theorem~4.4]{planar-secant-projectors}.
+Thus $Q$ embeds in $\prod_f Q/\mathfrak p_f$. Since $A$ is Noetherian,
+the fifth condition holds if and only if every $Q/\mathfrak p_f$ is finite
+over $A$. Indeed finiteness passes to quotients, and in the reverse
+direction it passes from the finite product to its submodule $Q$.
+In degree one the list is empty and $Q=0$.
+
 \paragraph{The finite locus.}
 Write $c_{ij}=[T^j]\chi_i\in K$ for the nonleading coefficients.
 Since $A$ is normal and Noetherian, a coefficient belongs to $A$ exactly
 when it belongs to $A_{\mathfrak q}$ for every height-one source prime
-$\mathfrak q$. Collision Ideals verifies this test and the finiteness
-equivalence above in Lean \cite{planar-collision-audit}.
+$\mathfrak q$ \cite[Proposition~7.2]{planar-secant-projectors}.
 
 In the polynomial ring $B$ let $b$ be the squarefree product of the prime
 factors of all reduced denominators of the $c_{ij}$, with empty product $1$.
-The boundary calculation in Collision Ideals \cite{planar-collision-audit}
+The boundary calculation of \cite[Proposition~7.3]{planar-secant-projectors}
 gives
 \[
   \Spec(E^G)=D(b)\subseteq\Spec B,\qquad E^G=B[1/b]=B[c_{ij}].
@@ -85,8 +101,9 @@ complex plane now gives degree one, so $N=K$, hence $L=K$ and
 $\operatorname{Obs}(F)=0$ by the argument of
 Theorem~\ref{thm:affine-automorphism-criterion}. The direct proof uses
 rigidity at this last step and requires no branch-purity hypothesis
-\cite{planar-collision-audit}. Universal planar vanishing still requires
-a proof that $b$ is a unit for every complex planar Keller map.
+\cite[Corollary~7.4]{planar-secant-projectors}. Thus $\operatorname{Obs}(F)=0$
+if and only if $b$ is a unit. Universal planar vanishing still requires
+this unit condition for every complex planar Keller map.
 
 The base matters here. In characteristic two, $(x,y)\mapsto(x^2+x,y)$
 is a finite \'etale Keller map of degree two. Its collision algebra is

@@ -53,6 +53,32 @@ large $N$ \cite[pp.~877, 880--881]{openai-bsd-rank}. Thus $N$ can vary
 with the prime while $P_*$ stays fixed. Galois conjugation can move
 $T_n$ along with $P_*$, so uniqueness alone gives no descent to $\mathbb Q$.
 
+\Needspace{13\baselineskip}
+\paragraph{Excluding a second coordinate label.}
+The Lean development gives a related test for a fixed coordinate
+$d=X$ or $Y$, of degree $m=2$ or $3$, respectively
+\cite{openai-bsd-alignment}. Write $K_i(x,r)$ for the kernel of the
+label test at $x$ with thickness $r$ on side $i$. Take aligned cuts
+$U,V$ with admissible widths $w_1,w_2$ and $e>0$. Alignment passes
+to the left subcut $U_x=U\cap K_1(x,r)$ by monotonicity of the product.
+For $r\geq0$, $10e+mr<w_1$ and $10e<w_2$,
+\href{https://github.com/openai/math/blob/82134501e62799757b9ca899d24403885c3dd1bf/lean/OAI/NumberTheory/BSD/RADCOM/C15/AlignAPI.lean\#L98-L103}{\texttt{Mix.Align.force}} gives
+\[
+  U_x\ne0 \quad\Longrightarrow\quad V\subseteq K_2(x,2e).
+\]
+If a second label $y\ne x$ gives a nonzero subcut under the same
+bounds, then for $4me<w_2$ the lemma
+\href{https://github.com/openai/math/blob/82134501e62799757b9ca899d24403885c3dd1bf/lean/OAI/NumberTheory/BSD/RADCOM/C15/AlignAPI.lean\#L73-L76}{\texttt{test\_inf\_ker}} gives
+\[
+  V\subseteq K_2(x,2e)\cap K_2(y,2e)=0 .
+\]
+For $Y$ this last step requires $12e<w_2$. Thus a nonzero $V$ allows
+at most one such label per coordinate. Two points agreeing in both
+labels coincide. The label test starts from a nonzero intersection
+with a kernel. The argument from \eqref{eq:bsd-jet-support} starts
+from a nonzero projection, which need not give such an intersection
+by linear algebra alone.
+
 \Needspace{17\baselineskip}
 \begin{realization}[Coordinate fields (BSD)]
 \label{real:coordinate}

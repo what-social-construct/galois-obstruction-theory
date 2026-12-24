@@ -214,6 +214,44 @@ to $\mathbf 1_D$. Multiplicativity gives the square and subtraction
 from the unit gives the complementary projector.
 \end{proof}
 
+The unequal pairs determine an element of $I=(1-e_\Delta)C=\ker\mu$,
+since its values on $D$ are zero. The restriction of $q^\circ$ identifies
+$I$ with $R^\circ$. Exchanging the two sheets splits this ideal into
+symmetric and alternating parts when $2$ is invertible. Both have
+explicit generators over $K$
+\cite[Proposition~2.6 and Theorem~2.7]{hodge-correspondences-manuscript}.
+
+\begin{theorem}[Generation of the residual by differences]
+\label{thm:residual-generation}
+Suppose $\operatorname{char}K\ne2$. Let $\tau$ exchange the tensor factors,
+write $d(a)=a\otimes1-1\otimes a$, and put
+$I^\pm=\{z\in I:\tau z=\pm z\}$. Then $I=I^+\oplus I^-$, with
+\[
+  \begin{aligned}
+    I^+&=\operatorname{span}_K\{d(a)d(b):a,b\in L\},\\
+    I^-&=\operatorname{span}_K\{d(a)d(b)d(c):a,b,c\in L\}.
+  \end{aligned}
+\]
+\end{theorem}
+\begin{proof}
+Each difference lies in $I$ and changes sign under $\tau$, so the
+products have the stated symmetries. The projectors $(1\pm\tau)/2$
+split $I$. To see that the products span, write $z=\sum_i a_i\otimes b_i$
+in $I$. Since $\sum_i a_i b_i=0$, expansion gives
+\[
+  z+\tau z=-\sum_i d(a_i)d(b_i).
+\]
+Taking $\tau z=z$ and dividing by two proves the first equality.
+For the second, the same relation $\sum_i a_i b_i=0$ gives
+$z=\sum_i d(a_i)(1\otimes b_i)$. Multiplying by the unit $1-e_\Delta$
+of $I$ gives $z=\sum_i d(a_i)c_i$ with
+$c_i=(1-e_\Delta)(1\otimes b_i)\in I$. If $\tau z=-z$, then
+\[
+  2z=z-\tau z=\sum_i d(a_i)(c_i+\tau c_i).
+\]
+Each $c_i+\tau c_i$ belongs to $I^+$, so the first equality gives the
+cubic span.
+\end{proof}
 
 \paragraph{A quadratic example.}
 Take $\alpha=\sqrt 2$, $L=\mathbb Q(\alpha)$ and $\sigma(\alpha)=-\alpha$.
@@ -223,6 +261,9 @@ $a\otimes b$ to $(ab,a\sigma(b))$. In these coordinates
   \delta=\alpha\otimes1-1\otimes\alpha=(0,2\alpha),
   \qquad \delta^2=8(1-e_\Delta).
 \]
+Here $\delta^3=8\delta$, so the eigenspaces in
+Theorem~\ref{thm:residual-generation} are the lines
+$I^+=\mathbb Q\delta^2$ and $I^-=\mathbb Q\delta^3$.
 Write $+$ and $-$ for the two real embeddings according to the sign of
 the image of $\alpha$. On the four sheets in the order
 $(+,+),(+,-),(-,+),(-,-)$, the values of $\delta$ are
@@ -489,7 +530,8 @@ one has
   i^*j_*=0,\quad j^*i_*=0,\quad i_*i^*+j_*j^*=\mathrm{id}.
 \]
 Thus $(a,b)\mapsto i_*a+j_*b$ inverts $r$, even for an empty
-component. The formulas also hold with rational coefficients.
+component. The formulas also hold with rational coefficients
+\cite[Theorem~1.9]{hodge-correspondences-manuscript}.
 \end{proof}
 
 \Needspace{14\baselineskip}
@@ -521,20 +563,24 @@ to the two clopens splits the cochain complex. Here every component is a
 point. Degree-zero cocycles are all functions and there are no degree-zero
 coboundaries. The cycle class of a reduced point is its indicator.
 Both projectors retain exactly the coefficients on $\Delta'$
-\cite{hodge-correspondences-manuscript}.
+\cite[Theorem~5.1(i)]{hodge-correspondences-manuscript}.
 \end{proof}
 \end{subequations}
 
 \paragraph{Gluing cycle classes.}
 For $Z=U\sqcup V$ of finite type over $\mathbb C$, the same simplex
-argument gives a restriction isomorphism $r_B$ in every Betti degree $m$.
+argument gives a restriction isomorphism $r_B$ in every Betti degree $m$
+\cite[Proposition~1.10]{hodge-correspondences-manuscript}.
 Write $r_{\CH}$ for the rational form of \eqref{eq:clopen-chow-square}.
 Given linear maps $c_W:\CH_k(W)_{\mathbb Q}\to H^m(W(\mathbb C),\mathbb Q)$
 for $W=U,V$, the unique map with these restrictions is
 $c_Z=r_B^{-1}(c_U\oplus c_V)r_{\CH}$. In these coordinates extension
 by zero inserts a zero in the other component on both sides. Thus
 $c_Z$ respects both projectors. This construction assumes the two
-component maps.
+component maps. A given ambient map restricts compatibly to
+every open exactly when the image of each integral cycle lifts to a
+Betti class supported on that cycle
+\cite[Theorem~1.11]{hodge-correspondences-manuscript}.
 
 \paragraph{Point coefficients.}
 For $X_T=\coprod_{t\in T}\Spec N$ over a field $N$ and
